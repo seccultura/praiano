@@ -4476,11 +4476,11 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       <div class="md-stats"><div class="md-ring" style="--p:${pct}"><span><b>${done}</b>/${entries.length}</span></div><div><strong>${done===entries.length&&entries.length?'Rodada concluída':`${entries.length-done} ${entries.length-done===1?'jogo pendente':'jogos pendentes'}`}</strong><small>${goals} ${goals===1?'gol':'gols'} até agora</small></div></div>
       <button type="button" class="md-nav" data-md-step="1" ${index>=rounds.length-1?'disabled':''} aria-label="Próxima rodada">${ico('chevron','ico-sm abc-right')}</button>
     </section>
+    <section class="md-list">${list}</section>
     <section class="md-alerts">
       <div class="md-alert md-alert-susp"><h3>${ico('shield','ico-sm')}Suspensos nesta rodada <span class="abc-count">${suspended.length}</span></h3>${rulesOff?'<p class="md-empty">A suspensão automática está desligada nas regras do campeonato.</p>':suspended.length?`<ul>${suspended.map(x=>personRow(x,x.label)).join('')}</ul>`:'<p class="md-empty">Ninguém suspenso. Todos liberados para jogar.</p>'}</div>
       <div class="md-alert md-alert-hang"><h3>${ico('card','ico-sm')}Pendurados <span class="abc-count">${hanging.length}</span></h3>${rulesOff?'<p class="md-empty">—</p>':hanging.length?`<ul>${hanging.map(x=>personRow(x,'+1 amarelo = suspensão')).join('')}</ul>`:'<p class="md-empty">Nenhum jogador pendurado entre os times desta rodada.</p>'}</div>
-    </section>
-    <section class="md-list">${list}</section>`;
+    </section>`;
   }
   function matchdayGo(roundId){matchdayRoundId=roundId;renderMatchday();const head=document.querySelector('#matchdayView .md-head');head?.animate?.([{opacity:.4,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});}
   document.addEventListener('click',ev=>{
