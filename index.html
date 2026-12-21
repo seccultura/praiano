@@ -1474,6 +1474,42 @@ details[open]>.team-manage-body{animation:drawerIn .32s var(--ease)}
 /* Site público: só o total de gols na tabela de jogadores */
 .public-mode .players-table .col-goal-split{display:none}
 
+/* Tabela de jogadores no celular: cabe na tela sem arrastar */
+.player-sub-team{display:none}
+@media (max-width:700px){
+  .players-general-table{min-width:0;table-layout:fixed}
+  .players-general-table td,.players-general-table th{white-space:normal}
+  .players-general-table td:nth-child(2){overflow:hidden}
+  .player-sub-team{min-width:0}
+  .player-sub-team .crest{flex:none}
+  .players-table .card-list{display:none}
+  .players-table .player-card-count{margin-left:0;font-size:13px;font-weight:600;color:var(--ink);min-width:0}
+  .players-general-table th:nth-child(2){width:auto}
+  .players-table{width:100%}
+  .players-table th,.players-table td{padding-left:6px;padding-right:6px}
+  .players-table th:first-child,.players-table td:first-child{padding-left:12px}
+  .players-general-table .col-team,.players-general-table .col-card-total{display:none}
+  .player-sub-team{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.2}
+  .player-sub-team .crest{--s:14px;margin:0}
+  .players-general-table .rank-cell{width:34px;font-size:12px}
+  .players-general-table th:first-child{width:38px}
+  .players-table th.col-goals{width:46px}
+  .players-table .col-goal-split{display:none}
+  .players-table .col-card .th-txt{display:none}
+  .players-table th.col-card::before{content:"";display:inline-block;width:10px;height:14px;border-radius:2px;vertical-align:middle;background:#f5c518}
+  .players-table th.col-red::before{background:#d64545}
+  .players-table th.col-card,.players-table td.col-card{width:44px;text-align:center}
+  .player-total-goals{width:44px}
+  .players-table th:last-child.admin-only,.players-table td:last-child.admin-only{width:36px}
+}
+/* Versão pública: cartões só como número com a cor do cartão */
+.public-mode .players-table .card-list{display:none}
+.public-mode .player-card-count{margin-left:0;font-size:13px;font-weight:600;color:var(--ink);min-width:0}
+.public-mode .player-card-count.is-yellow::before,.public-mode .player-card-count.is-red::before{content:"";display:inline-block;width:9px;height:12px;margin-right:6px;border-radius:2px;vertical-align:-1px;background:#f5c518}
+.public-mode .player-card-count.is-red::before{background:#d64545}
+@media (max-width:700px){.public-mode .player-card-count::before{display:none!important}}
+.pst-txt{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -2399,10 +2435,10 @@ details[open]>.team-manage-body{animation:drawerIn .32s var(--ease)}
   function countPlayerCards(player,kind){return playerCards(player,kind).filter(value=>value===1||value===2).length;}
   function playerBaseCompare(a,b){const ga=state.groups.findIndex(g=>g.teams.some(t=>t.id===a.teamId)),gb=state.groups.findIndex(g=>g.teams.some(t=>t.id===b.teamId));if(ga!==gb)return ga-gb;const ta=findTeamContext(a.teamId)?.team.name||'',tb=findTeamContext(b.teamId)?.team.name||'';return ta.localeCompare(tb,'pt-BR')||a.name.localeCompare(b.name,'pt-BR');}
   function playerMetric(player,mode){if(mode==='yellow')return countPlayerCards(player,'yellow');if(mode==='red')return countPlayerCards(player,'red');if(mode==='cards')return countPlayerCards(player,'yellow')+countPlayerCards(player,'red');return playerTotalGoals(player);}
-  function playerRowMarkup(player,index=0,general=false){const context=findTeamContext(player.teamId),yellow=countPlayerCards(player,'yellow'),red=countPlayerCards(player,'red');return `<tr>${general?`<td class="rank-cell">${index+1}º</td>`:''}<td><div class="player-name-cell">${escapeHtml(player.name)}${topScorerGoals>0&&playerTotalGoals(player)===topScorerGoals?`<span class="scorer-badge" title="Artilheiro da competição">${ico('ball','ico-sm')}Artilheiro</span>`:''}${disciplineBadge(player.id)}</div></td>${general?`<td class="player-team-name">${crest(context?.team.name,'crest-sm')}${escapeHtml(context?.team.name||'Time removido')}<span class="player-team-label">${escapeHtml(context?.group.name||'')}</span></td>`:''}<td class="player-manual-goals col-goal-split">${Number(player.goals)||0}</td><td class="col-goal-split">${countScoredGoals(player.id)}</td><td class="player-total-goals">${playerTotalGoals(player)}</td><td>${renderCardControls(player,'yellow')}<span class="player-card-count">${yellow}</span></td><td>${renderCardControls(player,'red')}<span class="player-card-count">${red}</span></td>${general?`<td class="player-card-total">${yellow+red}</td>`:''}<td class="admin-only"><div class="player-actions"><button type="button" class="player-edit-btn edit-player admin-only" data-player-edit="${escapeHtml(player.id)}" title="Editar ou remover jogador" aria-label="Editar ${escapeHtml(player.name)}">${ico('edit','ico-sm')}</button></div></td></tr>`;}
+  function playerRowMarkup(player,index=0,general=false){const context=findTeamContext(player.teamId),yellow=countPlayerCards(player,'yellow'),red=countPlayerCards(player,'red');return `<tr>${general?`<td class="rank-cell">${index+1}º</td>`:''}<td><div class="player-name-cell">${escapeHtml(player.name)}${topScorerGoals>0&&playerTotalGoals(player)===topScorerGoals?`<span class="scorer-badge" title="Artilheiro da competição">${ico('ball','ico-sm')}Artilheiro</span>`:''}${disciplineBadge(player.id)}</div>${general?`<span class="player-sub-team">${crest(context?.team.name,'crest-sm')}<span class="pst-txt">${escapeHtml(context?.team.name||'Time removido')}${context?.group.name?` · ${escapeHtml(context.group.name)}`:''}</span></span>`:''}</td>${general?`<td class="player-team-name col-team">${crest(context?.team.name,'crest-sm')}${escapeHtml(context?.team.name||'Time removido')}<span class="player-team-label">${escapeHtml(context?.group.name||'')}</span></td>`:''}<td class="player-manual-goals col-goal-split">${Number(player.goals)||0}</td><td class="col-goal-split">${countScoredGoals(player.id)}</td><td class="player-total-goals">${playerTotalGoals(player)}</td><td class="col-card col-yellow">${renderCardControls(player,'yellow')}<span class="player-card-count is-yellow">${yellow}</span></td><td class="col-card col-red">${renderCardControls(player,'red')}<span class="player-card-count is-red">${red}</span></td>${general?`<td class="player-card-total col-card-total">${yellow+red}</td>`:''}<td class="admin-only"><div class="player-actions"><button type="button" class="player-edit-btn edit-player admin-only" data-player-edit="${escapeHtml(player.id)}" title="Editar ou remover jogador" aria-label="Editar ${escapeHtml(player.name)}">${ico('edit','ico-sm')}</button></div></td></tr>`;}
   function playerTableMarkup(players,general=false){
     if(!players.length)return '<div class="empty">Nenhum jogador cadastrado neste recorte.</div>';
-    const headers=general?'<th>#</th><th>Jogador</th><th>Time</th><th class="col-goal-split" title="Gols lançados manualmente">Extras</th><th class="col-goal-split" title="Gols atribuídos nas partidas">Em jogos</th><th>Gols</th><th>Amarelos</th><th>Vermelhos</th><th>Cartões</th><th class="admin-only"></th>':'<th>Jogador</th><th class="col-goal-split" title="Gols lançados manualmente">Extras</th><th class="col-goal-split" title="Gols atribuídos nas partidas">Em jogos</th><th>Gols</th><th>Amarelos</th><th>Vermelhos</th><th class="admin-only"></th>';
+    const headers=general?'<th>#</th><th>Jogador</th><th class="col-team">Time</th><th class="col-goal-split" title="Gols lançados manualmente">Extras</th><th class="col-goal-split" title="Gols atribuídos nas partidas">Em jogos</th><th class="col-goals">Gols</th><th class="col-card col-yellow"><span class="th-txt">Amarelos</span></th><th class="col-card col-red"><span class="th-txt">Vermelhos</span></th><th class="col-card-total">Cartões</th><th class="admin-only"></th>':'<th>Jogador</th><th class="col-goal-split" title="Gols lançados manualmente">Extras</th><th class="col-goal-split" title="Gols atribuídos nas partidas">Em jogos</th><th class="col-goals">Gols</th><th class="col-card col-yellow"><span class="th-txt">Amarelos</span></th><th class="col-card col-red"><span class="th-txt">Vermelhos</span></th><th class="admin-only"></th>';
     return `<div class="feature-table-wrap"><table class="players-table ${general?'players-general-table':''}"><thead><tr>${headers}</tr></thead><tbody>${players.map((player,index)=>playerRowMarkup(player,index,general)).join('')}</tbody></table></div>`;
   }
   function playerInlineAddForm(team){
