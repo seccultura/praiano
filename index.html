@@ -1972,6 +1972,92 @@ body.admin-mode .needs-adm{display:none}
   .live-links:has(.live-link+.live-link) .live-verb{display:none}
 }
 
+/* ===== Regulamento ===== */
+.view-tab[hidden],[data-reg-has][hidden]{display:none!important}
+.reg-empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+[data-reg-import].is-busy .ico{animation:ballSpin 1s linear infinite}
+.reg-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+.reg-layout.no-toc{grid-template-columns:minmax(0,1fr)}
+.reg-toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.reg-toc summary{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--heading);cursor:pointer;list-style:none}
+.reg-toc summary::-webkit-details-marker{display:none}
+.reg-toc-arrow{margin-left:auto;transition:rotate .3s var(--spring)}
+.reg-toc[open] .reg-toc-arrow{rotate:180deg}
+.reg-toc ol{display:grid;gap:1px;margin:10px 0 0;padding:0;list-style:none}
+.reg-toc a{position:relative;display:block;padding:7px 10px 7px 14px;border-radius:8px;color:var(--text);font-size:13px;line-height:1.35;text-decoration:none;transition:background-color .2s,color .2s}
+.reg-toc a::before{content:"";position:absolute;left:3px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--accent);scale:1 0;transition:scale .3s var(--spring)}
+.reg-toc a:hover{background:var(--surface-2)}
+.reg-toc a.is-current{font-weight:600;color:var(--heading);background:var(--surface-2)}
+.reg-toc a.is-current::before{scale:1 1}
+.reg-toc a:focus-visible,.reg-toc summary:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.reg-main{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:clip}
+.reg-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 26px;background:var(--court);color:#fff}
+.reg-head>div:first-child{flex:1 1 320px;min-width:0}
+.reg-head h3{margin:0;font-family:var(--cond);font-weight:700;font-size:28px;line-height:1.1;color:#fff;text-wrap:balance}
+.reg-head p{margin:5px 0 0;font-size:13px;color:rgba(255,255,255,.78)}
+.reg-search{position:sticky;top:var(--reg-top,0px);z-index:5;display:flex;align-items:center;gap:8px;padding:10px 26px;background:var(--surface);border-bottom:1px solid var(--line)}
+.reg-search input{flex:1;min-width:0;max-width:420px}
+.reg-search span{flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.reg-search span:empty{display:none}
+.reg-step{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--heading);cursor:pointer;transition:background-color .2s,scale .2s var(--spring)}
+.reg-step[hidden]{display:none}.reg-step:hover{background:var(--surface-2);scale:1.06}
+.reg-step:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.reg-step .ico{rotate:180deg}.reg-step.is-next .ico{rotate:0deg}
+.reg-doc{padding:6px 26px 28px}
+.reg-doc,.reg-editor-preview{font-size:15.5px;line-height:1.65;color:var(--text)}
+.reg-chapter{max-width:74ch;scroll-margin-top:calc(var(--reg-top,0px) + 56px)}
+.reg-chapter+.reg-chapter{margin-top:14px;padding-top:6px;border-top:1px solid var(--line)}
+.reg-chapter h3{display:flex;gap:10px;margin:20px 0 10px;font-family:var(--cond);font-weight:700;font-size:23px;line-height:1.15;color:var(--heading);text-wrap:balance}
+.reg-chapter h3::before{content:"";flex:none;width:5px;border-radius:3px;background:var(--accent)}
+.reg-chapter h4{margin:18px 0 6px;font-size:16px;font-weight:700;color:var(--heading)}
+.reg-chapter p{margin:0 0 10px;overflow-wrap:anywhere}
+.reg-chapter p b{color:var(--heading);font-weight:700}
+.reg-chapter .reg-art{margin-top:14px}
+.reg-chapter .reg-art b{color:var(--primary)}
+.reg-chapter .reg-par{padding-left:18px}
+.reg-chapter .reg-inc{display:grid;grid-template-columns:minmax(30px,auto) minmax(0,1fr);gap:8px;padding-left:18px;margin-bottom:6px}
+.reg-chapter .reg-ali{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding-left:36px;margin-bottom:6px}
+.reg-chapter .reg-item{position:relative;padding-left:36px;margin-bottom:6px}
+.reg-chapter .reg-item::before{content:"";position:absolute;left:21px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.reg-table-wrap{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:10px}
+.reg-table-wrap table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}
+.reg-table-wrap th,.reg-table-wrap td{padding:8px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+.reg-table-wrap thead th{border-top:0;background:var(--surface-2);color:var(--heading);font-weight:700}
+.reg-doc mark{padding:0 1px;border-radius:3px;background:color-mix(in oklab,var(--accent) 45%,transparent);color:inherit}
+.reg-doc mark.is-hit{background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--accent) 35%,transparent)}
+.regulation-dialog{width:min(1120px,calc(100vw - 24px))}
+.reg-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;height:min(62vh,640px)}
+.reg-editor-fields{display:flex;flex-direction:column;gap:12px;min-height:0}
+.reg-editor-text{flex:1;min-height:0}
+.reg-editor-text textarea{flex:1;min-height:180px;width:100%;resize:none;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;line-height:1.55}
+.reg-editor-text textarea:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.reg-editor-text small{font-size:12px;line-height:1.4;color:var(--muted)}
+.reg-editor-text code{padding:0 4px;border-radius:4px;background:var(--surface-2);font-family:inherit;font-weight:700}
+.reg-editor-preview{overflow:auto;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:14px}
+.reg-preview-title{margin:0;font-family:var(--cond);font-weight:700;font-size:24px;line-height:1.1;color:var(--heading)}
+@media (max-width:900px){
+  .reg-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .reg-toc{position:static;max-height:none}
+  .reg-head{padding:16px}.reg-head h3{font-size:24px}
+  .reg-search{padding:8px 16px}
+  .reg-doc{padding:2px 16px 20px}
+  .reg-chapter .reg-par,.reg-chapter .reg-inc{padding-left:8px}
+  .reg-chapter .reg-ali{padding-left:20px}
+  .reg-chapter .reg-item{padding-left:24px}.reg-chapter .reg-item::before{left:9px}
+  .reg-editor{grid-template-columns:minmax(0,1fr);height:auto}
+  .reg-editor-text textarea{min-height:38vh}
+  .reg-editor-preview{max-height:40vh}
+}
+.report-regulation{font-size:10.5px;line-height:1.5}
+.report-regulation h3{margin:14px 0 5px;font-size:13px;color:#1d4168;break-after:avoid}
+.report-regulation h4{margin:9px 0 3px;font-size:11px;color:#1d4168;break-after:avoid}
+.report-regulation p{margin:0 0 5px;orphans:2;widows:2}
+.report-regulation .reg-par,.report-regulation .reg-inc{padding-left:12px}
+.report-regulation .reg-ali,.report-regulation .reg-item{padding-left:24px}
+.report-regulation .reg-chapter{border:0;margin:0;padding:0;max-width:none}
+.report-regulation table{width:100%;border-collapse:collapse}.report-regulation th,.report-regulation td{border:1px solid #cfd8e3;padding:3px 6px;text-align:left}
+.report-regulation .reg-table-wrap{margin:6px 0;border:0;border-radius:0;overflow:visible}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -2234,6 +2320,7 @@ body.admin-mode .needs-adm{display:none}
       <button class="view-tab active" id="manageTab" type="button" role="tab" aria-selected="true" aria-controls="manageView" data-view="manage"><svg class="ico"><use href="#i-manage"/></svg><span>Chaves</span></button>
       <button class="view-tab" id="playoffsTab" type="button" role="tab" aria-selected="false" aria-controls="playoffsView" data-view="playoffs"><svg class="ico"><use href="#i-trophy"/></svg><span>Playoffs</span></button>
       <button class="view-tab" id="statsTab" type="button" role="tab" aria-selected="false" aria-controls="statsView" data-view="stats"><svg class="ico"><use href="#i-chart"/></svg><span>Estatísticas</span></button>
+      <button class="view-tab" id="regulationTab" type="button" role="tab" aria-selected="false" aria-controls="regulationView" data-view="regulation"><svg class="ico"><use href="#i-file"/></svg><span>Regulamento</span></button>
     </nav>
     <div class="sidebar-foot">
       <button class="sidebar-link" id="tvOpenBtn" type="button" title="Mostrar jogos e classificação em tela cheia"><svg class="ico"><use href="#i-tv"/></svg><span class="btn-label">Modo telão</span></button>
@@ -2452,6 +2539,20 @@ body.admin-mode .needs-adm{display:none}
         <div id="statsContainer" class="stats-container" aria-live="polite"></div>
       </section>
 
+      <section id="regulationView" class="view-panel" role="tabpanel" aria-label="Regulamento">
+        <div class="section-head">
+          <h2><span class="h2-ico" aria-hidden="true"><svg class="ico"><use href="#i-file"/></svg></span>Regulamento</h2>
+          <div class="section-head-actions">
+            <button class="btn btn-primary btn-small admin-only" type="button" data-reg-import><svg class="ico ico-sm"><use href="#i-upload"/></svg><span id="regulationImportLabel">Importar PDF</span></button>
+            <button class="btn btn-soft btn-small admin-only" type="button" data-reg-edit data-reg-has hidden><svg class="ico ico-sm"><use href="#i-edit"/></svg>Ajustar texto</button>
+            <button class="btn btn-soft btn-small admin-only" id="regulationRemoveBtn" type="button" data-reg-has hidden><svg class="ico ico-sm"><use href="#i-trash"/></svg>Remover</button>
+            <button class="btn btn-blue btn-small" id="printRegulationBtn" type="button" data-reg-has hidden><svg class="ico ico-sm"><use href="#i-printer"/></svg>Imprimir</button>
+            <input id="regulationFile" type="file" accept="application/pdf,.pdf" hidden>
+          </div>
+        </div>
+        <div id="regulationContainer"></div>
+      </section>
+
       <section id="playoffsView" class="view-panel" role="tabpanel" aria-label="Playoffs">
         <div class="section-head">
           <div><h2><span class="h2-ico" aria-hidden="true"><svg class="ico"><use href="#i-trophy"/></svg></span>Playoffs</h2><p class="admin-only">Só chaves fechadas podem alimentar um mapa.</p></div>
@@ -2545,6 +2646,17 @@ body.admin-mode .needs-adm{display:none}
     </div>
     <p class="live-hint">O site público só muda depois que o novo save.json for enviado ao GitHub.</p>
     <footer><button type="submit" class="btn btn-soft" value="export">Salvar e exportar para o site</button><button type="submit" class="btn btn-primary" value="save">Salvar</button></footer>
+</form></dialog>
+<dialog id="regulationDialog" class="arena-dialog regulation-dialog" aria-labelledby="regulationDialogTitle"><form class="arena-dialog-form" id="regulationForm" method="dialog" novalidate>
+    <header><div><h2 id="regulationDialogTitle">Regulamento</h2><p id="regulationDialogHint"></p></div><button type="button" class="dialog-close" data-close-dialog="regulationDialog" aria-label="Fechar">×</button></header>
+    <div class="reg-editor">
+      <div class="reg-editor-fields">
+        <div class="form-field"><label for="regulationTitle">Título</label><input id="regulationTitle" name="title" type="text" maxlength="200" placeholder="Regulamento"></div>
+        <div class="form-field reg-editor-text"><label for="regulationText">Texto</label><textarea id="regulationText" name="text" spellcheck="true" placeholder="Cole ou escreva aqui, um parágrafo por linha."></textarea><small>Comece a linha com <code>#</code> para capítulo, <code>##</code> para seção e <code>-</code> para item de lista. Artigos, parágrafos e incisos são reconhecidos sozinhos.</small></div>
+      </div>
+      <div class="reg-editor-preview" id="regulationPreview" aria-label="Prévia"></div>
+    </div>
+    <footer><button type="button" class="btn btn-soft" data-close-dialog="regulationDialog">Cancelar</button><button type="submit" class="btn btn-primary">Salvar regulamento</button></footer>
 </form></dialog>
 <dialog id="historyDialog" class="arena-dialog history-dialog"><div class="arena-dialog-form"><header><div><h2>Histórico de alterações</h2></div><button type="button" class="dialog-close" data-close-dialog="historyDialog" aria-label="Fechar">×</button></header><div id="historyTableContainer"></div><footer><button type="button" class="btn btn-soft" data-close-dialog="historyDialog">Fechar</button></footer></div></dialog>
 <dialog id="matchSheetDialog" class="arena-dialog match-sheet-dialog" aria-labelledby="matchSheetDialogTitle">
@@ -2640,7 +2752,7 @@ body.admin-mode .needs-adm{display:none}
   // Versão pública (GitHub Pages): só leitura, lê o save.json publicado ao lado do index.html
   const PUBLIC_MODE = Boolean(window.ARENAHUB_PUBLIC);
   let playersDirty = false;
-  const LAZY_VIEWS={matchday:()=>renderMatchday(),overview:()=>renderOverview(),playoffs:()=>renderPlayoffs(),stats:()=>renderStatistics()};const dirtyViews=new Set();
+  const LAZY_VIEWS={matchday:()=>renderMatchday(),overview:()=>renderOverview(),playoffs:()=>renderPlayoffs(),stats:()=>renderStatistics(),regulation:()=>renderRegulation()};const dirtyViews=new Set();
   function requestViewRender(view){if($(`${view}View`)?.classList.contains('active-view'))LAZY_VIEWS[view]();else dirtyViews.add(view);}
   // Marca a aba para redesenhar quando for aberta, sem mexer na que está em uso (ex.: digitando um placar nela)
   function markViewDirty(view){if(!$(`${view}View`)?.classList.contains('active-view'))dirtyViews.add(view);}
@@ -2685,7 +2797,7 @@ body.admin-mode .needs-adm{display:none}
   }
   const DEFAULT_CATEGORY_ID='category_general';
   const emptyGroup = name => ({id:newId('group'),name,categoryId:DEFAULT_CATEGORY_ID,teams:[],matches:[],closed:false});
-  const initialState = () => ({version:11,competition:'Nova competição',competitionInfo:{name:'Nova competição',season:'',modality:'',organizer:'',logoDataUrl:'',maxPlayersPerTeam:16},categories:[{id:DEFAULT_CATEGORY_ID,name:'Geral'}],live:{active:false,youtube:'',facebook:'',other:''},groups:[],specialPairs:[],players:[],cardHistory:[],changeHistory:[],playoffMaps:[],fillerMatches:[],agendaRounds:[],unscheduledMatches:[],standingsOrder:[...DEFAULT_STANDINGS_ORDER]});
+  const initialState = () => ({version:11,competition:'Nova competição',competitionInfo:{name:'Nova competição',season:'',modality:'',organizer:'',logoDataUrl:'',maxPlayersPerTeam:16},categories:[{id:DEFAULT_CATEGORY_ID,name:'Geral'}],live:{active:false,youtube:'',facebook:'',other:''},regulation:{title:'',text:'',file:'',updatedAt:''},groups:[],specialPairs:[],players:[],cardHistory:[],changeHistory:[],playoffMaps:[],fillerMatches:[],agendaRounds:[],unscheduledMatches:[],standingsOrder:[...DEFAULT_STANDINGS_ORDER]});
   let state = initialState();
   let toastTimer = null, finishClicks = 0, finishTimer = null;
   const expandedMatchGroups = new Set();
@@ -2769,7 +2881,7 @@ body.admin-mode .needs-adm{display:none}
   // Campeonato sem chaves: tela vazia com atalho para criar a primeira
   function noGroupsBlock(){return `<div class="no-groups">${emptyBlock('trophy',PUBLIC_MODE?'As chaves ainda não foram publicadas.':'Nenhuma chave criada ainda.<span class="needs-adm"> Ligue o Modo ADM para começar.</span>')}${PUBLIC_MODE?'':`<button type="button" class="btn btn-primary create-first-group admin-only">${ico('plus','ico-sm')}Criar a primeira chave</button>`}</div>`;}
   function renderOverview(){const container=$('overviewContainer');container.classList.toggle('is-empty',!state.groups.length);container.innerHTML=!state.groups.length?noGroupsBlock():state.groups.map(group=>{const rows=calcStandings(group),gm=matchesForGroup(group),done=gm.filter(isCompleted).length;const body=rows.length?rows.map(r=>`<tr><td class="rank-cell ${r.place===1?'rank-1':''}">${r.place}</td><td class="overview-team" title="${escapeHtml(r.team.name)}">${teamTag(r.team.name,r.place===1&&r.points>0)}</td><td>${r.played}</td><td class="points-cell">${r.points}</td><td>${r.wins}</td><td>${r.draws}</td><td>${r.against}</td><td class="${r.goalDiff>0?'gd-positive':r.goalDiff<0?'gd-negative':'gd-neutral'}">${fmtGoalDiff(r.goalDiff)}</td><td>${r.goalsFor}</td></tr>`).join(''):'<tr><td colspan="9" class="overview-empty">Nenhum time cadastrado nesta chave.</td></tr>';return `<article class="overview-card"><header class="overview-card-head"><h3>${escapeHtml(group.name)}${group.closed?' ✓':''}</h3><span>${done}/${gm.length} jogos</span><i class="ov-progress" style="--v:${gm.length?done/gm.length:0}" aria-hidden="true"></i></header><div class="overview-table-wrap"><table class="overview-table"><colgroup><col class="pos"><col class="team"><col class="metric"><col class="metric-wide"><col class="metric"><col class="metric"><col class="metric-wide"><col class="metric-wide"><col class="metric-wide"></colgroup><thead><tr><th>#</th><th>Time</th><th title="Jogos">J</th><th title="Pontos">PTS</th><th title="Vitórias">V</th><th title="Empates">E</th><th title="Gols sofridos">GS</th><th title="Saldo de gols">SG</th><th title="Gols pró">GP</th></tr></thead><tbody>${body}</tbody></table></div></article>`;}).join('');}
-  function setView(view){document.body.dataset.view=view;$('standingsCriteriaDetails')?.removeAttribute('open');const ids={manage:'manageView',agenda:'agendaView',matchday:'matchdayView',overview:'overviewView',players:'playersView',stats:'statsView',playoffs:'playoffsView'};Object.entries(ids).forEach(([key,id])=>{const active=key===view;$(id).classList.toggle('active-view',active);const tab=$(`${key}Tab`);if(tab){tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));}});const panel=$(ids[view]);if(panel&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)panel.animate?.([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});if(view==='players'&&playersDirty)renderPlayersTable();if(dirtyViews.delete(view))LAZY_VIEWS[view]();moveTabIndicator(true);fxStagger(panel);fxViewIn(panel);}
+  function setView(view){document.body.dataset.view=view;$('standingsCriteriaDetails')?.removeAttribute('open');const ids={manage:'manageView',agenda:'agendaView',matchday:'matchdayView',overview:'overviewView',players:'playersView',stats:'statsView',playoffs:'playoffsView',regulation:'regulationView'};Object.entries(ids).forEach(([key,id])=>{const active=key===view;$(id).classList.toggle('active-view',active);const tab=$(`${key}Tab`);if(tab){tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));}});const panel=$(ids[view]);if(panel&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)panel.animate?.([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});if(view==='players'&&playersDirty)renderPlayersTable();if(dirtyViews.delete(view))LAZY_VIEWS[view]();moveTabIndicator(true);fxStagger(panel);fxViewIn(panel);}
   function moveTabIndicator(scrollIntoView=false){const nav=document.querySelector('.view-tabs'),indicator=nav?.querySelector('.tab-indicator'),tab=nav?.querySelector('.view-tab.active');if(!indicator||!tab)return;indicator.style.width=`${tab.offsetWidth}px`;indicator.style.height=`${tab.offsetHeight}px`;indicator.style.transform=`translate(${tab.offsetLeft}px,${tab.offsetTop}px)`;indicator.style.opacity='1';if(scrollIntoView&&nav.scrollWidth>nav.clientWidth+2){const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;nav.scrollTo({left:Math.max(0,tab.offsetLeft-nav.clientWidth/2+tab.offsetWidth/2),behavior:reduce?'auto':'smooth'});}}
   function animateCount(el,text){if(!el)return;text=String(text);const previous=el.dataset.value;el.dataset.value=text;if(previous===undefined){el.textContent=text;return;}if(previous===text)return;const target=text.split('/').map(v=>parseInt(v,10)),from=previous.split('/').map(v=>parseInt(v,10)||0);const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;el.animate?.([{transform:'translateY(0)'},{transform:'translateY(-3px)'},{transform:'none'}],{duration:500,easing:'cubic-bezier(.3,1.35,.55,1)'});if(reduce||target.some(Number.isNaN)){el.textContent=text;return;}cancelAnimationFrame(el._countFrame);const start=performance.now(),duration=550;const step=now=>{const t=Math.min(1,(now-start)/duration),e=1-Math.pow(1-t,3);el.textContent=target.map((v,i)=>Math.round((from[i]||0)+(v-(from[i]||0))*e)).join(' / ');if(t<1)el._countFrame=requestAnimationFrame(step);};el._countFrame=requestAnimationFrame(step);}
   function getContextMatch(scope,ownerId,matchId){if(scope==='filler'){const match=(state.fillerMatches||[]).find(m=>m.id===matchId);return match?{scope,owner:{id:'avulsa'},match,filler:true}:null;}if(scope==='special'){const pair=state.specialPairs.find(p=>p.id===ownerId);return pair?{scope,owner:pair,match:pair.matches.find(m=>m.id===matchId),pair}:null;}if(scope==='playoff'){const map=state.playoffMaps.find(p=>p.id===ownerId);return map?{scope,owner:map,match:map.matches.find(m=>m.id===matchId),map}:null;}const group=getGroup(ownerId);return group?{scope:'group',owner:group,match:group.matches.find(m=>m.id===matchId),group}:null;}
@@ -3076,7 +3188,7 @@ body.admin-mode .needs-adm{display:none}
   function releaseScroll(){anchorHold++;}
   function keepScroll(fn){const view=activeView(),anchors=captureAnchors();fn();if(!anchors.length||activeView()!==view)return;for(const a of anchors){const find=()=>[...document.querySelectorAll(a.sel)].find(el=>el.offsetParent)||null;if(find()){holdScroll(find,a.y);return;}}}
   function renderAll(){keepScroll(renderAllNow);}
-  function renderAllNow(){fxBeforeRender();ensureExtendedState();renderLive();refreshCustomCrests();if($('crestDialog')?.open)renderCrestManager();invalidateDiscipline();syncSpecialFixtures();syncBrackets();normalizeAgendaReferences();state.groups.forEach(g=>g.matches.forEach(normalizeScorers));state.specialPairs.forEach(p=>p.matches.forEach(normalizeScorers));state.playoffMaps.forEach(map=>map.matches.forEach(normalizeScorers));renderCompetitionIdentity();renderCategoryManager();$('groupsContainer').innerHTML=!state.groups.length?noGroupsBlock():state.groups.map(renderGroup).join('');$('groupsContainer').querySelectorAll('.team-manage-drawer').forEach(details=>details.addEventListener('toggle',()=>{const id=details.dataset.groupTeamsDrawer;if(!id)return;if(details.open)expandedTeamGroups.add(id);else expandedTeamGroups.delete(id);}));$('groupsContainer').querySelectorAll('.matches-drawer').forEach(details=>details.addEventListener('toggle',()=>{const id=details.dataset.groupMatchesDrawer;if(!id)return;if(details.open){expandedMatchGroups.add(id);const list=details.querySelector('.match-list'),group=getGroup(id);if(list&&group&&!list.childElementCount)list.innerHTML=groupMatchListMarkup(group);}else expandedMatchGroups.delete(id);syncExpandAllButtons();}));renderSpecialPairs();renderSummary();renderStandingsCriteria();state.groups.forEach(renderStandings);requestViewRender('overview');requestPlayersRender();requestViewRender('playoffs');renderAgenda();requestViewRender('matchday');requestViewRender('stats');renderHistoryUI();syncExpandAllButtons();renderDisciplineRules();refreshLiveViews();autoSaveLocal();fxAfterRender();}
+  function renderAllNow(){fxBeforeRender();ensureExtendedState();renderLive();refreshCustomCrests();if($('crestDialog')?.open)renderCrestManager();invalidateDiscipline();syncSpecialFixtures();syncBrackets();normalizeAgendaReferences();state.groups.forEach(g=>g.matches.forEach(normalizeScorers));state.specialPairs.forEach(p=>p.matches.forEach(normalizeScorers));state.playoffMaps.forEach(map=>map.matches.forEach(normalizeScorers));renderCompetitionIdentity();renderCategoryManager();$('groupsContainer').innerHTML=!state.groups.length?noGroupsBlock():state.groups.map(renderGroup).join('');$('groupsContainer').querySelectorAll('.team-manage-drawer').forEach(details=>details.addEventListener('toggle',()=>{const id=details.dataset.groupTeamsDrawer;if(!id)return;if(details.open)expandedTeamGroups.add(id);else expandedTeamGroups.delete(id);}));$('groupsContainer').querySelectorAll('.matches-drawer').forEach(details=>details.addEventListener('toggle',()=>{const id=details.dataset.groupMatchesDrawer;if(!id)return;if(details.open){expandedMatchGroups.add(id);const list=details.querySelector('.match-list'),group=getGroup(id);if(list&&group&&!list.childElementCount)list.innerHTML=groupMatchListMarkup(group);}else expandedMatchGroups.delete(id);syncExpandAllButtons();}));renderSpecialPairs();renderSummary();renderStandingsCriteria();state.groups.forEach(renderStandings);requestViewRender('overview');requestPlayersRender();requestViewRender('playoffs');renderAgenda();requestViewRender('matchday');requestViewRender('stats');syncRegulationTab();requestViewRender('regulation');renderHistoryUI();syncExpandAllButtons();renderDisciplineRules();refreshLiveViews();autoSaveLocal();fxAfterRender();}
   function cleanScorersForPlayers(ids){if(!ids.size)return;for(const match of allMatches()){normalizeScorers(match);match.homeScorers=match.homeScorers.map(v=>ids.has(String(v))?'':v);match.awayScorers=match.awayScorers.map(v=>ids.has(String(v))?'':v);}}
   function addPlayer(teamId,name,goals=0){const context=findTeamContext(teamId);if(!context)throw new Error('Selecione um time válido.');const clean=String(name||'').trim();if(!clean)throw new Error('Informe o nome do jogador.');if(state.players.some(p=>p.teamId===teamId&&p.name.localeCompare(clean,'pt-BR',{sensitivity:'base'})===0))throw new Error('Esse jogador já está cadastrado neste time.');const limit=Math.max(1,Math.min(40,Math.floor(Number(state.competitionInfo?.maxPlayersPerTeam)||16)));const current=state.players.filter(p=>p.teamId===teamId).length;if(current>=limit)throw new Error(`O limite desta competição é de ${limit} jogadores por equipe. Aumente o limite na identificação do campeonato se necessário.`);const player={id:newId('player'),teamId,name:clean,goals:Math.max(0,Math.floor(Number(goals)||0)),yellowCardState:0,redCardState:0,yellowCards:[],redCards:[]};state.players.push(player);return player;}
   function ctxForElement(el){return getContextMatch(el.dataset.scope,el.dataset.owner,el.dataset.match);}
@@ -3159,6 +3271,7 @@ body.admin-mode .needs-adm{display:none}
     const result=normalizeLoadedBase(data);
     result.disciplineRules=normalizeDisciplineRules(data.disciplineRules);
     result.live=normalizeLive(data.live);
+    result.regulation=normalizeRegulation(data.regulation);
     (result.agendaRounds||[]).forEach(r=>{r.date=fixShortYear(r.date);});
     const rawPlayers=new Map((Array.isArray(data.players)?data.players:[]).filter(p=>p&&typeof p==='object').map(p=>[String(p.id),p]));
     result.players.forEach(p=>{const raw=rawPlayers.get(p.id);p.yellowLinks=Array.isArray(raw?.yellowLinks)?raw.yellowLinks.map(v=>String(v||'')):[];p.redLinks=Array.isArray(raw?.redLinks)?raw.redLinks.map(v=>String(v||'')):[];});
@@ -3251,6 +3364,7 @@ body.admin-mode .needs-adm{display:none}
     if(!Array.isArray(state.fillerMatches))state.fillerMatches=[];
     state.disciplineRules=normalizeDisciplineRules(state.disciplineRules);
     state.live=normalizeLive(state.live);
+    if(!state.regulation||typeof state.regulation!=='object')state.regulation=normalizeRegulation(null);
     if(!Array.isArray(state.categories)||!state.categories.length)state.categories=[{id:DEFAULT_CATEGORY_ID,name:'Geral'}];
     if(!state.categories.some(c=>c.id===DEFAULT_CATEGORY_ID)&&!state.categories.length)state.categories.push({id:DEFAULT_CATEGORY_ID,name:'Geral'});
     const valid=new Set(state.categories.map(c=>c.id));
@@ -3287,7 +3401,7 @@ body.admin-mode .needs-adm{display:none}
     catch(error){undoStack.push(entry);showToast('Não foi possível desfazer: '+(error.message||'save anterior inválido'));}
     renderHistoryUI();autoSaveLocal();
   }
-  function mutationLabel(ev){const target=ev.target;const form=target.closest?.('form');if(form?.id==='bracketForm')return 'Gerar mata-mata';if(form?.id==='liveForm')return 'Alterar transmissão ao vivo';if(target.closest?.('.round-shift'))return 'Ajustar horário da rodada';if(target.closest?.('.round-postpone'))return 'Adiar rodada em 1 dia';if(form?.id==='scheduleGeneratorForm'&&form.elements.generatorSource?.value==='unscheduled')return 'Sortear jogos sem data em rodadas';if(target.closest?.('.match-card-give'))return 'Lançar cartão na partida';if(target.closest?.('.match-card-remove'))return 'Remover cartão da partida';if(target.closest?.('.match-wo-btn,.wo-choice'))return 'Registrar ou desfazer W.O.';if(target.closest?.('.bracket-advance'))return 'Definir classificado no mata-mata';if(target.closest?.('.delete-bracket'))return 'Remover chaveamento';if(target.closest?.('[data-discipline-rule]'))return 'Alterar regras de suspensão';if(form?.id==='agendaRoundForm')return 'Criar rodada';if(form?.id==='categoryAddForm')return 'Adicionar categoria';if(form?.id==='competitionInfoForm')return 'Atualizar identificação do campeonato';if(form?.id==='scheduleGeneratorForm')return 'Gerar tabela automática';if(form?.id==='agendaBoardNewRoundForm')return 'Adicionar rodada pelo editor visual';if(form?.classList?.contains('agenda-match-form'))return 'Adicionar partida à agenda';if(form?.classList?.contains('team-add'))return 'Adicionar equipe';if(form?.classList?.contains('gp-add-player'))return 'Cadastrar jogador';if(form?.classList?.contains('team-bulk-import-form'))return 'Importar elenco de jogadores';if(form?.classList?.contains('team-staff-form'))return 'Atualizar comissão técnica';if(form?.id==='playoffMapAddForm')return 'Criar mapa de playoffs';if(form?.classList?.contains('playoff-map-edit-groups'))return 'Alterar chaves participantes dos playoffs';
+  function mutationLabel(ev){const target=ev.target;const form=target.closest?.('form');if(form?.id==='bracketForm')return 'Gerar mata-mata';if(form?.id==='regulationForm')return 'Atualizar regulamento';if(form?.id==='liveForm')return 'Alterar transmissão ao vivo';if(target.closest?.('.round-shift'))return 'Ajustar horário da rodada';if(target.closest?.('.round-postpone'))return 'Adiar rodada em 1 dia';if(form?.id==='scheduleGeneratorForm'&&form.elements.generatorSource?.value==='unscheduled')return 'Sortear jogos sem data em rodadas';if(target.closest?.('.match-card-give'))return 'Lançar cartão na partida';if(target.closest?.('.match-card-remove'))return 'Remover cartão da partida';if(target.closest?.('.match-wo-btn,.wo-choice'))return 'Registrar ou desfazer W.O.';if(target.closest?.('.bracket-advance'))return 'Definir classificado no mata-mata';if(target.closest?.('.delete-bracket'))return 'Remover chaveamento';if(target.closest?.('[data-discipline-rule]'))return 'Alterar regras de suspensão';if(form?.id==='agendaRoundForm')return 'Criar rodada';if(form?.id==='categoryAddForm')return 'Adicionar categoria';if(form?.id==='competitionInfoForm')return 'Atualizar identificação do campeonato';if(form?.id==='scheduleGeneratorForm')return 'Gerar tabela automática';if(form?.id==='agendaBoardNewRoundForm')return 'Adicionar rodada pelo editor visual';if(form?.classList?.contains('agenda-match-form'))return 'Adicionar partida à agenda';if(form?.classList?.contains('team-add'))return 'Adicionar equipe';if(form?.classList?.contains('gp-add-player'))return 'Cadastrar jogador';if(form?.classList?.contains('team-bulk-import-form'))return 'Importar elenco de jogadores';if(form?.classList?.contains('team-staff-form'))return 'Atualizar comissão técnica';if(form?.id==='playoffMapAddForm')return 'Criar mapa de playoffs';if(form?.classList?.contains('playoff-map-edit-groups'))return 'Alterar chaves participantes dos playoffs';
     if(target.closest?.('.agenda-board-program,.agenda-board-unschedule'))return 'Mover partida para / da área sem data prevista';if(target.closest?.('.score-input'))return 'Atualizar placar';if(target.closest?.('.goal-scorer'))return 'Atribuir gol a jogador';if(target.closest?.('.card-cycle,.card-add'))return 'Atualizar cartões de jogador';if(target.closest?.('.match-status-toggle'))return 'Alterar situação da partida';if(target.closest?.('.reorder-agenda-match,.agenda-move-round,.agenda-board-round-order,.agenda-board-match'))return 'Reordenar agenda';if(target.closest?.('.move-group'))return 'Reordenar chaves';if(target.closest?.('.move-standing-criterion'))return 'Alterar critério de desempate';if(target.closest?.('.close-group-btn'))return 'Fechar / reabrir chave';if(target.closest?.('.delete-player'))return 'Excluir jogador';if(target.closest?.('.edit-player'))return 'Abrir edição de jogador';if(form?.id==='playerEditForm')return 'Editar jogador';if(target.closest?.('.agenda-board-delete-round,.delete-agenda-round'))return 'Excluir rodada e mover partidas para ainda sem data';if(target.closest?.('.delete-team,.delete-group,.delete-playoff-map,.remove-match,.delete-category'))return 'Excluir item';if(target.closest?.('#addGroupBtn'))return 'Adicionar chave';if(target.closest?.('#addSpecialPairBtn'))return 'Criar par de chaves especiais';if(target.closest?.('#clearAgendaBtn'))return 'Limpar completamente a agenda';if(target.closest?.('.regenerate-special-fixtures'))return 'Recriar duelos cruzados';if(target.closest?.('#finishChampionshipBtn'))return 'Encerrar campeonato';if(target.closest?.('#clearCompetitionLogoBtn'))return 'Remover logotipo do campeonato';if(target.closest?.('#resetStandingsCriteria'))return 'Restaurar critérios de desempate padrão';if(target.closest?.('[data-category-name]'))return 'Renomear categoria';if(target.closest?.('[data-group-category]'))return 'Alterar categoria da chave';if(target.closest?.('.group-name'))return 'Renomear chave';if(target.closest?.('.agenda-round-name,.agenda-round-date,.agenda-round-time'))return 'Editar rodada';if(target.closest?.('[data-player-manual-goals]'))return 'Atualizar gols extras';if(target.closest?.('[data-map-name]'))return 'Renomear mapa de playoffs';if(target.closest?.('.board-round-date,.board-round-time'))return 'Editar programação da rodada';if(target.closest?.('.agenda-board-round-order,.agenda-board-round-drag'))return 'Reordenar rodadas no editor visual';if(target.closest?.('.agenda-board-match'))return 'Reordenar partidas no editor visual';if(target.closest?.('.agenda-board-column'))return 'Mover partida entre rodadas';return 'Atualizar campeonato';
   }
   function isMutationEvent(ev){const target=ev.target;if(!target)return false;
@@ -3864,7 +3978,7 @@ body.admin-mode .needs-adm{display:none}
 
   function printReport(view){
     const root=$('printReportRoot');if(!root)return;
-    const renderers={manage:reportManage,agenda:reportAgenda,overview:reportOverview,players:reportPlayers,stats:reportStats,playoffs:reportPlayoffs};
+    const renderers={manage:reportManage,agenda:reportAgenda,overview:reportOverview,players:reportPlayers,stats:reportStats,playoffs:reportPlayoffs,regulation:reportRegulation};
     const labels={manage:'report-portrait',agenda:'report-portrait',overview:'report-portrait',players:'report-portrait',playoffs:'report-portrait'};
     closeGoalBubbles();autoSaveLocal();root.className=`print-report-root ${labels[view]||'report-portrait'}`;root.innerHTML=`<article class="report-page">${(renderers[view]||reportOverview)()}</article>`;root.setAttribute('aria-hidden','false');document.body.classList.add('print-report-mode');
     // Wait one frame so all report tables have their final dimensions before print preview opens.
@@ -3996,7 +4110,7 @@ body.admin-mode .needs-adm{display:none}
   try{setAdminMode(localStorage.getItem(ADM_STORAGE_KEY)==='on');}catch(_){setAdminMode(false);}
   // Com a agenda montada, o site abre direto no Dia de jogo (primeira aba); sem rodadas, abre em Chaves para montar o campeonato
   requestAnimationFrame(()=>{if((state.agendaRounds||[]).length&&activeView()==='manage'&&!document.body.classList.contains('tv-window'))setView('matchday');});
-  $('manageTab').addEventListener('click',()=>setView('manage'));$('agendaTab').addEventListener('click',()=>setView('agenda'));$('matchdayTab').addEventListener('click',()=>setView('matchday'));$('overviewTab').addEventListener('click',()=>setView('overview'));$('playersTab').addEventListener('click',()=>setView('players'));$('statsTab').addEventListener('click',()=>setView('stats'));$('playoffsTab').addEventListener('click',()=>setView('playoffs'));
+  $('manageTab').addEventListener('click',()=>setView('manage'));$('agendaTab').addEventListener('click',()=>setView('agenda'));$('matchdayTab').addEventListener('click',()=>setView('matchday'));$('overviewTab').addEventListener('click',()=>setView('overview'));$('playersTab').addEventListener('click',()=>setView('players'));$('statsTab').addEventListener('click',()=>setView('stats'));$('playoffsTab').addEventListener('click',()=>setView('playoffs'));$('regulationTab').addEventListener('click',()=>setView('regulation'));
   $('playersTableContainer').addEventListener('click',ev=>{const editButton=ev.target.closest('.edit-player');if(editButton&&$('playersTableContainer').contains(editButton)){ev.preventDefault();ev.stopPropagation();openPlayerEditDialog(editButton.dataset.playerEdit);return;}const deleteButton=ev.target.closest('.delete-player');if(!deleteButton||!$('playersTableContainer').contains(deleteButton))return;ev.preventDefault();ev.stopPropagation();deletePlayerById(deleteButton.dataset.player);});
   $('playerEditForm').addEventListener('submit',savePlayerEdits);$('playerEditDelete').addEventListener('click',()=>{const id=String($('playerEditId').value||'');closePlayerEditDialog();deletePlayerById(id);});$('playerEditCancel').addEventListener('click',closePlayerEditDialog);
   document.addEventListener('submit',handleSubmit);document.addEventListener('change',handleChange);
@@ -5201,6 +5315,185 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     if(ev.submitter?.value==='export'){exportPublicSave();return;}
     showToast(liveIsOn()===before?'Transmissão atualizada. Exporte o save para o site público.':liveIsOn()?'Transmissão ligada. Exporte o save para ela aparecer no site.':'Transmissão desligada. Exporte o save para ela sair do site.');
   });
+
+  // ===== Regulamento: o PDF é lido na gestão e vira texto do próprio site =====
+  // Formato guardado no save: um parágrafo por linha; "# " capítulo, "## " seção, "- " item, "| a | b |" tabela
+  const PDF_LIB='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/';
+  function normalizeRegulation(raw){const r=raw&&typeof raw==='object'?raw:{};const text=String(r.text||'').replace(/\r\n?/g,'\n').slice(0,400000).trim();return {title:String(r.title||'').trim().slice(0,200),text,file:text?String(r.file||'').slice(0,200):'',updatedAt:text?String(r.updatedAt||''):''};}
+  function parseRegulation(text){
+    const chapters=[];let current=null,table=null;const open=(title='')=>{current={title,blocks:[]};chapters.push(current);};
+    for(const raw of String(text||'').split('\n')){
+      const line=raw.trim();if(!line.startsWith('|'))table=null;if(!line)continue;
+      if(/^#\s/.test(line)){open(line.slice(2).trim());continue;}if(!current)open();
+      if(/^##+\s/.test(line)){current.blocks.push({type:'sub',text:line.replace(/^#+\s*/,'')});continue;}
+      if(line.startsWith('|')){const row=line.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());if(!table){table={type:'table',rows:[]};current.blocks.push(table);}table.rows.push(row);continue;}
+      let m;
+      if((m=line.match(/^((?:Art\.?|Artigo)\s*\d+(?:\.\d+)?\s*[º°ªo]?(?:-[A-Z])?)\s*[-–—.:]*\s*(.*)$/i)))current.blocks.push({type:'art',label:m[1].trim(),text:m[2]});
+      else if((m=line.match(/^(§\s*\d+\s*[º°ªo]?|Par[áa]grafo\s+[úu]nico)\s*[-–—.:]*\s*(.*)$/i)))current.blocks.push({type:'par',label:m[1].trim(),text:m[2]});
+      else if((m=line.match(/^([IVXLC]+)\s*[-–—.)]\s*(.+)$/)))current.blocks.push({type:'inc',label:m[1],text:m[2]});
+      else if((m=line.match(/^([a-z])\s*[).]\s+(.+)$/i)))current.blocks.push({type:'ali',label:m[1]+')',text:m[2]});
+      else if((m=line.match(/^(\d+(?:\.\d+)+)\.?\s*[-–—)]?\s+(.+)$/))||(m=line.match(/^(\d+)\s*[-–—.)]\s+(.+)$/)))current.blocks.push({type:m[1].split('.').length>2?'inc':'num',label:m[1],text:m[2]});
+      else if((m=line.match(/^[-•●▪◦‣*]\s+(.+)$/)))current.blocks.push({type:'item',text:m[1]});
+      else current.blocks.push({type:'p',text:line});
+    }
+    return chapters.filter(c=>c.title||c.blocks.length);
+  }
+  function regulationBlocks(blocks){
+    return blocks.map(b=>{const t=escapeHtml(b.text||'');
+      if(b.type==='sub')return `<h4>${t}</h4>`;
+      if(b.type==='table'){const cols=Math.max(...b.rows.map(r=>r.length)),cells=(r,tag)=>Array.from({length:cols},(_,i)=>`<${tag}>${escapeHtml(r[i]||'')}</${tag}>`).join('');return `<div class="reg-table-wrap"><table><thead><tr>${cells(b.rows[0],'th')}</tr></thead><tbody>${b.rows.slice(1).map(r=>`<tr>${cells(r,'td')}</tr>`).join('')}</tbody></table></div>`;}
+      return `<p class="reg-${b.type}">${b.label?`<b>${escapeHtml(b.label)}</b> `:''}<span>${t}</span></p>`;}).join('');
+  }
+  function regulationHtml(text){return parseRegulation(text).map((c,i)=>`<section class="reg-chapter" id="reg-${i}">${c.title?`<h3>${escapeHtml(c.title)}</h3>`:''}${regulationBlocks(c.blocks)}</section>`).join('');}
+  let regulationSpy=null;
+  function renderRegulation(){
+    const root=$('regulationContainer');if(!root)return;const reg=normalizeRegulation(state.regulation),has=Boolean(reg.text);
+    measureRegulationTop();document.querySelectorAll('[data-reg-has]').forEach(el=>{el.hidden=!has;});const imp=$('regulationImportLabel');if(imp)imp.textContent=has?'Trocar PDF':'Importar PDF';
+    const key=`${reg.title}\n${reg.text}\n${reg.updatedAt}`;if(root.dataset.ready&&root._key===key)return;root._key=key;root.dataset.ready='1';regulationSpy?.disconnect();
+    if(!has){root.innerHTML=`<div class="no-groups">${emptyBlock('search',PUBLIC_MODE?'O regulamento ainda não foi publicado.':'Nenhum regulamento ainda. Importe o PDF e ele vira uma página do site.<span class="needs-adm"> Ligue o Modo ADM para começar.</span>')}${PUBLIC_MODE?'':`<div class="reg-empty-actions admin-only"><button type="button" class="btn btn-primary" data-reg-import>${ico('upload','ico-sm')}Importar PDF</button><button type="button" class="btn btn-soft" data-reg-edit>${ico('edit','ico-sm')}Escrever ou colar o texto</button></div>`}</div>`;return;}
+    const chapters=parseRegulation(reg.text),toc=chapters.map((c,i)=>c.title?`<li><a href="#reg-${i}" data-reg-go="${i}">${escapeHtml(c.title)}</a></li>`:'').join('');
+    const when=reg.updatedAt?new Date(reg.updatedAt):null;
+    root.innerHTML=`<div class="reg-layout ${toc?'':'no-toc'}">
+      ${toc?`<details class="reg-toc" ${innerWidth>900?'open':''}><summary>${ico('list','ico-sm')}Sumário${ico('chevron','ico-sm reg-toc-arrow')}</summary><ol>${toc}</ol></details>`:''}
+      <div class="reg-main"><header class="reg-head"><div><h3>${escapeHtml(reg.title||'Regulamento')}</h3>${when&&!isNaN(when)?`<p>Atualizado em ${when.toLocaleDateString('pt-BR')}</p>`:''}</div></header>
+      <div class="reg-search"><input type="search" id="regulationSearch" placeholder="Buscar no regulamento" aria-label="Buscar no regulamento" autocomplete="off"><span id="regulationHits" aria-live="polite"></span><button type="button" class="reg-step" data-reg-hit="-1" aria-label="Resultado anterior" hidden>${ico('chevron','ico-sm')}</button><button type="button" class="reg-step is-next" data-reg-hit="1" aria-label="Próximo resultado" hidden>${ico('chevron','ico-sm')}</button></div>
+      <article class="reg-doc">${regulationHtml(reg.text)}</article></div></div>`;
+    if(toc&&'IntersectionObserver' in window){regulationSpy=new IntersectionObserver(list=>{const hit=list.filter(e=>e.isIntersecting)[0];if(!hit)return;const id=hit.target.id.slice(4);root.querySelectorAll('[data-reg-go]').forEach(a=>a.classList.toggle('is-current',a.dataset.regGo===id));},{rootMargin:'-170px 0px -60% 0px'});root.querySelectorAll('.reg-chapter').forEach(s=>regulationSpy.observe(s));}
+  }
+  // Altura do menu fixo do celular, para a busca e os capítulos pararem logo abaixo dele
+  function measureRegulationTop(){const bar=document.querySelector('.sidebar');document.documentElement.style.setProperty('--reg-top',`${innerWidth<=900&&bar&&bar.offsetWidth>innerWidth*.8?bar.offsetHeight:0}px`);}
+  window.addEventListener('resize',measureRegulationTop,{passive:true});
+  function syncRegulationTab(){const tab=$('regulationTab');if(!tab)return;const has=Boolean(state.regulation?.text);tab.hidden=PUBLIC_MODE&&!has;if(tab.hidden&&activeView()==='regulation')setView('matchday');}
+  // Busca: destaca os trechos sem diferenciar acentos; Enter vai para o próximo
+  let regulationHit=-1;
+  function searchRegulation(query){
+    const doc=document.querySelector('.reg-doc');if(!doc)return;doc.querySelectorAll('mark').forEach(m=>m.replaceWith(m.textContent));doc.normalize();regulationHit=-1;
+    const fold=s=>[...s].map(c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'')[0]||c).join('').toLowerCase(),q=fold(query.trim()),info=$('regulationHits');
+    const steps=on=>document.querySelectorAll('.reg-step').forEach(b=>{b.hidden=!on;});steps(false);if(q.length<2){info.textContent='';return;}
+    const walker=document.createTreeWalker(doc,NodeFilter.SHOW_TEXT),nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);let count=0;
+    for(const node of nodes){const text=node.data,low=fold(text);if(low.length!==text.length)continue;let at=low.indexOf(q);if(at<0)continue;const frag=document.createDocumentFragment();let from=0;
+      while(at>=0){frag.append(text.slice(from,at));const mark=document.createElement('mark');mark.textContent=text.slice(at,at+q.length);frag.append(mark);count++;from=at+q.length;at=low.indexOf(q,from);}frag.append(text.slice(from));node.replaceWith(frag);}
+    info.textContent=count?`${count} ${count===1?'resultado':'resultados'}`:'Nada encontrado';steps(count>1);if(count)goToRegulationHit(1);
+  }
+  function goToRegulationHit(step){const marks=[...document.querySelectorAll('.reg-doc mark')];if(!marks.length)return;marks[regulationHit]?.classList.remove('is-hit');regulationHit=(regulationHit+step+marks.length)%marks.length;const m=marks[regulationHit];m.classList.add('is-hit');m.scrollIntoView({block:'center',behavior:fxOK()?'smooth':'auto'});$('regulationHits').textContent=`${regulationHit+1} de ${marks.length}`;}
+  let regulationSearchTimer=null;
+  document.addEventListener('input',ev=>{if(ev.target.id!=='regulationSearch')return;clearTimeout(regulationSearchTimer);regulationSearchTimer=setTimeout(()=>searchRegulation(ev.target.value),180);});
+  document.addEventListener('keydown',ev=>{if(ev.target.id==='regulationSearch'&&ev.key==='Enter'){ev.preventDefault();goToRegulationHit(ev.shiftKey?-1:1);}});
+
+  // ---------- Leitura do PDF ----------
+  const REG_HEAD=/^(T[ÍI]TULO|CAP[ÍI]TULO|ANEXO|SE[ÇC][ÃA]O)\s+([IVXLC]+|\d+|[ÚU]NIC[OA]|[A-Z])\b\s*[º°ª]?/i;
+  const REG_MARK=/^((Art\.?|Artigo)\s*\d+|§|Par[áa]grafo\s+[úu]nico|[IVXLC]+\s*[-–—)]\s|[a-z]\s*\)\s|[•●▪◦‣]\s*|[-–]\s+|\d+(\.\d+)+\.?\s+|Obs(erva[çc][ãa]o)?\s*[.:])/i;
+  const REG_NUM=/^\d+\s*[-–—.)]\s+\S/;
+  function regulationFromPages(pages){
+    // 1) junta os pedaços em linhas, com células quando há um vão grande no meio
+    const lines=[];
+    pages.forEach((page,pi)=>{
+      const toLines=items=>{const rows=[];[...items].sort((a,b)=>a.y-b.y||a.x-b.x).forEach(it=>{const row=rows[rows.length-1];if(row&&Math.abs(row.y-it.y)<Math.max(2,Math.min(row.size,it.size)*.45)){row.items.push(it);row.size=Math.max(row.size,it.size);}else rows.push({y:it.y,size:it.size,items:[it]});});
+        return rows.map(row=>{row.items.sort((a,b)=>a.x-b.x);const cells=[];let cell=null,bold=0,chars=0;const sizes={};
+          row.items.forEach(it=>{const gap=cell?it.x-cell.right:0;if(!cell||gap>Math.max(16,row.size*1.9)){cell={x:it.x,right:it.x+it.w,text:it.s};cells.push(cell);}else{if(gap>it.size*.16&&!/\s$/.test(cell.text)&&!/^\s/.test(it.s))cell.text+=' ';cell.text+=it.s;cell.right=Math.max(cell.right,it.x+it.w);}const n=it.s.trim().length;chars+=n;if(it.bold)bold+=n;sizes[it.size.toFixed(1)]=(sizes[it.size.toFixed(1)]||0)+n;});
+          cells.forEach(c=>{c.text=c.text.replace(/\s+/g,' ').trim();});while(cells.length>1&&cells[0].text.length<=9&&(REG_MARK.test(cells[0].text+' ')||REG_NUM.test(cells[0].text+' x')||/^\d+(\.\d+)*\.?$/.test(cells[0].text)&&cells.length===2&&cells[1].x-cells[0].right<50)){cells[1].text=`${cells[0].text} ${cells[1].text}`;cells[1].x=cells[0].x;cells.shift();}
+          const size=Number(Object.entries(sizes).sort((a,b)=>b[1]-a[1])[0]?.[0]||row.size);
+          return {page:pi,y:row.y/page.h,py:row.y,size,x:cells[0].x,right:cells[cells.length-1].right,cells,text:cells.map(c=>c.text).join(' ').trim(),bold:chars>0&&bold/chars>.85,w:page.w};}).filter(l=>l.text);};
+      const mid=page.w/2,all=toLines(page.items),split=all.filter(l=>{const i=l.cells.findIndex(c=>c.x>=mid-4);return i===1&&l.cells.length===2&&l.cells[0].right<=mid+4&&l.cells[0].text.length>24&&l.cells[1].text.length>18;}).length;
+      if(all.length>8&&split/all.length>.55)lines.push(...toLines(page.items.filter(i=>i.x<mid-4)),...toLines(page.items.filter(i=>i.x>=mid-4)).map(l=>({...l,column:true})));else lines.push(...all);
+    });
+    // 2) tira cabeçalho e rodapé repetidos, número de página e o sumário pontilhado do próprio PDF
+    // Só sai o que está isolado na borda (separado do texto por um vão), na mesma altura e repetido nas páginas: nunca uma linha do texto corrido
+    const usual=[];lines.forEach((l,i)=>{const p=lines[i-1];if(p&&p.page===l.page&&l.py>p.py)usual.push(l.py-p.py);});usual.sort((a,b)=>a-b);const pace=usual[Math.floor(usual.length*.35)]||14;
+    const edge=new Set();pages.forEach((_,pi)=>{const own=lines.filter(l=>l.page===pi).sort((a,b)=>a.py-b.py);for(const list of [own,[...own].reverse()]){for(let i=0;i<Math.min(4,list.length-1);i++){const l=list[i];if(list===own?l.y>.14:l.y<.86)break;if(Math.abs(list[i+1].py-l.py)>pace*1.7){list.slice(0,i+1).forEach(x=>edge.add(x));break;}}}});
+    const sig=l=>l.text.toLowerCase().replace(/\d+/g,'#'),repeated=l=>new Set(lines.filter(o=>edge.has(o)&&sig(o)===sig(l)&&Math.abs(o.y-l.y)<.012).map(o=>o.page)).size,dropped=[];
+    let body=lines.filter(l=>{
+      if(edge.has(l)){if(/^(p[áa]g(ina)?\.?\s*)?[-–]?\s*\d+\s*[-–]?(\s*(\/|de)\s*\d+)?$/i.test(l.text))return false;if(pages.length>1&&repeated(l)>=Math.max(2,Math.ceil(pages.length*.5))){if(!dropped.includes(l.text))dropped.push(l.text);return false;}}
+      return !/(\.\s?){6,}\s*\d+$/.test(l.text)&&!/^_{6,}$/.test(l.text)&&!/^(sum[áa]rio|[íi]ndice)$/i.test(l.text);});
+    if(!body.length)return {title:'',text:''};
+    // 3) medidas típicas do documento
+    const weight={};body.forEach(l=>{const k=l.size.toFixed(1);weight[k]=(weight[k]||0)+l.text.length;});const base=Number(Object.entries(weight).sort((a,b)=>b[1]-a[1])[0][0]);
+    const normal=body.filter(l=>Math.abs(l.size-base)<.6),sorted=a=>[...a].sort((x,y)=>x-y),pick=(a,q)=>a.length?sorted(a)[Math.min(a.length-1,Math.floor(a.length*q))]:0;
+    const gaps=[];body.forEach((l,i)=>{const p=body[i-1];if(p&&p.page===l.page&&l.py>p.py&&l.py-p.py<base*3)gaps.push(l.py-p.py);});const step=pick(gaps,.35)||base*1.3,left=pick(normal.map(l=>l.x),.1),right=pick(normal.map(l=>l.right),.9);
+    const upper=t=>{const s=t.replace(/[^A-Za-zÀ-ÿ]/g,'');return s.length>3&&s===s.toUpperCase();},ended=t=>/[.;:!?…]["”)]?$/.test(t);
+    const centered=l=>Math.abs((l.x+l.right)/2-l.w/2)<l.w*.04&&l.x>left+base*2;
+    const heading=(l,prev)=>{const t=l.text;if(t.length>130||l.cells.length>2)return 0;
+      if(REG_HEAD.test(t)&&(upper(t.split(/\s/)[0])||l.bold||centered(l)||t.length<60)&&(!prev||ended(prev.text)||prev.head||centered(l)||l.bold||l.page!==prev.page||l.py-prev.py>step*1.3))return /^SE/i.test(t)?2:1;
+      if(/^((Art\.?|Artigo)\s*\d+|§|Par[áa]grafo\s+[úu]nico)/i.test(t))return 0;
+      if(/^[a-z]\s*\)|^[•●▪◦‣]/i.test(t))return 0;
+      if(l.size>base*1.14)return l.size>bigSize*.97?1:2;
+      const spaced=!prev||l.page!==prev.page||l.py-prev.py>step*1.25||prev.head;
+      if(/[;,]$/.test(t)||(/\.$/.test(t)&&!upper(t)))return 0;
+      if(upper(t)&&t.length>4&&(spaced||l.bold||centered(l)))return /^\d+(\.\d+)+/.test(t)?2:REG_NUM.test(t)||l.bold?1:2;
+      if(l.bold&&spaced&&t.length<90&&(!prev||ended(prev.text)||prev.head||prev.bold===false))return /^\d+(\.\d+)+/.test(t)?2:REG_NUM.test(t)?1:2;
+      return 0;};
+    // 4) título do documento: o maior texto do começo, ou a linha que diz "Regulamento"
+    let title='',start=0;const firstHead=body.findIndex(l=>REG_HEAD.test(l.text)||REG_MARK.test(l.text)||REG_NUM.test(l.text)),top=body.slice(0,firstHead<0?6:Math.min(firstHead,10)).filter(l=>l.page===0);
+    if(top.length){const max=Math.max(...top.map(l=>l.size));let pickLines=max>base*1.14?top.filter(l=>l.size>max*.93):top.filter(l=>/regulamento/i.test(l.text)&&l.text.length<140&&(upper(l.text)||l.bold||centered(l))).slice(0,1);if(pickLines.length&&pickLines.length<=4){title=pickLines.map(l=>l.text).join(' ');body=body.filter(l=>!pickLines.includes(l));}}
+    const bigSize=Math.max(0,...body.filter(l=>l.size>base*1.14&&l.text.length<130).map(l=>l.size));
+    // 5) monta os parágrafos
+    const out=[];let para=null,prev=null,table=null;const flush=()=>{if(para){out.push(para);para=null;}};
+    const near=(a,b)=>Math.abs(a-b)<base*1.6;
+    for(let i=start;i<body.length;i++){const l=body[i],next=body[i+1];
+      // tabela: duas linhas seguidas com as mesmas colunas, ou continuação de uma já aberta
+      if(table&&l.page===prev?.page&&l.cells.length>=1&&l.cells.every(c=>table.cols.some(x=>near(x,c.x)))&&(l.cells.length>1||!near(l.x,table.cols[0]))){
+        const row=table.cols.map(x=>l.cells.filter(c=>near(x,c.x)).map(c=>c.text).join(' '));const wrapped=!row[0]||(l.py-prev.py<step*1.15&&l.cells.length<table.cols.length);
+        if(wrapped)row.forEach((t,k)=>{if(t)table.rows[table.rows.length-1][k]=`${table.rows[table.rows.length-1][k]} ${t}`.trim();});else table.rows.push(row);prev=l;continue;}
+      if(table){table.rows.forEach(r=>out.push(`| ${r.map(c=>c.replace(/\|/g,'/')).join(' | ')} |`));table=null;prev={...l,text:'.',head:true,py:l.py-step*2};}
+      if(l.cells.length>1&&next&&next.page===l.page&&next.cells.length===l.cells.length&&next.py-l.py<step*3&&next.cells.every((c,k)=>near(c.x,l.cells[k].x)||near((c.x+c.right)/2,(l.cells[k].x+l.cells[k].right)/2))){flush();table={cols:l.cells.map((c,k)=>Math.min(c.x,next.cells[k].x)),rows:[l.cells.map(c=>c.text)]};table.cols=l.cells.map(c=>c.x);prev=l;continue;}
+      const level=heading(l,prev);
+      if(level){flush();const last=out[out.length-1]||'',open=prev?.head&&/^#+ /.test(last);
+        const onlyLabel=open&&new RegExp(REG_HEAD.source+'\\s*[-–—:.]*$','i').test(last.replace(/^#+ /,'')),sameTitle=open&&prev.level===level&&prev.page===l.page&&l.py-prev.py<step*1.6&&Math.abs(prev.size-l.size)<.6&&!REG_HEAD.test(l.text)&&!REG_NUM.test(l.text)&&!/^\d/.test(l.text)&&(centered(l)||l.size>base*1.14);
+        if(onlyLabel&&!REG_HEAD.test(l.text))out[out.length-1]=`${last.replace(/\s*[-–—:.]+$/,'')} - ${l.text}`;else if(sameTitle&&!onlyLabel)out[out.length-1]=`${last} ${l.text}`;else out.push(`${level===1?'#':'##'} ${l.text}`);
+        prev={...l,head:true,level};continue;}
+      const fresh=!para||!prev||prev.head||REG_MARK.test(l.text)&&!(/^[a-z]\s*\)/i.test(l.text)&&/\($/.test(prev.text))||(REG_NUM.test(l.text)&&(ended(prev.text)||prev.right<right-base*3))
+        ||(l.page===prev.page&&l.py-prev.py>step*1.45&&!(!ended(prev.text)&&/^[a-zà-ÿ]/.test(l.text)))||(l.page!==prev.page&&ended(prev.text)&&(l.x>left+base||prev.right<right-base*2||/^[A-ZÀ-Ý]/.test(l.text)))
+        ||(ended(prev.text)&&prev.right<right-base*4)||(ended(prev.text)&&l.x>prev.x+base*1.2&&l.x>left+base);
+      if(fresh){flush();para=l.text.replace(/^[•●▪◦‣]\s*/,'- ').replace(/^–\s+/,'- ');}
+      else if(/[a-zà-ÿ]-$/.test(para)&&/^[a-zà-ÿ]/.test(l.text))para=/^(se|lo|la|los|las|me|te|nos|lhe|lhes|feira|o|a|os|as)\b/.test(l.text)?para+l.text:para.slice(0,-1)+l.text;
+      else para+=` ${l.text}`;
+      prev={...l,head:false};}
+    flush();if(table)table.rows.forEach(r=>out.push(`| ${r.map(c=>c.replace(/\|/g,'/')).join(' | ')} |`));
+    if(!out.some(l=>/^# /.test(l)))out.forEach((l,i)=>{if(/^## /.test(l))out[i]=l.slice(1);});
+    return {title,dropped,text:out.map((l,i)=>/^#/.test(l)&&i?`\n${l}`:l).join('\n')};
+  }
+  async function readRegulationPdf(file,progress){
+    let lib;try{lib=await import(PDF_LIB+'pdf.min.mjs');}catch(_){throw new Error('Não consegui baixar o leitor de PDF. Confira a internet e tente de novo.');}
+    lib.GlobalWorkerOptions.workerSrc=PDF_LIB+'pdf.worker.min.mjs';
+    let pdf;const task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,verbosity:0,fontExtraProperties:true});
+    try{pdf=await task.promise;}catch(e){throw new Error(e?.name==='PasswordException'?'Esse PDF tem senha. Salve uma cópia sem senha e tente de novo.':'Não consegui abrir esse arquivo. Confira se é um PDF válido.');}
+    try{
+      const pages=[];let chars=0;
+      for(let n=1;n<=pdf.numPages;n++){progress(n,pdf.numPages);const page=await pdf.getPage(n),view=page.getViewport({scale:1}),content=await page.getTextContent();try{await page.getOperatorList();}catch(_){}
+        const isBold=name=>{try{const f=page.commonObjs.has(name)?page.commonObjs.get(name):null;return Boolean(f&&(f.bold||f.black||/bold|black|heavy|semibold|demi/i.test(f.name||'')));}catch(_){return false;}},cache={};
+        const items=content.items.filter(i=>i.str&&i.str.trim()).map(i=>{const t=lib.Util.transform(view.transform,i.transform);return {s:i.str.replace(/[\uf000-\uf0ff]/g,'•'),x:t[4],y:t[5],w:i.width,size:Math.hypot(t[2],t[3])||i.height||10,skew:Math.abs(t[1])>Math.abs(t[0]),bold:cache[i.fontName]??=isBold(i.fontName)};}).filter(i=>!i.skew);
+        chars+=items.reduce((s,i)=>s+i.s.length,0);pages.push({w:view.width,h:view.height,items});page.cleanup();}
+      if(chars<Math.max(30,pdf.numPages*25))throw new Error('Esse PDF é uma imagem (escaneado ou foto), sem texto para ler. Exporte de novo pelo Word em “Salvar como PDF” ou use “Escrever ou colar o texto”.');
+      return regulationFromPages(pages);
+    }finally{task.destroy();}
+  }
+  let regulationDraftFile='';
+  function openRegulationEditor(draft,fromPdf=false){
+    const f=$('regulationForm').elements;f.title.value=draft.title||'';f.text.value=draft.text||'';regulationDraftFile=draft.file||'';
+    $('regulationDialogHint').textContent=fromPdf?`Confira como ficou. Nada muda no site até você salvar.${draft.dropped?.length?` Cabeçalho e rodapé repetidos ficaram de fora: “${draft.dropped.slice(0,3).join('”, “')}”.`:''}`:'Corrija o que precisar. O resultado aparece ao lado.';paintRegulationPreview();$('regulationDialog').showModal();f.text.scrollTop=0;$('regulationPreview').scrollTop=0;
+  }
+  function paintRegulationPreview(){const f=$('regulationForm').elements;$('regulationPreview').innerHTML=`<h3 class="reg-preview-title">${escapeHtml(f.title.value.trim()||'Regulamento')}</h3>${regulationHtml(f.text.value).replace(/ id="reg-/g,' data-preview="')||'<p class="reg-p">O texto aparece aqui.</p>'}`;}
+  let regulationPreviewTimer=null;
+  $('regulationForm')?.addEventListener('input',()=>{clearTimeout(regulationPreviewTimer);regulationPreviewTimer=setTimeout(paintRegulationPreview,250);});
+  $('regulationForm')?.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target.elements;if(!f.text.value.trim()){showToast('O texto do regulamento está vazio.');f.text.focus();return;}
+    state.regulation=normalizeRegulation({title:f.title.value,text:f.text.value,file:regulationDraftFile,updatedAt:new Date().toISOString()});renderAll();autoSaveLocal();$('regulationDialog').close();showToast('Regulamento salvo. Exporte o save para ele aparecer no site público.');});
+  document.addEventListener('click',ev=>{
+    const t=ev.target;if(t.closest?.('[data-reg-import]')){$('regulationFile').click();return;}
+    if(t.closest?.('[data-reg-edit]')){openRegulationEditor(normalizeRegulation(state.regulation));return;}
+    if(t.closest?.('#regulationRemoveBtn')){if(!confirm('Tirar o regulamento do site? Dá para voltar atrás em Mais ferramentas › Desfazer.'))return;finishPendingUndo();const before=snapshotState();state.regulation=normalizeRegulation(null);commitUndoSnapshot(before,'Remover regulamento');renderAll();showToast('Regulamento removido.');return;}
+    if(t.closest?.('#printRegulationBtn')){printReport('regulation');return;}
+    const hit=t.closest?.('[data-reg-hit]');if(hit){goToRegulationHit(Number(hit.dataset.regHit));return;}
+    const go=t.closest?.('[data-reg-go]');if(go){ev.preventDefault();const box=go.closest('.reg-toc');if(innerWidth<=900)box.open=false;$(`reg-${go.dataset.regGo}`)?.scrollIntoView({block:'start',behavior:fxOK()?'smooth':'auto'});}
+  });
+  $('regulationFile')?.addEventListener('change',async ev=>{
+    const file=ev.target.files?.[0];ev.target.value='';if(!file)return;const label=$('regulationImportLabel'),old=label.textContent,buttons=document.querySelectorAll('[data-reg-import]');
+    if(file.size>40*1024*1024){showToast('Esse PDF passa de 40 MB. Exporte uma versão mais leve.');return;}
+    buttons.forEach(b=>{b.disabled=true;b.classList.add('is-busy');});label.textContent='Abrindo PDF…';
+    try{const draft=await readRegulationPdf(file,(n,total)=>{label.textContent=`Lendo ${n} de ${total}…`;});openRegulationEditor({...draft,file:file.name},true);}
+    catch(error){alert(error.message||'Não consegui ler esse PDF.');}
+    finally{buttons.forEach(b=>{b.disabled=false;b.classList.remove('is-busy');});label.textContent=old;}
+  });
+  function reportRegulation(){const reg=normalizeRegulation(state.regulation);return `${reportHeader(reg.title||'Regulamento')}<div class="report-regulation">${reg.text?regulationHtml(reg.text).replace(/ id="reg-\d+"/g,''):'<p class="report-muted">Nenhum regulamento cadastrado.</p>'}</div>${reportFooter()}`;}
 
   // ===== Versão pública =====
   if(PUBLIC_MODE){
