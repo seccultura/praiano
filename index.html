@@ -2143,6 +2143,27 @@ body[data-view=about] .site-credit{display:none}
 }
 @media (max-width:640px){.about-cat ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
 
+/* Jogadores por time: recolhidos */
+.players-teams-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.players-team-section.is-collapsed{content-visibility:visible}
+.players-team-section>header{padding:0;border-bottom:0}
+.players-team-section.is-open>header{border-bottom:1px solid var(--line)}
+.players-team-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 16px 10px 18px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background-color .2s}
+.players-team-toggle:hover{background:var(--surface-2)}
+.players-team-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;border-radius:14px}
+.players-team-section>header .players-team-id{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.players-team-section>header .players-team-id .crest{display:inline-grid;flex:none;margin:0;--s:32px}
+.players-team-id>span:last-child{min-width:0}
+.players-team-id strong{display:block;font-family:var(--cond);font-weight:700;font-size:21px;line-height:1.1;color:var(--heading)}
+.players-team-id small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+.players-team-toggle>b{flex:none;padding:2px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
+.players-team-arrow{flex:none;width:18px;height:18px;color:var(--muted);transition:rotate .3s var(--spring)}
+.is-open .players-team-arrow{rotate:180deg}
+.players-team-body{animation:drawerIn .32s var(--ease)}
+.players-team-body>.empty{margin:14px 18px}
+.players-table-container:has(>.players-teams-bar){gap:8px}
+.players-team-section.is-open{margin-bottom:8px}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -2915,6 +2936,8 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
   let playersSortMode = 'goals';
   let playersSearchQuery = '';
   const rosterDrafts = new Map();
+  const openPlayerTeams = new Set();   // times abertos à mão na visão Por time
+  const closedInSearch = new Set();    // fechados à mão durante a busca atual
   let activeSumulaRef = null;
   let undoStack = [];
   let pendingUndo = null, pendingUndoTimer = null;
@@ -3201,6 +3224,29 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
     const card=i=>{const p=sorted[i],t=findTeamContext(p.teamId)?.team;return `<li class="podium-col podium-${i+1}"><div class="podium-who">${crest(t?.name||'','crest-lg')}<strong title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</strong><small>${escapeHtml(t?.name||'')}</small></div><div class="podium-block"><span class="medal medal-${place(i)}">${place(i)}</span><b>${g[i]}</b><small>${g[i]===1?'gol':'gols'}</small></div></li>`;};
     return `<ol class="podium" aria-label="Três maiores artilheiros">${[1,0,2].map(card).join('')}</ol>`;
   }
+  // Visão Por time: os times vêm recolhidos; a busca com poucos resultados já vem aberta
+  function playerTeamList(){
+    const list=[];for(const group of state.groups)for(const team of group.teams){const teamMatches=teamMatchesPlayerSearch(team),all=state.players.filter(p=>p.teamId===team.id),players=teamMatches?all:all.filter(p=>playerMatchesSearch(p));if(playersSearchQuery&&!teamMatches&&!players.length)continue;list.push({group,team,teamMatches,total:all.length,players});}return list;
+  }
+  function autoOpenSearch(list){if(!normalizePlayerSearchText(playersSearchQuery))return false;return list.length<=3||(list.every(x=>!x.teamMatches)&&list.reduce((n,x)=>n+x.players.length,0)<=12);}
+  function isPlayerTeamOpen(x,auto){const id=x.team.id;return rosterDrafts.has(id)||openPlayerTeams.has(id)||(auto&&!closedInSearch.has(id));}
+  function playerTeamSection({group,team,teamMatches,total,players},open){
+    const id=escapeHtml(team.id),sorted=open?[...players].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base'})):[];
+    const count=playersSearchQuery&&!teamMatches?`${players.length} ${players.length===1?'encontrado':'encontrados'}`:total?`${total} ${total===1?'atleta':'atletas'}`:'Sem elenco';
+    const body=open?`<div class="players-team-body" id="team-body-${id}">${sorted.length?playerTableMarkup(sorted,false):'<div class="empty">Nenhum jogador cadastrado para este time.</div>'}${teamRosterToolsMarkup(team)}</div>`:'';
+    return `<section class="players-team-section ${open?'is-open':'is-collapsed'}" data-team-section="${id}"><header><button type="button" class="players-team-toggle" data-team-toggle="${id}" aria-expanded="${open}"><span class="players-team-id">${crest(team.name,'crest-lg')}<span><strong>${escapeHtml(team.name)}</strong><small>${escapeHtml(group.name)}</small></span></span><b>${count}</b>${ico('chevron','players-team-arrow')}</button></header>${body}</section>`;
+  }
+  function togglePlayerTeam(teamId){
+    const list=playerTeamList(),auto=autoOpenSearch(list),x=list.find(v=>v.team.id===teamId);if(!x)return;const open=!isPlayerTeamOpen(x,auto);
+    if(!open&&rosterDrafts.has(teamId)){showToast('Há nomes ainda não salvos neste time. Salve antes de recolher.');return;}
+    if(open){openPlayerTeams.add(teamId);closedInSearch.delete(teamId);}else{openPlayerTeams.delete(teamId);closedInSearch.add(teamId);}
+    const old=document.querySelector(`[data-team-section="${CSS.escape(teamId)}"]`);if(!old)return;withScoredCache(()=>{invalidateDiscipline();old.outerHTML=playerTeamSection(x,open);});
+    const now=document.querySelector(`[data-team-section="${CSS.escape(teamId)}"]`);now.querySelector('.players-team-toggle').focus({preventScroll:true});
+    if(!open){const top=stickyTop();if(now.getBoundingClientRect().top<top)window.scrollBy(0,now.getBoundingClientRect().top-top);}
+    const all=document.querySelector('[data-teams-toggle]');if(all){const every=list.every(v=>isPlayerTeamOpen(v,auto));all.dataset.teamsToggle=every?'close':'open';all.textContent=every?'Recolher todos':'Abrir todos';}
+  }
+  document.addEventListener('click',ev=>{const t=ev.target.closest?.('[data-team-toggle]');if(t){togglePlayerTeam(t.dataset.teamToggle);return;}
+    const all=ev.target.closest?.('[data-teams-toggle]');if(all){const open=all.dataset.teamsToggle==='open';for(const {team} of playerTeamList()){if(open){openPlayerTeams.add(team.id);closedInSearch.delete(team.id);}else{openPlayerTeams.delete(team.id);closedInSearch.add(team.id);}}renderPlayersTable();document.querySelector('[data-teams-toggle]')?.focus({preventScroll:true});}});
   function renderPlayersTable(){scoredCache=buildScoredCache();try{renderPlayersTableInner();}finally{scoredCache=null;}}
   function renderPlayersTableInner(){const totals=state.players.map(playerTotalGoals);topScorerGoals=Math.max(0,...totals);if(totals.filter(g=>g===topScorerGoals).length>3)topScorerGoals=0;
     invalidateDiscipline();playersDirty=false;
@@ -3228,17 +3274,9 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
       }).filter(Boolean);
       container.innerHTML=sections.join('')||(playersSearchQuery?emptyBlock('search','Nenhum jogador ou time corresponde à busca.'):emptyBlock('ball','Nenhuma chave cadastrada.'));return;
     }
-    const sections=[];
-    for(const group of state.groups){
-      for(const team of group.teams){
-        const teamMatches=teamMatchesPlayerSearch(team);
-        const players=state.players.filter(player=>player.teamId===team.id&&(teamMatches||playerMatchesSearch(player))).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base'}));
-        if(playersSearchQuery&&!teamMatches&&!players.length)continue;
-        const table=players.length?playerTableMarkup(players,false):'<div class="empty">Nenhum jogador cadastrado para este time.</div>';
-        sections.push(`<section class="players-team-section" data-team-section="${escapeHtml(team.id)}"><header><div><h3>${crest(team.name,'crest-lg')}${escapeHtml(team.name)}</h3><span>${escapeHtml(group.name)}</span></div><b>${state.players.filter(player=>player.teamId===team.id).length} atleta(s)</b></header>${table}${teamRosterToolsMarkup(team)}</section>`);
-      }
-    }
-    container.innerHTML=sections.join('')||(playersSearchQuery?emptyBlock('search','Nenhum jogador ou time corresponde à busca.'):emptyBlock('jersey',PUBLIC_MODE?'Os times ainda não foram publicados.':'Nenhum time cadastrado. Cadastre as equipes na aba Chaves.'));
+    const list=playerTeamList(),auto=autoOpenSearch(list),shown=list.filter(x=>isPlayerTeamOpen(x,auto)).length;
+    const bar=list.length>1?`<div class="players-teams-bar"><span>${list.length} times${playersSearchQuery?' na busca':''}</span><button type="button" class="btn btn-soft btn-small" data-teams-toggle="${shown===list.length?'close':'open'}">${shown===list.length?'Recolher todos':'Abrir todos'}</button></div>`:'';
+    container.innerHTML=list.length?bar+list.map(x=>playerTeamSection(x,isPlayerTeamOpen(x,auto))).join(''):(playersSearchQuery?emptyBlock('search','Nenhum jogador ou time corresponde à busca.'):emptyBlock('jersey',PUBLIC_MODE?'Os times ainda não foram publicados.':'Nenhum time cadastrado. Cadastre as equipes na aba Chaves.'));
   }
 
   function parseTeamRef(value){if(typeof value!=='string')return null;const split=value.indexOf('::');if(split<1||split===value.length-2)return null;return {groupId:value.slice(0,split),teamId:value.slice(split+2)};}
@@ -3347,7 +3385,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
   function stickyTop(){const bar=document.querySelector('.sidebar');const r=bar?.getBoundingClientRect();return r&&r.width>innerWidth*.9?r.height+12:20;}
   function openTeamRoster(teamId){
     const team=findTeamContext(teamId)?.team;if(!team)return;const d=goalPanel.data;rosterReturn=d?{teamId,view:activeView(),triggerId:goalPanel.triggerId,scope:d.scope,owner:d.owner,match:d.match}:null;const ctx=d&&getContextMatch(d.scope,d.owner,d.match);showRosterReturn(ctx?.match?matchLabelFor(ctx):'');closeGoalBubbles();
-    playersViewMode='team';playersSearchQuery='';playersDirty=true;setView('players');
+    playersViewMode='team';playersSearchQuery='';openPlayerTeams.clear();openPlayerTeams.add(teamId);playersDirty=true;setView('players');
     const find=()=>document.querySelector(`[data-team-section="${CSS.escape(teamId)}"]`);const section=find();if(!section)return;
     // só o time sem ninguém já abre no cadastro; elenco parcial pode ser proposital
     const edit=document.body.classList.contains('admin-mode')&&!playersForTeam(teamId).length;
@@ -4225,14 +4263,14 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
   try{setAdminMode(localStorage.getItem(ADM_STORAGE_KEY)==='on');}catch(_){setAdminMode(false);}
   // Com a agenda montada, o site abre direto no Dia de jogo (primeira aba); sem rodadas, abre em Chaves para montar o campeonato
   requestAnimationFrame(()=>{if((state.agendaRounds||[]).length&&activeView()==='manage'&&!document.body.classList.contains('tv-window'))setView('matchday');});
-  $('manageTab').addEventListener('click',()=>setView('manage'));$('agendaTab').addEventListener('click',()=>setView('agenda'));$('matchdayTab').addEventListener('click',()=>setView('matchday'));$('overviewTab').addEventListener('click',()=>setView('overview'));$('playersTab').addEventListener('click',()=>setView('players'));$('statsTab').addEventListener('click',()=>setView('stats'));$('playoffsTab').addEventListener('click',()=>setView('playoffs'));$('regulationTab').addEventListener('click',()=>setView('regulation'));$('aboutTab').addEventListener('click',()=>setView('about'));
+  $('manageTab').addEventListener('click',()=>setView('manage'));$('agendaTab').addEventListener('click',()=>setView('agenda'));$('matchdayTab').addEventListener('click',()=>setView('matchday'));$('overviewTab').addEventListener('click',()=>setView('overview'));$('playersTab').addEventListener('click',()=>{if(activeView()!=='players'&&openPlayerTeams.size){openPlayerTeams.clear();playersDirty=true;}setView('players');});$('statsTab').addEventListener('click',()=>setView('stats'));$('playoffsTab').addEventListener('click',()=>setView('playoffs'));$('regulationTab').addEventListener('click',()=>setView('regulation'));$('aboutTab').addEventListener('click',()=>setView('about'));
   $('playersTableContainer').addEventListener('click',ev=>{const editButton=ev.target.closest('.edit-player');if(editButton&&$('playersTableContainer').contains(editButton)){ev.preventDefault();ev.stopPropagation();openPlayerEditDialog(editButton.dataset.playerEdit);return;}const deleteButton=ev.target.closest('.delete-player');if(!deleteButton||!$('playersTableContainer').contains(deleteButton))return;ev.preventDefault();ev.stopPropagation();deletePlayerById(deleteButton.dataset.player);});
   $('playerEditForm').addEventListener('submit',savePlayerEdits);$('playerEditDelete').addEventListener('click',()=>{const id=String($('playerEditId').value||'');closePlayerEditDialog();deletePlayerById(id);});$('playerEditCancel').addEventListener('click',closePlayerEditDialog);
   document.addEventListener('submit',handleSubmit);document.addEventListener('change',handleChange);
   document.addEventListener('submit',handleExtendedSubmit);document.addEventListener('change',handleExtendedChange);document.addEventListener('click',handleExtendedClick);
   document.addEventListener('click',captureMutationForUndo,true);document.addEventListener('submit',captureMutationForUndo,true);document.addEventListener('change',captureMutationForUndo,true);document.addEventListener('input',captureMutationForUndo,true);document.addEventListener('drop',captureMutationForUndo,true);document.addEventListener('keydown',captureMutationForUndo,true);
   $('printStatsBtn').addEventListener('click',()=>printReport('stats'));
-document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input')){updateSumulaMeta(ev.target);return;}if(ev.target.matches('#playersSearchInput')){playersSearchQuery=ev.target.value||'';renderPlayersTable();return;}if(ev.target.matches('.score-input'))updateScoreFromInput(ev.target);});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){closeGoalBubbles();return;}if(!ev.target.matches('.score-input')||(ev.key!=='ArrowUp'&&ev.key!=='ArrowDown'))return;ev.preventDefault();const input=ev.target,current=input.value===''?null:Number(input.value);input.value=String(ev.key==='ArrowUp'?(current===null?0:current+1):(current===null?0:Math.max(0,current-1)));updateScoreFromInput(input);});window.addEventListener('beforeprint',()=>closeGoalBubbles());document.addEventListener('click',handleClick);
+document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input')){updateSumulaMeta(ev.target);return;}if(ev.target.matches('#playersSearchInput')){playersSearchQuery=ev.target.value||'';closedInSearch.clear();openPlayerTeams.clear();renderPlayersTable();return;}if(ev.target.matches('.score-input'))updateScoreFromInput(ev.target);});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){closeGoalBubbles();return;}if(!ev.target.matches('.score-input')||(ev.key!=='ArrowUp'&&ev.key!=='ArrowDown'))return;ev.preventDefault();const input=ev.target,current=input.value===''?null:Number(input.value);input.value=String(ev.key==='ArrowUp'?(current===null?0:current+1):(current===null?0:Math.max(0,current-1)));updateScoreFromInput(input);});window.addEventListener('beforeprint',()=>closeGoalBubbles());document.addEventListener('click',handleClick);
 
   // Extended forms, category administration, schedule tools, statistics and audit/undo.
   function handleExtendedSubmit(ev){const form=ev.target;if(!(form instanceof HTMLFormElement))return;
