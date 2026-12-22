@@ -2063,6 +2063,86 @@ body.admin-mode .needs-adm{display:none}
 .team-roster-save{grid-column:1/-1;justify-self:end;min-width:230px}
 @media (max-width:900px){.team-roster-save{justify-self:stretch}}
 
+/* ===== Sobre ===== */
+.about-champ{display:grid;gap:22px}
+.about-hero{display:flex;align-items:center;gap:24px;padding:26px 30px;border-radius:16px;background:var(--court);color:#fff}
+.about-hero img{flex:none;width:112px;height:128px;object-fit:contain}
+.about-hero-ball .ico{width:72px;height:72px;color:var(--accent)}
+.about-hero h3{margin:0;font-family:var(--cond);font-weight:700;font-size:46px;line-height:1;color:#fff;text-wrap:balance}
+.about-hero-meta{margin:6px 0 0;font-size:15px;color:rgba(255,255,255,.8)}
+.about-hero-meta:empty{display:none}
+.about-slogan{margin:12px 0 0;font-size:18px;line-height:1.35;color:#fff;text-wrap:balance}
+.about-hint{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0;padding:12px 16px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--muted)}
+.about-prose{max-width:70ch;font-size:16px;line-height:1.65;color:var(--text)}
+.about-prose p{margin:0 0 12px;overflow-wrap:anywhere}.about-prose p:last-child{margin-bottom:0}
+.about-intro{font-size:17.5px}
+.about-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 28px;margin:0}
+.about-fact{display:flex;gap:13px;padding:14px 0;border-top:1px solid var(--line)}
+.about-fact>.ico{flex:none;width:21px;height:21px;margin-top:1px;color:var(--primary)}
+.about-fact dt{font-size:13px;color:var(--muted)}
+.about-fact dd{margin:2px 0 0;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--heading);overflow-wrap:anywhere}
+.about-soft{font-weight:400;color:var(--muted)}
+.about-map{display:inline-flex;align-items:center;gap:5px;padding:4px 0;font-size:14px;color:var(--primary)}
+.about-reg{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;transition:translate .25s var(--spring),border-color .2s}
+.about-reg:hover{translate:0 -2px;border-color:var(--primary)}
+.about-reg:focus-visible,.about-contact:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.about-reg>.ico:first-child{width:24px;height:24px;color:var(--primary)}
+.about-reg span{flex:1}.about-reg b{display:block;font-size:15.5px;color:var(--heading)}
+.about-reg>.ico-sm{rotate:-90deg;transition:translate .25s var(--spring)}.about-reg:hover>.ico-sm{translate:4px 0}
+.about-block>h3,.about-hub h2{margin:0 0 12px;font-family:var(--cond);font-weight:700;font-size:26px;line-height:1.1;color:var(--heading)}
+.about-block>h3 span{font-family:var(--sans,inherit);font-size:14px;font-weight:400;color:var(--muted)}
+.about-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px 32px}
+.about-cols:empty{display:none}
+.about-champ ul{margin:0;padding:0;list-style:none}
+.about-prizes li,.about-champs li li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:15px;line-height:1.4}
+.about-prizes .ico,.about-champs .ico{flex:none;margin-top:2px;color:var(--accent)}
+.about-prizes b{display:block;color:var(--heading)}
+.about-champs>li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:5px 0;border-top:1px solid var(--line)}
+.about-champs>li:first-child{border-top:0}
+.about-champs strong{padding-top:4px;font-family:var(--cond);font-size:23px;line-height:1.2;color:var(--heading)}
+.about-champs>li>ul:only-child{grid-column:1/-1}
+.about-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:18px 28px}
+.about-cat h4{margin:0 0 6px;padding-bottom:7px;border-bottom:2px solid var(--accent);font-size:15.5px;color:var(--heading)}
+.about-cat h4 span{font-weight:400;font-size:13px;color:var(--muted)}
+.about-cat li{padding:6px 0;font-size:15px}
+.about-support{display:flex;flex-wrap:wrap;gap:8px}
+.about-support li{padding:9px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:600;font-size:14.5px;color:var(--heading)}
+.about-contacts{display:flex;flex-wrap:wrap;gap:8px}
+.about-contact{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--heading);font-weight:600;font-size:14.5px;text-decoration:none;overflow-wrap:anywhere;transition:translate .25s var(--spring),border-color .2s}
+.about-contact:hover{translate:0 -2px;border-color:var(--primary)}
+.about-contact .ico{color:var(--primary)}
+.about-hub{margin-top:44px;padding:28px 30px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.about-hub header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.about-hub h2{margin:0}.about-hub header p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.about-hub-mark{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:14px;background:var(--accent);color:var(--on-accent)}
+.about-hub-mark .ico{width:30px;height:30px;transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+.about-hub:hover .about-hub-mark .ico{transform:rotate(360deg)}
+.about-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px 28px;margin:22px 0 0;padding:0;list-style:none}
+.about-features li{display:flex;gap:12px}
+.about-features .ico{flex:none;width:21px;height:21px;color:var(--primary)}
+.about-features b{display:block;font-size:15px;color:var(--heading)}
+.about-features div span{font-size:14px;line-height:1.45;color:var(--muted)}
+.about-author{margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--text)}
+.about-author b{color:var(--heading)}
+body[data-view=about] .site-credit{display:none}
+.about-dialog{width:min(780px,calc(100vw - 24px))}
+.about-dialog fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0;margin:0 0 22px;padding:0;border:0}
+.about-dialog legend{margin-bottom:10px;padding:0;font-family:var(--cond);font-weight:700;font-size:21px;color:var(--heading)}
+.about-dialog .wide{grid-column:1/-1}
+.about-dialog input,.about-dialog textarea{width:100%}
+.about-dialog textarea{line-height:1.5;resize:vertical}
+.about-dialog small{font-size:12.5px;color:var(--muted)}
+.about-dialog footer{position:sticky;bottom:-22px;margin-bottom:-22px;padding-bottom:18px;background:var(--surface)}
+@media (max-width:640px){
+  .about-hero{gap:16px;padding:20px 18px}.about-hero img{width:76px;height:90px}
+  .about-hero h3{font-size:34px}.about-slogan{font-size:16px}.about-intro{font-size:16px}
+  .about-facts{grid-template-columns:minmax(0,1fr)}
+  .about-hub{padding:22px 18px}
+  .about-contact{flex:1 1 100%}
+  .about-dialog fieldset{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){.about-cat ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -2303,6 +2383,7 @@ body.admin-mode .needs-adm{display:none}
   <symbol id="i-whistle" viewBox="0 0 24 24"><path d="M3.5 12.5a5 5 0 0 0 9.7 1.7H20.5V9.5H8.5a5 5 0 0 0-5 3z"/><circle cx="8.5" cy="12.5" r="1.4"/><path d="M14 9.5V6.5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
   <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
   <symbol id="i-broadcast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.1 15.9a5.5 5.5 0 0 1 0-7.8M15.9 8.1a5.5 5.5 0 0 1 0 7.8M5 19a9.9 9.9 0 0 1 0-14M19 5a9.9 9.9 0 0 1 0 14"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
@@ -2326,6 +2407,7 @@ body.admin-mode .needs-adm{display:none}
       <button class="view-tab" id="playoffsTab" type="button" role="tab" aria-selected="false" aria-controls="playoffsView" data-view="playoffs"><svg class="ico"><use href="#i-trophy"/></svg><span>Playoffs</span></button>
       <button class="view-tab" id="statsTab" type="button" role="tab" aria-selected="false" aria-controls="statsView" data-view="stats"><svg class="ico"><use href="#i-chart"/></svg><span>Estatísticas</span></button>
       <button class="view-tab" id="regulationTab" type="button" role="tab" aria-selected="false" aria-controls="regulationView" data-view="regulation"><svg class="ico"><use href="#i-file"/></svg><span>Regulamento</span></button>
+      <button class="view-tab" id="aboutTab" type="button" role="tab" aria-selected="false" aria-controls="aboutView" data-view="about"><svg class="ico"><use href="#i-info"/></svg><span>Sobre</span></button>
     </nav>
     <div class="sidebar-foot">
       <button class="sidebar-link" id="tvOpenBtn" type="button" title="Mostrar jogos e classificação em tela cheia"><svg class="ico"><use href="#i-tv"/></svg><span class="btn-label">Modo telão</span></button>
@@ -2558,6 +2640,20 @@ body.admin-mode .needs-adm{display:none}
         <div id="regulationContainer"></div>
       </section>
 
+      <section id="aboutView" class="view-panel" role="tabpanel" aria-label="Sobre">
+        <div class="section-head">
+          <h2><span class="h2-ico" aria-hidden="true"><svg class="ico"><use href="#i-info"/></svg></span>Sobre o campeonato</h2>
+          <div class="section-head-actions"><button class="btn btn-primary btn-small admin-only" type="button" data-about-edit><svg class="ico ico-sm"><use href="#i-edit"/></svg>Editar informações</button></div>
+        </div>
+        <div id="aboutChampionship" class="about-champ"></div>
+        <section class="about-hub" aria-labelledby="aboutHubTitle">
+          <header><span class="about-hub-mark" aria-hidden="true"><svg class="ico"><use href="#i-ball"/></svg></span><div><h2 id="aboutHubTitle">Sobre o ArenaHub</h2><p>O sistema por trás deste site</p></div></header>
+          <div class="about-prose"><p>O ArenaHub organiza campeonatos do primeiro sorteio até a final. A organização monta as chaves, marca as rodadas e lança os resultados. O público acompanha tudo por aqui, sem precisar de cadastro.</p><p>Pode deixar a página aberta durante os jogos: ela busca os resultados novos sozinha, assim que a organização publica. Em <b>Tema</b> você escolhe as cores e o modo claro ou escuro, e a escolha fica guardada neste aparelho.</p></div>
+          <ul class="about-features"><li><svg class="ico"><use href="#i-calendar"/></svg><div><b>Agenda e Dia de jogo</b><span>Os jogos de cada rodada, com horário, placar e o que vem a seguir.</span></div></li><li><svg class="ico"><use href="#i-grid"/></svg><div><b>Classificação na hora</b><span>As tabelas são recalculadas a cada resultado lançado.</span></div></li><li><svg class="ico"><use href="#i-bracket"/></svg><div><b>Mata-mata</b><span>O chaveamento avança conforme as partidas terminam.</span></div></li><li><svg class="ico"><use href="#i-users"/></svg><div><b>Elencos e cartões</b><span>Jogadores de cada time, artilharia, cartões e suspensões.</span></div></li><li><svg class="ico"><use href="#i-broadcast"/></svg><div><b>Transmissão ao vivo</b><span>Quando há live, o vídeo aparece no Dia de jogo.</span></div></li><li><svg class="ico"><use href="#i-tv"/></svg><div><b>Modo telão</b><span>Tela cheia com jogos e tabelas, para a TV do local.</span></div></li></ul>
+          <p class="about-author">Criado e desenvolvido por <b>Leonardo Vargas</b></p>
+        </section>
+      </section>
+
       <section id="playoffsView" class="view-panel" role="tabpanel" aria-label="Playoffs">
         <div class="section-head">
           <div><h2><span class="h2-ico" aria-hidden="true"><svg class="ico"><use href="#i-trophy"/></svg></span>Playoffs</h2><p class="admin-only">Só chaves fechadas podem alimentar um mapa.</p></div>
@@ -2663,6 +2759,12 @@ body.admin-mode .needs-adm{display:none}
     </div>
     <footer><button type="button" class="btn btn-soft" data-close-dialog="regulationDialog">Cancelar</button><button type="submit" class="btn btn-primary">Salvar regulamento</button></footer>
 </form></dialog>
+<dialog id="aboutDialog" class="arena-dialog about-dialog" aria-labelledby="aboutDialogTitle"><form class="arena-dialog-form" id="aboutForm" method="dialog" novalidate>
+    <header><div><h2 id="aboutDialogTitle">Sobre o campeonato</h2><p>Tudo é opcional: o que ficar em branco não aparece. Os contatos ficam públicos no site.</p></div><button type="button" class="dialog-close" data-close-dialog="aboutDialog" aria-label="Fechar">×</button></header>
+    <fieldset><legend>Apresentação</legend><div class="form-field wide"><label for="about-slogan">Frase de destaque</label><input id="about-slogan" name="slogan" type="text" autocomplete="off"  placeholder="Ex.: O verão começa na areia"></div><div class="form-field wide"><label for="about-intro">Apresentação</label><textarea id="about-intro" name="intro" rows="5" placeholder="Conte em poucas linhas o que é o campeonato."></textarea></div><div class="form-field wide"><label for="about-history">História</label><textarea id="about-history" name="history" rows="5" placeholder="Como começou, edições marcantes, curiosidades."></textarea></div></fieldset><fieldset><legend>Quando e onde</legend><div class="form-field "><label for="about-period">Período</label><input id="about-period" name="period" type="text" autocomplete="off"  placeholder="Ex.: 27 de dezembro a fevereiro"></div><div class="form-field "><label for="about-hours">Horário dos jogos</label><input id="about-hours" name="hours" type="text" autocomplete="off"  placeholder="Ex.: domingos, a partir das 16h"></div><div class="form-field "><label for="about-place">Local</label><input id="about-place" name="place" type="text" autocomplete="off"  placeholder="Ex.: Arena de areia"></div><div class="form-field "><label for="about-address">Endereço</label><input id="about-address" name="address" type="text" autocomplete="off"  placeholder="Rua, bairro e cidade"></div><div class="form-field "><label for="about-map">Link do mapa (opcional)</label><input id="about-map" name="map" type="text" autocomplete="off"  placeholder="Se vazio, o site busca pelo endereço"></div><div class="form-field "><label for="about-entry">Entrada</label><input id="about-entry" name="entry" type="text" autocomplete="off"  placeholder="Ex.: gratuita"></div></fieldset><fieldset><legend>Prêmios, campeões e apoio</legend><div class="form-field wide"><label for="about-prizes">Premiação</label><textarea id="about-prizes" name="prizes" rows="4" placeholder="Campeão: troféu e medalhas
+Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio</b>.</small></div><div class="form-field wide"><label for="about-champions">Campeões anteriores</label><textarea id="about-champions" name="champions" rows="4" placeholder="2026 | Municipal | Nome do time"></textarea><small>Um por linha: <b>ano | categoria | time</b>. A categoria pode ficar de fora.</small></div><div class="form-field wide"><label for="about-support">Apoio e patrocínio</label><textarea id="about-support" name="support" rows="3" placeholder="Um nome por linha"></textarea></div></fieldset><fieldset><legend>Contato</legend><div class="form-field "><label for="about-contactName">Coordenação</label><input id="about-contactName" name="contactName" type="text" autocomplete="off"  placeholder="Nome de quem coordena"></div><div class="form-field "><label for="about-whatsapp">WhatsApp</label><input id="about-whatsapp" name="whatsapp" type="text" autocomplete="off" inputmode="tel" placeholder="(00) 00000-0000"></div><div class="form-field "><label for="about-phone">Telefone</label><input id="about-phone" name="phone" type="text" autocomplete="off" inputmode="tel" placeholder="(00) 0000-0000"></div><div class="form-field "><label for="about-email">E-mail</label><input id="about-email" name="email" type="text" autocomplete="off" inputmode="email" placeholder="contato@exemplo.com"></div><div class="form-field "><label for="about-instagram">Instagram</label><input id="about-instagram" name="instagram" type="text" autocomplete="off"  placeholder="@nome"></div><div class="form-field "><label for="about-facebook">Facebook</label><input id="about-facebook" name="facebook" type="text" autocomplete="off"  placeholder="Link da página"></div><div class="form-field "><label for="about-site">Site oficial</label><input id="about-site" name="site" type="text" autocomplete="off"  placeholder="Link do site"></div></fieldset>
+    <footer><button type="button" class="btn btn-soft" data-close-dialog="aboutDialog">Cancelar</button><button type="submit" class="btn btn-primary">Salvar informações</button></footer>
+</form></dialog>
 <dialog id="historyDialog" class="arena-dialog history-dialog"><div class="arena-dialog-form"><header><div><h2>Histórico de alterações</h2></div><button type="button" class="dialog-close" data-close-dialog="historyDialog" aria-label="Fechar">×</button></header><div id="historyTableContainer"></div><footer><button type="button" class="btn btn-soft" data-close-dialog="historyDialog">Fechar</button></footer></div></dialog>
 <dialog id="matchSheetDialog" class="arena-dialog match-sheet-dialog" aria-labelledby="matchSheetDialogTitle">
   <div class="arena-dialog-form match-sheet-dialog-form">
@@ -2757,7 +2859,7 @@ body.admin-mode .needs-adm{display:none}
   // Versão pública (GitHub Pages): só leitura, lê o save.json publicado ao lado do index.html
   const PUBLIC_MODE = Boolean(window.ARENAHUB_PUBLIC);
   let playersDirty = false;
-  const LAZY_VIEWS={matchday:()=>renderMatchday(),overview:()=>renderOverview(),playoffs:()=>renderPlayoffs(),stats:()=>renderStatistics(),regulation:()=>renderRegulation()};const dirtyViews=new Set();
+  const LAZY_VIEWS={matchday:()=>renderMatchday(),overview:()=>renderOverview(),playoffs:()=>renderPlayoffs(),stats:()=>renderStatistics(),regulation:()=>renderRegulation(),about:()=>renderAbout()};const dirtyViews=new Set();
   function requestViewRender(view){if($(`${view}View`)?.classList.contains('active-view'))LAZY_VIEWS[view]();else dirtyViews.add(view);}
   // Marca a aba para redesenhar quando for aberta, sem mexer na que está em uso (ex.: digitando um placar nela)
   function markViewDirty(view){if(!$(`${view}View`)?.classList.contains('active-view'))dirtyViews.add(view);}
@@ -2887,7 +2989,7 @@ body.admin-mode .needs-adm{display:none}
   // Campeonato sem chaves: tela vazia com atalho para criar a primeira
   function noGroupsBlock(){return `<div class="no-groups">${emptyBlock('trophy',PUBLIC_MODE?'As chaves ainda não foram publicadas.':'Nenhuma chave criada ainda.<span class="needs-adm"> Ligue o Modo ADM para começar.</span>')}${PUBLIC_MODE?'':`<button type="button" class="btn btn-primary create-first-group admin-only">${ico('plus','ico-sm')}Criar a primeira chave</button>`}</div>`;}
   function renderOverview(){const container=$('overviewContainer');container.classList.toggle('is-empty',!state.groups.length);container.innerHTML=!state.groups.length?noGroupsBlock():state.groups.map(group=>{const rows=calcStandings(group),gm=matchesForGroup(group),done=gm.filter(isCompleted).length;const body=rows.length?rows.map(r=>`<tr><td class="rank-cell ${r.place===1?'rank-1':''}">${r.place}</td><td class="overview-team" title="${escapeHtml(r.team.name)}">${teamTag(r.team.name,r.place===1&&r.points>0)}</td><td>${r.played}</td><td class="points-cell">${r.points}</td><td>${r.wins}</td><td>${r.draws}</td><td>${r.against}</td><td class="${r.goalDiff>0?'gd-positive':r.goalDiff<0?'gd-negative':'gd-neutral'}">${fmtGoalDiff(r.goalDiff)}</td><td>${r.goalsFor}</td></tr>`).join(''):'<tr><td colspan="9" class="overview-empty">Nenhum time cadastrado nesta chave.</td></tr>';return `<article class="overview-card"><header class="overview-card-head"><h3>${escapeHtml(group.name)}${group.closed?' ✓':''}</h3><span>${done}/${gm.length} jogos</span><i class="ov-progress" style="--v:${gm.length?done/gm.length:0}" aria-hidden="true"></i></header><div class="overview-table-wrap"><table class="overview-table"><colgroup><col class="pos"><col class="team"><col class="metric"><col class="metric-wide"><col class="metric"><col class="metric"><col class="metric-wide"><col class="metric-wide"><col class="metric-wide"></colgroup><thead><tr><th>#</th><th>Time</th><th title="Jogos">J</th><th title="Pontos">PTS</th><th title="Vitórias">V</th><th title="Empates">E</th><th title="Gols sofridos">GS</th><th title="Saldo de gols">SG</th><th title="Gols pró">GP</th></tr></thead><tbody>${body}</tbody></table></div></article>`;}).join('');}
-  function setView(view){document.body.dataset.view=view;$('standingsCriteriaDetails')?.removeAttribute('open');const ids={manage:'manageView',agenda:'agendaView',matchday:'matchdayView',overview:'overviewView',players:'playersView',stats:'statsView',playoffs:'playoffsView',regulation:'regulationView'};Object.entries(ids).forEach(([key,id])=>{const active=key===view;$(id).classList.toggle('active-view',active);const tab=$(`${key}Tab`);if(tab){tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));}});const panel=$(ids[view]);if(panel&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)panel.animate?.([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});if(view==='players'&&playersDirty)renderPlayersTable();if(dirtyViews.delete(view))LAZY_VIEWS[view]();moveTabIndicator(true);fxStagger(panel);fxViewIn(panel);}
+  function setView(view){document.body.dataset.view=view;$('standingsCriteriaDetails')?.removeAttribute('open');const ids={manage:'manageView',agenda:'agendaView',matchday:'matchdayView',overview:'overviewView',players:'playersView',stats:'statsView',playoffs:'playoffsView',regulation:'regulationView',about:'aboutView'};Object.entries(ids).forEach(([key,id])=>{const active=key===view;$(id).classList.toggle('active-view',active);const tab=$(`${key}Tab`);if(tab){tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));}});const panel=$(ids[view]);if(panel&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)panel.animate?.([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});if(view==='players'&&playersDirty)renderPlayersTable();if(dirtyViews.delete(view))LAZY_VIEWS[view]();moveTabIndicator(true);fxStagger(panel);fxViewIn(panel);}
   function moveTabIndicator(scrollIntoView=false){const nav=document.querySelector('.view-tabs'),indicator=nav?.querySelector('.tab-indicator'),tab=nav?.querySelector('.view-tab.active');if(!indicator||!tab)return;indicator.style.width=`${tab.offsetWidth}px`;indicator.style.height=`${tab.offsetHeight}px`;indicator.style.transform=`translate(${tab.offsetLeft}px,${tab.offsetTop}px)`;indicator.style.opacity='1';if(scrollIntoView&&nav.scrollWidth>nav.clientWidth+2){const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;nav.scrollTo({left:Math.max(0,tab.offsetLeft-nav.clientWidth/2+tab.offsetWidth/2),behavior:reduce?'auto':'smooth'});}}
   function animateCount(el,text){if(!el)return;text=String(text);const previous=el.dataset.value;el.dataset.value=text;if(previous===undefined){el.textContent=text;return;}if(previous===text)return;const target=text.split('/').map(v=>parseInt(v,10)),from=previous.split('/').map(v=>parseInt(v,10)||0);const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;el.animate?.([{transform:'translateY(0)'},{transform:'translateY(-3px)'},{transform:'none'}],{duration:500,easing:'cubic-bezier(.3,1.35,.55,1)'});if(reduce||target.some(Number.isNaN)){el.textContent=text;return;}cancelAnimationFrame(el._countFrame);const start=performance.now(),duration=550;const step=now=>{const t=Math.min(1,(now-start)/duration),e=1-Math.pow(1-t,3);el.textContent=target.map((v,i)=>Math.round((from[i]||0)+(v-(from[i]||0))*e)).join(' / ');if(t<1)el._countFrame=requestAnimationFrame(step);};el._countFrame=requestAnimationFrame(step);}
   function getContextMatch(scope,ownerId,matchId){if(scope==='filler'){const match=(state.fillerMatches||[]).find(m=>m.id===matchId);return match?{scope,owner:{id:'avulsa'},match,filler:true}:null;}if(scope==='special'){const pair=state.specialPairs.find(p=>p.id===ownerId);return pair?{scope,owner:pair,match:pair.matches.find(m=>m.id===matchId),pair}:null;}if(scope==='playoff'){const map=state.playoffMaps.find(p=>p.id===ownerId);return map?{scope,owner:map,match:map.matches.find(m=>m.id===matchId),map}:null;}const group=getGroup(ownerId);return group?{scope:'group',owner:group,match:group.matches.find(m=>m.id===matchId),group}:null;}
@@ -3199,7 +3301,7 @@ body.admin-mode .needs-adm{display:none}
   function releaseScroll(){anchorHold++;}
   function keepScroll(fn){const view=activeView(),anchors=captureAnchors();fn();if(!anchors.length||activeView()!==view)return;for(const a of anchors){const find=()=>[...document.querySelectorAll(a.sel)].find(el=>el.offsetParent)||null;if(find()){holdScroll(find,a.y);return;}}}
   function renderAll(){keepScroll(renderAllNow);}
-  function renderAllNow(){fxBeforeRender();ensureExtendedState();renderLive();refreshCustomCrests();if($('crestDialog')?.open)renderCrestManager();invalidateDiscipline();syncSpecialFixtures();syncBrackets();normalizeAgendaReferences();state.groups.forEach(g=>g.matches.forEach(normalizeScorers));state.specialPairs.forEach(p=>p.matches.forEach(normalizeScorers));state.playoffMaps.forEach(map=>map.matches.forEach(normalizeScorers));renderCompetitionIdentity();renderCategoryManager();$('groupsContainer').innerHTML=!state.groups.length?noGroupsBlock():state.groups.map(renderGroup).join('');$('groupsContainer').querySelectorAll('.team-manage-drawer').forEach(details=>details.addEventListener('toggle',()=>{const id=details.dataset.groupTeamsDrawer;if(!id)return;if(details.open)expandedTeamGroups.add(id);else expandedTeamGroups.delete(id);}));$('groupsContainer').querySelectorAll('.matches-drawer').forEach(details=>details.addEventListener('toggle',()=>{const id=details.dataset.groupMatchesDrawer;if(!id)return;if(details.open){expandedMatchGroups.add(id);const list=details.querySelector('.match-list'),group=getGroup(id);if(list&&group&&!list.childElementCount)list.innerHTML=groupMatchListMarkup(group);}else expandedMatchGroups.delete(id);syncExpandAllButtons();}));renderSpecialPairs();renderSummary();renderStandingsCriteria();state.groups.forEach(renderStandings);requestViewRender('overview');requestPlayersRender();requestViewRender('playoffs');renderAgenda();requestViewRender('matchday');requestViewRender('stats');syncRegulationTab();requestViewRender('regulation');renderHistoryUI();syncExpandAllButtons();renderDisciplineRules();refreshLiveViews();autoSaveLocal();fxAfterRender();}
+  function renderAllNow(){fxBeforeRender();ensureExtendedState();renderLive();refreshCustomCrests();if($('crestDialog')?.open)renderCrestManager();invalidateDiscipline();syncSpecialFixtures();syncBrackets();normalizeAgendaReferences();state.groups.forEach(g=>g.matches.forEach(normalizeScorers));state.specialPairs.forEach(p=>p.matches.forEach(normalizeScorers));state.playoffMaps.forEach(map=>map.matches.forEach(normalizeScorers));renderCompetitionIdentity();renderCategoryManager();$('groupsContainer').innerHTML=!state.groups.length?noGroupsBlock():state.groups.map(renderGroup).join('');$('groupsContainer').querySelectorAll('.team-manage-drawer').forEach(details=>details.addEventListener('toggle',()=>{const id=details.dataset.groupTeamsDrawer;if(!id)return;if(details.open)expandedTeamGroups.add(id);else expandedTeamGroups.delete(id);}));$('groupsContainer').querySelectorAll('.matches-drawer').forEach(details=>details.addEventListener('toggle',()=>{const id=details.dataset.groupMatchesDrawer;if(!id)return;if(details.open){expandedMatchGroups.add(id);const list=details.querySelector('.match-list'),group=getGroup(id);if(list&&group&&!list.childElementCount)list.innerHTML=groupMatchListMarkup(group);}else expandedMatchGroups.delete(id);syncExpandAllButtons();}));renderSpecialPairs();renderSummary();renderStandingsCriteria();state.groups.forEach(renderStandings);requestViewRender('overview');requestPlayersRender();requestViewRender('playoffs');renderAgenda();requestViewRender('matchday');requestViewRender('stats');syncRegulationTab();requestViewRender('regulation');requestViewRender('about');renderHistoryUI();syncExpandAllButtons();renderDisciplineRules();refreshLiveViews();autoSaveLocal();fxAfterRender();}
   function cleanScorersForPlayers(ids){if(!ids.size)return;for(const match of allMatches()){normalizeScorers(match);match.homeScorers=match.homeScorers.map(v=>ids.has(String(v))?'':v);match.awayScorers=match.awayScorers.map(v=>ids.has(String(v))?'':v);}}
   function addPlayer(teamId,name,goals=0){const context=findTeamContext(teamId);if(!context)throw new Error('Selecione um time válido.');const clean=String(name||'').trim();if(!clean)throw new Error('Informe o nome do jogador.');if(state.players.some(p=>p.teamId===teamId&&p.name.localeCompare(clean,'pt-BR',{sensitivity:'base'})===0))throw new Error('Esse jogador já está cadastrado neste time.');const limit=Math.max(1,Math.min(40,Math.floor(Number(state.competitionInfo?.maxPlayersPerTeam)||16)));const current=state.players.filter(p=>p.teamId===teamId).length;if(current>=limit)throw new Error(`O limite desta competição é de ${limit} jogadores por equipe. Aumente o limite na identificação do campeonato se necessário.`);const player={id:newId('player'),teamId,name:clean,goals:Math.max(0,Math.floor(Number(goals)||0)),yellowCardState:0,redCardState:0,yellowCards:[],redCards:[]};state.players.push(player);return player;}
   function ctxForElement(el){return getContextMatch(el.dataset.scope,el.dataset.owner,el.dataset.match);}
@@ -3283,6 +3385,7 @@ body.admin-mode .needs-adm{display:none}
     result.disciplineRules=normalizeDisciplineRules(data.disciplineRules);
     result.live=normalizeLive(data.live);
     result.regulation=normalizeRegulation(data.regulation);
+    result.about=normalizeAbout(data.about);
     (result.agendaRounds||[]).forEach(r=>{r.date=fixShortYear(r.date);});
     const rawPlayers=new Map((Array.isArray(data.players)?data.players:[]).filter(p=>p&&typeof p==='object').map(p=>[String(p.id),p]));
     result.players.forEach(p=>{const raw=rawPlayers.get(p.id);p.yellowLinks=Array.isArray(raw?.yellowLinks)?raw.yellowLinks.map(v=>String(v||'')):[];p.redLinks=Array.isArray(raw?.redLinks)?raw.redLinks.map(v=>String(v||'')):[];});
@@ -3375,6 +3478,7 @@ body.admin-mode .needs-adm{display:none}
     if(!Array.isArray(state.fillerMatches))state.fillerMatches=[];
     state.disciplineRules=normalizeDisciplineRules(state.disciplineRules);
     state.live=normalizeLive(state.live);
+    if(!state.about||typeof state.about!=='object')state.about=normalizeAbout(null);
     if(!state.regulation||typeof state.regulation!=='object')state.regulation=normalizeRegulation(null);
     if(!Array.isArray(state.categories)||!state.categories.length)state.categories=[{id:DEFAULT_CATEGORY_ID,name:'Geral'}];
     if(!state.categories.some(c=>c.id===DEFAULT_CATEGORY_ID)&&!state.categories.length)state.categories.push({id:DEFAULT_CATEGORY_ID,name:'Geral'});
@@ -3412,7 +3516,7 @@ body.admin-mode .needs-adm{display:none}
     catch(error){undoStack.push(entry);showToast('Não foi possível desfazer: '+(error.message||'save anterior inválido'));}
     renderHistoryUI();autoSaveLocal();
   }
-  function mutationLabel(ev){const target=ev.target;const form=target.closest?.('form');if(form?.id==='bracketForm')return 'Gerar mata-mata';if(form?.id==='regulationForm')return 'Atualizar regulamento';if(form?.id==='liveForm')return 'Alterar transmissão ao vivo';if(target.closest?.('.round-shift'))return 'Ajustar horário da rodada';if(target.closest?.('.round-postpone'))return 'Adiar rodada em 1 dia';if(form?.id==='scheduleGeneratorForm'&&form.elements.generatorSource?.value==='unscheduled')return 'Sortear jogos sem data em rodadas';if(target.closest?.('.match-card-give'))return 'Lançar cartão na partida';if(target.closest?.('.match-card-remove'))return 'Remover cartão da partida';if(target.closest?.('.match-wo-btn,.wo-choice'))return 'Registrar ou desfazer W.O.';if(target.closest?.('.bracket-advance'))return 'Definir classificado no mata-mata';if(target.closest?.('.delete-bracket'))return 'Remover chaveamento';if(target.closest?.('[data-discipline-rule]'))return 'Alterar regras de suspensão';if(form?.id==='agendaRoundForm')return 'Criar rodada';if(form?.id==='categoryAddForm')return 'Adicionar categoria';if(form?.id==='competitionInfoForm')return 'Atualizar identificação do campeonato';if(form?.id==='scheduleGeneratorForm')return 'Gerar tabela automática';if(form?.id==='agendaBoardNewRoundForm')return 'Adicionar rodada pelo editor visual';if(form?.classList?.contains('agenda-match-form'))return 'Adicionar partida à agenda';if(form?.classList?.contains('team-add'))return 'Adicionar equipe';if(form?.classList?.contains('gp-add-player'))return 'Cadastrar jogador';if(form?.classList?.contains('team-roster-form'))return 'Salvar elenco e comissão técnica';if(form?.id==='playoffMapAddForm')return 'Criar mapa de playoffs';if(form?.classList?.contains('playoff-map-edit-groups'))return 'Alterar chaves participantes dos playoffs';
+  function mutationLabel(ev){const target=ev.target;const form=target.closest?.('form');if(form?.id==='bracketForm')return 'Gerar mata-mata';if(form?.id==='aboutForm')return 'Atualizar página Sobre';if(form?.id==='regulationForm')return 'Atualizar regulamento';if(form?.id==='liveForm')return 'Alterar transmissão ao vivo';if(target.closest?.('.round-shift'))return 'Ajustar horário da rodada';if(target.closest?.('.round-postpone'))return 'Adiar rodada em 1 dia';if(form?.id==='scheduleGeneratorForm'&&form.elements.generatorSource?.value==='unscheduled')return 'Sortear jogos sem data em rodadas';if(target.closest?.('.match-card-give'))return 'Lançar cartão na partida';if(target.closest?.('.match-card-remove'))return 'Remover cartão da partida';if(target.closest?.('.match-wo-btn,.wo-choice'))return 'Registrar ou desfazer W.O.';if(target.closest?.('.bracket-advance'))return 'Definir classificado no mata-mata';if(target.closest?.('.delete-bracket'))return 'Remover chaveamento';if(target.closest?.('[data-discipline-rule]'))return 'Alterar regras de suspensão';if(form?.id==='agendaRoundForm')return 'Criar rodada';if(form?.id==='categoryAddForm')return 'Adicionar categoria';if(form?.id==='competitionInfoForm')return 'Atualizar identificação do campeonato';if(form?.id==='scheduleGeneratorForm')return 'Gerar tabela automática';if(form?.id==='agendaBoardNewRoundForm')return 'Adicionar rodada pelo editor visual';if(form?.classList?.contains('agenda-match-form'))return 'Adicionar partida à agenda';if(form?.classList?.contains('team-add'))return 'Adicionar equipe';if(form?.classList?.contains('gp-add-player'))return 'Cadastrar jogador';if(form?.classList?.contains('team-roster-form'))return 'Salvar elenco e comissão técnica';if(form?.id==='playoffMapAddForm')return 'Criar mapa de playoffs';if(form?.classList?.contains('playoff-map-edit-groups'))return 'Alterar chaves participantes dos playoffs';
     if(target.closest?.('.agenda-board-program,.agenda-board-unschedule'))return 'Mover partida para / da área sem data prevista';if(target.closest?.('.score-input'))return 'Atualizar placar';if(target.closest?.('.goal-scorer'))return 'Atribuir gol a jogador';if(target.closest?.('.card-cycle,.card-add'))return 'Atualizar cartões de jogador';if(target.closest?.('.match-status-toggle'))return 'Alterar situação da partida';if(target.closest?.('.reorder-agenda-match,.agenda-move-round,.agenda-board-round-order,.agenda-board-match'))return 'Reordenar agenda';if(target.closest?.('.move-group'))return 'Reordenar chaves';if(target.closest?.('.move-standing-criterion'))return 'Alterar critério de desempate';if(target.closest?.('.close-group-btn'))return 'Fechar / reabrir chave';if(target.closest?.('.delete-player'))return 'Excluir jogador';if(target.closest?.('.edit-player'))return 'Abrir edição de jogador';if(form?.id==='playerEditForm')return 'Editar jogador';if(target.closest?.('.agenda-board-delete-round,.delete-agenda-round'))return 'Excluir rodada e mover partidas para ainda sem data';if(target.closest?.('.delete-team,.delete-group,.delete-playoff-map,.remove-match,.delete-category'))return 'Excluir item';if(target.closest?.('#addGroupBtn'))return 'Adicionar chave';if(target.closest?.('#addSpecialPairBtn'))return 'Criar par de chaves especiais';if(target.closest?.('#clearAgendaBtn'))return 'Limpar completamente a agenda';if(target.closest?.('.regenerate-special-fixtures'))return 'Recriar duelos cruzados';if(target.closest?.('#finishChampionshipBtn'))return 'Encerrar campeonato';if(target.closest?.('#clearCompetitionLogoBtn'))return 'Remover logotipo do campeonato';if(target.closest?.('#resetStandingsCriteria'))return 'Restaurar critérios de desempate padrão';if(target.closest?.('[data-category-name]'))return 'Renomear categoria';if(target.closest?.('[data-group-category]'))return 'Alterar categoria da chave';if(target.closest?.('.group-name'))return 'Renomear chave';if(target.closest?.('.agenda-round-name,.agenda-round-date,.agenda-round-time'))return 'Editar rodada';if(target.closest?.('[data-player-manual-goals]'))return 'Atualizar gols extras';if(target.closest?.('[data-map-name]'))return 'Renomear mapa de playoffs';if(target.closest?.('.board-round-date,.board-round-time'))return 'Editar programação da rodada';if(target.closest?.('.agenda-board-round-order,.agenda-board-round-drag'))return 'Reordenar rodadas no editor visual';if(target.closest?.('.agenda-board-match'))return 'Reordenar partidas no editor visual';if(target.closest?.('.agenda-board-column'))return 'Mover partida entre rodadas';return 'Atualizar campeonato';
   }
   function isMutationEvent(ev){const target=ev.target;if(!target)return false;
@@ -4121,7 +4225,7 @@ body.admin-mode .needs-adm{display:none}
   try{setAdminMode(localStorage.getItem(ADM_STORAGE_KEY)==='on');}catch(_){setAdminMode(false);}
   // Com a agenda montada, o site abre direto no Dia de jogo (primeira aba); sem rodadas, abre em Chaves para montar o campeonato
   requestAnimationFrame(()=>{if((state.agendaRounds||[]).length&&activeView()==='manage'&&!document.body.classList.contains('tv-window'))setView('matchday');});
-  $('manageTab').addEventListener('click',()=>setView('manage'));$('agendaTab').addEventListener('click',()=>setView('agenda'));$('matchdayTab').addEventListener('click',()=>setView('matchday'));$('overviewTab').addEventListener('click',()=>setView('overview'));$('playersTab').addEventListener('click',()=>setView('players'));$('statsTab').addEventListener('click',()=>setView('stats'));$('playoffsTab').addEventListener('click',()=>setView('playoffs'));$('regulationTab').addEventListener('click',()=>setView('regulation'));
+  $('manageTab').addEventListener('click',()=>setView('manage'));$('agendaTab').addEventListener('click',()=>setView('agenda'));$('matchdayTab').addEventListener('click',()=>setView('matchday'));$('overviewTab').addEventListener('click',()=>setView('overview'));$('playersTab').addEventListener('click',()=>setView('players'));$('statsTab').addEventListener('click',()=>setView('stats'));$('playoffsTab').addEventListener('click',()=>setView('playoffs'));$('regulationTab').addEventListener('click',()=>setView('regulation'));$('aboutTab').addEventListener('click',()=>setView('about'));
   $('playersTableContainer').addEventListener('click',ev=>{const editButton=ev.target.closest('.edit-player');if(editButton&&$('playersTableContainer').contains(editButton)){ev.preventDefault();ev.stopPropagation();openPlayerEditDialog(editButton.dataset.playerEdit);return;}const deleteButton=ev.target.closest('.delete-player');if(!deleteButton||!$('playersTableContainer').contains(deleteButton))return;ev.preventDefault();ev.stopPropagation();deletePlayerById(deleteButton.dataset.player);});
   $('playerEditForm').addEventListener('submit',savePlayerEdits);$('playerEditDelete').addEventListener('click',()=>{const id=String($('playerEditId').value||'');closePlayerEditDialog();deletePlayerById(id);});$('playerEditCancel').addEventListener('click',closePlayerEditDialog);
   document.addEventListener('submit',handleSubmit);document.addEventListener('change',handleChange);
@@ -5515,6 +5619,55 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     finally{buttons.forEach(b=>{b.disabled=false;b.classList.remove('is-busy');});label.textContent=old;}
   });
   function reportRegulation(){const reg=normalizeRegulation(state.regulation);return `${reportHeader(reg.title||'Regulamento')}<div class="report-regulation">${reg.text?regulationHtml(reg.text).replace(/ id="reg-\d+"/g,''):'<p class="report-muted">Nenhum regulamento cadastrado.</p>'}</div>${reportFooter()}`;}
+
+  // ===== Sobre: o campeonato (preenchido na gestão, vai no save) e o ArenaHub (texto fixo no body.html) =====
+  function aboutFields(){return {slogan:140,intro:4000,history:6000,period:200,place:200,address:300,map:600,hours:300,entry:300,prizes:3000,champions:6000,support:3000,contactName:120,whatsapp:40,phone:40,email:160,instagram:200,facebook:300,site:300};}
+  function normalizeAbout(raw){const r=raw&&typeof raw==='object'?raw:{},out={};for(const [k,max] of Object.entries(aboutFields()))out[k]=String(r[k]||'').replace(/\r\n?/g,'\n').trim().slice(0,max);return out;}
+  function aboutLines(text){return String(text||'').split('\n').map(l=>l.trim()).filter(Boolean);}
+  function aboutProse(text){return String(text||'').split(/\n+/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${escapeHtml(p)}</p>`).join('');}
+  function aboutInstagram(v){const m=String(v||'').trim().match(/^@?([\w.]{2,40})$/);return m?`https://www.instagram.com/${m[1]}/`:liveUrl(v);}
+  function aboutWhatsapp(v){let d=String(v||'').replace(/\D/g,'');if(d.length<10)return '';if(d.length<=11)d='55'+d;return `https://wa.me/${d}`;}
+  function aboutContacts(a){
+    const list=[];const add=(url,label,icon)=>{if(url)list.push(`<a class="about-contact" href="${escapeHtml(url)}" ${/^https?:/.test(url)?'target="_blank" rel="noopener"':''}>${ico(icon,'ico-sm')}<span>${escapeHtml(label)}</span></a>`);};
+    add(aboutWhatsapp(a.whatsapp),`WhatsApp ${a.whatsapp}`,'share');const tel=a.phone.replace(/[^\d+]/g,'');add(tel.length>=8?`tel:${tel}`:'',`Telefone ${a.phone}`,'whistle');
+    add(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)?`mailto:${a.email}`:'',a.email,'file');add(aboutInstagram(a.instagram),'Instagram','image');add(liveUrl(a.facebook),'Facebook','external');add(liveUrl(a.site),'Site oficial','link');return list.join('');
+  }
+  // "2026 | Municipal | Time" ou "2026 - Time": agrupa por ano
+  function aboutChampions(text){const years=[];for(const line of aboutLines(text)){const parts=(line.includes('|')?line.split('|'):line.split(/\s+[-–—]\s+|:\s+/)).map(p=>p.trim()).filter(Boolean);if(!parts.length)continue;const year=parts.length>1?parts[0]:'',team=parts[parts.length-1],cat=parts.length>2?parts.slice(1,-1).join(' '):'';let y=years.find(v=>v.year===year);if(!y){y={year,items:[]};years.push(y);}y.items.push({team,cat});}return years;}
+  function aboutPrizes(text){return aboutLines(text).map(line=>{const m=line.match(/^([^:|]{2,60})[:|]\s*(.+)$/);return m?{label:m[1].trim(),text:m[2]}:{label:'',text:line};});}
+  function aboutHtml(){
+    const a=normalizeAbout(state.about),info=state.competitionInfo||{},filled=Object.values(a).some(Boolean);
+    const mapUrl=liveUrl(a.map)||(a.address?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([a.place,a.address].filter(Boolean).join(', '))}`:'');
+    const fact=(icon,label,value)=>value?`<div class="about-fact">${ico(icon)}<div><dt>${label}</dt><dd>${value}</dd></div></div>`:'',txt=v=>escapeHtml(v).replace(/\n/g,'<br>');
+    const place=a.place||a.address?`${txt(a.place)}${a.place&&a.address?'<br>':''}${a.address?`<span class="about-soft">${txt(a.address)}</span>`:''}${mapUrl?`<br><a class="about-map" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">Abrir no mapa${ico('external','ico-sm')}</a>`:''}`:'';
+    const facts=[fact('calendar','Quando',txt(a.period)),fact('clock','Horário dos jogos',txt(a.hours)),fact('shield','Onde',place),fact('check','Entrada',txt(a.entry)),fact('users','Realização',txt(info.organizer||'')),fact('whistle','Coordenação',txt(a.contactName))].join('');
+    const block=(title,html,cls='')=>html?`<section class="about-block ${cls}"><h3>${title}</h3>${html}</section>`:'';
+    const cats=(state.categories||[]).map(c=>({name:c.name,teams:state.groups.filter(g=>g.categoryId===c.id).flatMap(g=>g.teams)})).filter(c=>c.teams.length);
+    const athletes=state.players.length;
+    const teams=cats.map(c=>`<div class="about-cat"><h4>${escapeHtml(c.name)} <span>${c.teams.length} ${c.teams.length===1?'time':'times'}</span></h4><ul>${c.teams.map(t=>`<li>${teamTag(t.name)}</li>`).join('')}</ul></div>`).join('');
+    const prizes=aboutPrizes(a.prizes).map(p=>`<li>${ico('trophy','ico-sm')}<span>${p.label?`<b>${escapeHtml(p.label)}</b> `:''}${escapeHtml(p.text)}</span></li>`).join('');
+    const champs=aboutChampions(a.champions).map(y=>`<li>${y.year?`<strong>${escapeHtml(y.year)}</strong>`:''}<ul>${y.items.map(i=>`<li>${ico('crown','ico-sm')}<span><b>${escapeHtml(i.team)}</b>${i.cat?` <span class="about-soft">${escapeHtml(i.cat)}</span>`:''}</span></li>`).join('')}</ul></li>`).join('');
+    const support=aboutLines(a.support).map(s=>`<li>${escapeHtml(s)}</li>`).join(''),contacts=aboutContacts(a);
+    return `<div class="about-hero">${info.logoDataUrl?`<img src="${escapeHtml(info.logoDataUrl)}" alt="">`:`<span class="about-hero-ball">${ico('ball')}</span>`}<div><h3>${escapeHtml(info.name||state.competition||'Campeonato')}</h3><p class="about-hero-meta">${escapeHtml([info.modality,info.season].filter(Boolean).join(', '))}</p>${a.slogan?`<p class="about-slogan">${escapeHtml(a.slogan)}</p>`:''}</div></div>
+      ${!filled&&!PUBLIC_MODE?`<p class="about-hint admin-only">Preencha as informações do campeonato. O que ficar em branco não aparece no site.<button type="button" class="btn btn-primary btn-small" data-about-edit>${ico('edit','ico-sm')}Preencher agora</button></p>`:''}
+      ${a.intro?`<div class="about-prose about-intro">${aboutProse(a.intro)}</div>`:''}
+      ${facts?`<dl class="about-facts">${facts}</dl>`:''}
+      ${state.regulation?.text?`<button type="button" class="about-reg" data-about-regulation>${ico('file')}<span><b>Leia o regulamento</b>Regras de inscrição, jogos, cartões e desempate</span>${ico('chevron','ico-sm')}</button>`:''}
+      <div class="about-cols">${block('Premiação',prizes?`<ul class="about-prizes">${prizes}</ul>`:'')}${block('Campeões anteriores',champs?`<ul class="about-champs">${champs}</ul>`:'')}</div>
+      ${block(`Quem joga${athletes?` <span>${athletes} ${athletes===1?'inscrição':'inscrições'}</span>`:''}`,teams?`<div class="about-cats">${teams}</div>`:'')}
+      ${block('História',a.history?`<div class="about-prose">${aboutProse(a.history)}</div>`:'')}
+      ${block('Apoio e patrocínio',support?`<ul class="about-support">${support}</ul>`:'')}
+      ${block('Fale com a organização',contacts?`<div class="about-contacts">${contacts}</div>`:'')}`;
+  }
+  function renderAbout(){const root=$('aboutChampionship');if(!root)return;const html=aboutHtml();if(root._html===html)return;root._html=html;root.innerHTML=html;}
+  $('aboutForm')?.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target.elements,raw={};for(const k of Object.keys(aboutFields()))raw[k]=f[k].value;
+    const bad=[['whatsapp',raw.whatsapp.trim()&&!aboutWhatsapp(raw.whatsapp),'Coloque o WhatsApp com DDD, por exemplo (51) 99999-0000.'],['instagram',raw.instagram.trim()&&!aboutInstagram(raw.instagram),'Não reconheci esse Instagram. Use @nome ou o link.'],['email',raw.email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.email.trim()),'Esse e-mail não parece completo.']].find(b=>b[1]);
+    if(bad){showToast(bad[2]);f[bad[0]].focus();return;}
+    state.about=normalizeAbout(raw);renderAll();autoSaveLocal();$('aboutDialog').close();showToast('Informações salvas. Exporte o save para elas aparecerem no site público.');});
+  document.addEventListener('click',ev=>{const t=ev.target;
+    if(t.closest?.('[data-about-edit]')){const a=normalizeAbout(state.about),f=$('aboutForm').elements;for(const k of Object.keys(aboutFields()))f[k].value=a[k];$('aboutDialog').showModal();$('aboutForm').scrollTop=0;return;}
+    if(t.closest?.('[data-about-regulation]')){setView('regulation');window.scrollTo({top:0});}
+  });
 
   // ===== Versão pública =====
   if(PUBLIC_MODE){
