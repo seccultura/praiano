@@ -1374,7 +1374,7 @@ details[open]>.team-manage-body{animation:drawerIn .32s var(--ease)}
 .md-ring{--p:0;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--line) 0);transition:--p .6s}
 .md-ring span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--surface);font-size:11px;color:var(--muted)}
 .md-ring b{font-family:var(--cond);font-size:20px;line-height:1;color:var(--heading)}
-.md-alerts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.md-alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start;gap:14px}
 .md-alert{padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
 .md-alert h3{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:14px;font-weight:700;color:var(--heading)}
 .md-alert-susp{border-left:4px solid #d33a2c}.md-alert-susp h3 .ico{color:#d33a2c}
@@ -2175,6 +2175,26 @@ html.booting body::after{content:"Carregando os jogos…";position:fixed;left:0;
 html.booting *{animation-play-state:paused!important}
 @media print{html.booting .content{opacity:1}}
 
+/* Cartões a pagar no Dia de jogo */
+.md-alert-debt{border-left:4px solid #e0a800}.md-alert-debt h3 .ico{color:#c79200}
+.md-alert-debt h4{margin:10px 0 4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.md-alert-debt h3+h4{margin-top:0}
+.md-alert-debt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.md-debt-cards{display:inline-flex;align-items:center;gap:4px;font-size:12.5px}
+.md-debt-cards b+.card-token{margin-left:4px}
+.md-debt-when{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.md-alert.md-alert-debt ul{max-height:340px}
+.md-alert.md-alert-debt ul.md-debt-now{gap:6px;max-height:none}
+.md-debt-now li,.md-debt-now li:first-child{padding:9px 11px;border:1px solid color-mix(in oklab,#e0a800 75%,var(--line));border-radius:10px;background:color-mix(in oklab,#f4c20d 20%,var(--surface))}
+.md-debt-now .md-person strong{font-size:14.5px;font-weight:700}
+.md-debt-now .md-person small,.md-debt-now .md-debt-when{color:inherit}
+.md-debt-now .md-debt-when{font-weight:600}
+/* Liga/desliga dos avisos em Mais ferramentas */
+.utility-group{margin:4px 0 0;padding:8px 0 2px;border:0;border-top:1px solid var(--line);min-width:0}
+.utility-group legend{float:left;width:100%;padding:0 10px 2px;font-size:12px;font-weight:600;color:var(--text)}
+.utility-group .utility-toggle{clear:both;margin:0;padding:6px 10px;border-top:0}
+.utility-toggle:has(input:disabled){opacity:.5;cursor:not-allowed}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -2468,6 +2488,11 @@ html.booting *{animation-play-state:paused!important}
             <button class="btn btn-soft btn-small" id="liveOpenBtn" type="button"><svg class="ico"><use href="#i-broadcast"/></svg>Transmissão ao vivo<span class="live-pill" role="img" aria-label="ligada" title="Transmissão ligada"></span></button>
             <button class="btn btn-soft btn-small" id="publicExportBtn" type="button" title="Gera o save.json para o site público (sem o histórico de alterações)"><svg class="ico"><use href="#i-share"/></svg>Exportar para o site público</button>
             <label class="utility-toggle"><input type="checkbox" id="goalPanelAddToggle"><span>Cadastrar jogador no painel de gols</span></label>
+            <fieldset class="utility-group"><legend>Avisos no Dia de jogo</legend>
+              <label class="utility-toggle" title="Liga ou desliga a suspensão automática do campeonato"><input type="checkbox" data-discipline-rule="enabled"><span>Suspensos</span></label>
+              <label class="utility-toggle" title="Precisa da suspensão ligada"><input type="checkbox" id="panelHangingToggle" data-discipline-rule="showHanging"><span>Pendurados</span></label>
+              <label class="utility-toggle"><input type="checkbox" data-discipline-rule="showDebts"><span>Cartões a pagar</span></label>
+            </fieldset>
           </div>
         </details>
         <input id="saveFileInput" type="file" accept=".json,.save,application/json" hidden>
@@ -2683,7 +2708,7 @@ html.booting *{animation-play-state:paused!important}
           <div class="about-prose"><p>O ArenaHub organiza campeonatos do primeiro sorteio até a final. A organização monta as chaves, marca as rodadas e lança os resultados. O público acompanha tudo por aqui, sem precisar de cadastro.</p><p>Pode deixar a página aberta durante os jogos: ela busca os resultados novos sozinha, assim que a organização publica. Em <b>Tema</b> você escolhe as cores e o modo claro ou escuro, e a escolha fica guardada neste aparelho.</p></div>
           <ul class="about-features"><li><svg class="ico"><use href="#i-calendar"/></svg><div><b>Agenda e Dia de jogo</b><span>Os jogos de cada rodada, com horário, placar e o que vem a seguir.</span></div></li><li><svg class="ico"><use href="#i-grid"/></svg><div><b>Classificação na hora</b><span>As tabelas são recalculadas a cada resultado lançado.</span></div></li><li><svg class="ico"><use href="#i-bracket"/></svg><div><b>Mata-mata</b><span>O chaveamento avança conforme as partidas terminam.</span></div></li><li><svg class="ico"><use href="#i-users"/></svg><div><b>Elencos e cartões</b><span>Jogadores de cada time, artilharia, cartões e suspensões.</span></div></li><li><svg class="ico"><use href="#i-broadcast"/></svg><div><b>Transmissão ao vivo</b><span>Quando há live, o vídeo aparece no Dia de jogo.</span></div></li><li><svg class="ico"><use href="#i-tv"/></svg><div><b>Modo telão</b><span>Tela cheia com jogos e tabelas, para a TV do local.</span></div></li></ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.47</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
+          <p class="about-version"><b>Versão 1.48</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
         </section>
       </section>
 
@@ -3566,7 +3591,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
     catch(error){undoStack.push(entry);showToast('Não foi possível desfazer: '+(error.message||'save anterior inválido'));}
     renderHistoryUI();autoSaveLocal();
   }
-  function mutationLabel(ev){const target=ev.target;const form=target.closest?.('form');if(form?.id==='bracketForm')return 'Gerar mata-mata';if(form?.id==='aboutForm')return 'Atualizar página Sobre';if(form?.id==='regulationForm')return 'Atualizar regulamento';if(form?.id==='liveForm')return 'Alterar transmissão ao vivo';if(target.closest?.('.round-shift'))return 'Ajustar horário da rodada';if(target.closest?.('.round-postpone'))return 'Adiar rodada em 1 dia';if(form?.id==='scheduleGeneratorForm'&&form.elements.generatorSource?.value==='unscheduled')return 'Sortear jogos sem data em rodadas';if(target.closest?.('.match-card-give'))return 'Lançar cartão na partida';if(target.closest?.('.match-card-remove'))return 'Remover cartão da partida';if(target.closest?.('.match-wo-btn,.wo-choice'))return 'Registrar ou desfazer W.O.';if(target.closest?.('.bracket-advance'))return 'Definir classificado no mata-mata';if(target.closest?.('.delete-bracket'))return 'Remover chaveamento';if(target.closest?.('[data-discipline-rule]'))return 'Alterar regras de suspensão';if(form?.id==='agendaRoundForm')return 'Criar rodada';if(form?.id==='categoryAddForm')return 'Adicionar categoria';if(form?.id==='competitionInfoForm')return 'Atualizar identificação do campeonato';if(form?.id==='scheduleGeneratorForm')return 'Gerar tabela automática';if(form?.id==='agendaBoardNewRoundForm')return 'Adicionar rodada pelo editor visual';if(form?.classList?.contains('agenda-match-form'))return 'Adicionar partida à agenda';if(form?.classList?.contains('team-add'))return 'Adicionar equipe';if(form?.classList?.contains('gp-add-player'))return 'Cadastrar jogador';if(form?.classList?.contains('team-roster-form'))return 'Salvar elenco e comissão técnica';if(form?.id==='playoffMapAddForm')return 'Criar mapa de playoffs';if(form?.classList?.contains('playoff-map-edit-groups'))return 'Alterar chaves participantes dos playoffs';
+  function mutationLabel(ev){const target=ev.target;const form=target.closest?.('form');if(form?.id==='bracketForm')return 'Gerar mata-mata';if(form?.id==='aboutForm')return 'Atualizar página Sobre';if(form?.id==='regulationForm')return 'Atualizar regulamento';if(form?.id==='liveForm')return 'Alterar transmissão ao vivo';if(target.closest?.('.round-shift'))return 'Ajustar horário da rodada';if(target.closest?.('.round-postpone'))return 'Adiar rodada em 1 dia';if(form?.id==='scheduleGeneratorForm'&&form.elements.generatorSource?.value==='unscheduled')return 'Sortear jogos sem data em rodadas';if(target.closest?.('.match-card-give'))return 'Lançar cartão na partida';if(target.closest?.('.match-card-remove'))return 'Remover cartão da partida';if(target.closest?.('.match-wo-btn,.wo-choice'))return 'Registrar ou desfazer W.O.';if(target.closest?.('.bracket-advance'))return 'Definir classificado no mata-mata';if(target.closest?.('.delete-bracket'))return 'Remover chaveamento';if(target.closest?.('[data-discipline-rule]'))return target.closest('.utility-group')?'Alterar avisos de cartões':'Alterar regras de suspensão';if(form?.id==='agendaRoundForm')return 'Criar rodada';if(form?.id==='categoryAddForm')return 'Adicionar categoria';if(form?.id==='competitionInfoForm')return 'Atualizar identificação do campeonato';if(form?.id==='scheduleGeneratorForm')return 'Gerar tabela automática';if(form?.id==='agendaBoardNewRoundForm')return 'Adicionar rodada pelo editor visual';if(form?.classList?.contains('agenda-match-form'))return 'Adicionar partida à agenda';if(form?.classList?.contains('team-add'))return 'Adicionar equipe';if(form?.classList?.contains('gp-add-player'))return 'Cadastrar jogador';if(form?.classList?.contains('team-roster-form'))return 'Salvar elenco e comissão técnica';if(form?.id==='playoffMapAddForm')return 'Criar mapa de playoffs';if(form?.classList?.contains('playoff-map-edit-groups'))return 'Alterar chaves participantes dos playoffs';
     if(target.closest?.('.agenda-board-program,.agenda-board-unschedule'))return 'Mover partida para / da área sem data prevista';if(target.closest?.('.score-input'))return 'Atualizar placar';if(target.closest?.('.goal-scorer'))return 'Atribuir gol a jogador';if(target.closest?.('.card-cycle,.card-add'))return 'Atualizar cartões de jogador';if(target.closest?.('.match-status-toggle'))return 'Alterar situação da partida';if(target.closest?.('.reorder-agenda-match,.agenda-move-round,.agenda-board-round-order,.agenda-board-match'))return 'Reordenar agenda';if(target.closest?.('.move-group'))return 'Reordenar chaves';if(target.closest?.('.move-standing-criterion'))return 'Alterar critério de desempate';if(target.closest?.('.close-group-btn'))return 'Fechar / reabrir chave';if(target.closest?.('.delete-player'))return 'Excluir jogador';if(target.closest?.('.edit-player'))return 'Abrir edição de jogador';if(form?.id==='playerEditForm')return 'Editar jogador';if(target.closest?.('.agenda-board-delete-round,.delete-agenda-round'))return 'Excluir rodada e mover partidas para ainda sem data';if(target.closest?.('.delete-team,.delete-group,.delete-playoff-map,.remove-match,.delete-category'))return 'Excluir item';if(target.closest?.('#addGroupBtn'))return 'Adicionar chave';if(target.closest?.('#addSpecialPairBtn'))return 'Criar par de chaves especiais';if(target.closest?.('#clearAgendaBtn'))return 'Limpar completamente a agenda';if(target.closest?.('.regenerate-special-fixtures'))return 'Recriar duelos cruzados';if(target.closest?.('#finishChampionshipBtn'))return 'Encerrar campeonato';if(target.closest?.('#clearCompetitionLogoBtn'))return 'Remover logotipo do campeonato';if(target.closest?.('#resetStandingsCriteria'))return 'Restaurar critérios de desempate padrão';if(target.closest?.('[data-category-name]'))return 'Renomear categoria';if(target.closest?.('[data-group-category]'))return 'Alterar categoria da chave';if(target.closest?.('.group-name'))return 'Renomear chave';if(target.closest?.('.agenda-round-name,.agenda-round-date,.agenda-round-time'))return 'Editar rodada';if(target.closest?.('[data-player-manual-goals]'))return 'Atualizar gols extras';if(target.closest?.('[data-map-name]'))return 'Renomear mapa de playoffs';if(target.closest?.('.board-round-date,.board-round-time'))return 'Editar programação da rodada';if(target.closest?.('.agenda-board-round-order,.agenda-board-round-drag'))return 'Reordenar rodadas no editor visual';if(target.closest?.('.agenda-board-match'))return 'Reordenar partidas no editor visual';if(target.closest?.('.agenda-board-column'))return 'Mover partida entre rodadas';return 'Atualizar campeonato';
   }
   function isMutationEvent(ev){const target=ev.target;if(!target)return false;
@@ -4379,7 +4404,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   function normalizeDisciplineRules(raw){
     const r=raw&&typeof raw==='object'?raw:{};
     const int=(v,d,min,max)=>{const n=Math.floor(Number(v));return Number.isFinite(n)?Math.max(min,Math.min(max,n)):d;};
-    return {enabled:r.enabled===undefined?true:Boolean(r.enabled),yellowLimit:int(r.yellowLimit,3,1,10),yellowGames:int(r.yellowGames,1,0,10),redGames:int(r.redGames,1,0,10),doubleYellowRed:r.doubleYellowRed===undefined?true:Boolean(r.doubleYellowRed),countLooseCards:Boolean(r.countLooseCards)};
+    return {enabled:r.enabled===undefined?true:Boolean(r.enabled),yellowLimit:int(r.yellowLimit,3,1,10),yellowGames:int(r.yellowGames,1,0,10),redGames:int(r.redGames,1,0,10),doubleYellowRed:r.doubleYellowRed===undefined?true:Boolean(r.doubleYellowRed),countLooseCards:Boolean(r.countLooseCards),showHanging:r.showHanging===undefined?true:Boolean(r.showHanging),showDebts:r.showDebts===undefined?true:Boolean(r.showDebts)};
   }
   function matchRefKey(scope,ownerId,matchId){return `${scope}::${ownerId}::${matchId}`;}
   function cardLinks(player,kind){
@@ -4419,7 +4444,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       }
       const upcoming=suspendedIn.filter(key=>{const o=ordered.find(x=>x.key===key);return o&&!isCompleted(o.match);});
       const remaining=upcoming.length+pending;
-      byPlayer.set(player.id,{suspended:rules.enabled&&remaining>0,remaining,upcoming,counter,hanging:rules.enabled&&remaining===0&&rules.yellowLimit>1&&counter===rules.yellowLimit-1});
+      byPlayer.set(player.id,{suspended:rules.enabled&&remaining>0,remaining,upcoming,counter,hanging:rules.enabled&&rules.showHanging&&remaining===0&&rules.yellowLimit>1&&counter===rules.yellowLimit-1});
     }
     return {rules,byPlayer,byMatch};
   }
@@ -4435,6 +4460,8 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     const rules=state.disciplineRules=normalizeDisciplineRules(state.disciplineRules);
     document.querySelectorAll('[data-discipline-rule]').forEach(input=>{if(document.activeElement===input)return;const value=rules[input.dataset.disciplineRule];if(input.type==='checkbox')input.checked=Boolean(value);else input.value=String(value);});
     const fields=document.querySelector('.discipline-fields');if(fields)fields.classList.toggle('is-disabled',!rules.enabled);
+    // Pendurado só existe com a suspensão ligada
+    const hang=$('panelHangingToggle');if(hang){hang.disabled=!rules.enabled;if(!rules.enabled)hang.checked=false;else hang.checked=rules.showHanging;}
   }
 
   // ---------- Cartões lançados dentro da partida ----------
@@ -4692,7 +4719,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     const scorers=state.players.map(p=>({p,g:playerTotalGoals(p)})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g||a.p.name.localeCompare(b.p.name,'pt-BR')).slice(0,10);
     if(scorers.length)slides.push({kicker:'Artilharia',title:'Goleadores',html:`<ol class="tv-rank">${scorers.map((x,i)=>`<li><span class="tv-rank-pos">${i+1}</span><span class="tv-rank-name">${escapeHtml(x.p.name)}<small>${escapeHtml(findTeamContext(x.p.teamId)?.team.name||'')}</small></span><span class="tv-rank-val">${x.g}</span></li>`).join('')}</ol>`});
     const disc=getDiscipline();const suspended=state.players.filter(p=>disc.byPlayer.get(p.id)?.suspended),hanging=state.players.filter(p=>disc.byPlayer.get(p.id)?.hanging);
-    if(suspended.length||hanging.length){const list=(items,cls)=>items.length?items.map(p=>`<li class="${cls}"><span>${escapeHtml(p.name)}</span><small>${escapeHtml(findTeamContext(p.teamId)?.team.name||'')}</small></li>`).join(''):'<li class="tv-none">Ninguém</li>';slides.push({kicker:'Disciplina',title:'Suspensos e pendurados',html:`<div class="tv-discipline"><div><h3>Suspensos</h3><ul>${list(suspended,'is-suspended')}</ul></div><div><h3>Pendurados</h3><ul>${list(hanging,'is-hanging')}</ul></div></div>`});}
+    if(suspended.length||hanging.length){const list=(items,cls)=>items.length?items.map(p=>`<li class="${cls}"><span>${escapeHtml(p.name)}</span><small>${escapeHtml(findTeamContext(p.teamId)?.team.name||'')}</small></li>`).join(''):'<li class="tv-none">Ninguém</li>';slides.push({kicker:'Disciplina',title:disc.rules.showHanging?'Suspensos e pendurados':'Suspensos',html:`<div class="tv-discipline"><div><h3>Suspensos</h3><ul>${list(suspended,'is-suspended')}</ul></div>${disc.rules.showHanging?`<div><h3>Pendurados</h3><ul>${list(hanging,'is-hanging')}</ul></div>`:''}</div>`});}
     (state.playoffMaps||[]).filter(m=>m.bracket).forEach(map=>slides.push({kicker:'Mata-mata',title:map.name,html:`<div class="tv-bracket">${renderBracket(map,true)}</div>`}));
     return slides.length?slides:[{kicker:'',title:state.competitionInfo?.name||'ArenaHub',html:'<div class="tv-empty">Cadastre jogos na Agenda para exibir no telão.</div>'}];
   }
@@ -4864,7 +4891,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   });
   document.addEventListener('change',ev=>{
     const el=ev.target;
-    if(el.matches('[data-discipline-rule]')){const rules={...normalizeDisciplineRules(state.disciplineRules)};const key=el.dataset.disciplineRule;rules[key]=el.type==='checkbox'?el.checked:Number(el.value);state.disciplineRules=normalizeDisciplineRules(rules);renderAll();showToast('Regras de suspensão atualizadas.');return;}
+    if(el.matches('[data-discipline-rule]')){const rules={...normalizeDisciplineRules(state.disciplineRules)};const key=el.dataset.disciplineRule;rules[key]=el.type==='checkbox'?el.checked:Number(el.value);state.disciplineRules=normalizeDisciplineRules(rules);renderAll();const name={showHanging:'Pendurados',showDebts:'Cartões a pagar',enabled:el.closest('.utility-group')?'Suspensos':''}[key];showToast(name?`${name}: ${el.checked?'ligado':'desligado'}.`:'Regras de suspensão atualizadas.');return;}
     if(el.closest?.('#bracketForm')){renderBracketPreview();return;}
     if(el.id==='shareType'){fillShareTargets();drawShare();return;}
     if(el.id==='shareTarget'){drawShare();return;}
@@ -5386,6 +5413,23 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     const rel=diff===0?'hoje':diff===1?'amanhã':diff===-1?'ontem':diff>1?`em ${diff} dias`:`há ${-diff} dias`;
     return `${label.charAt(0).toUpperCase()+label.slice(1)}${round.time?' · '+round.time:''} · ${rel}`;
   }
+  function debtText(x){const part=(n,name)=>n?`${n} ${name}${n>1?'s':''}`:'';return `${[part(x.yellow,'amarelo'),part(x.red,'vermelho')].filter(Boolean).join(' e ')} a pagar`;}
+  // Quem tem cartão em aberto, de qualquer time. Quem ainda vai entrar em campo nesta rodada vem primeiro, em destaque
+  function cardDebts(entries){
+    const open=(p,kind)=>playerCards(p,kind).filter(v=>v===1).length;const nextGame=new Map();
+    const rounds=(state.agendaRounds||[]).filter(r=>r.date).sort((a,b)=>a.date.localeCompare(b.date));
+    for(const r of rounds)for(const ref of r.matches){const ctx=getContextMatch(ref.scope,ref.ownerId,ref.matchId);if(!ctx?.match||isCompleted(ctx.match))continue;const t=matchTeams(ctx,ctx.match);[t.home,t.away].forEach(team=>{if(team&&!nextGame.has(team.id))nextGame.set(team.id,r.date);});}
+    return state.players.map(p=>{
+      const yellow=open(p,'yellow'),red=open(p,'red');if(!yellow&&!red)return null;
+      const mine=entries.filter(e=>(e.teams.home.id===p.teamId||e.teams.away.id===p.teamId)&&!isCompleted(e.match));
+      const game=mine.find(e=>!suspendedInMatch(e.ref.scope,e.ref.ownerId,e.ref.matchId).some(x=>x.id===p.id)),next=nextGame.get(p.teamId);
+      const label=game?`Partida ${String(game.i+1).padStart(2,'0')}${game.time?' · '+game.time:''}`:mine.length?'Suspenso nesta rodada':next?`Próximo jogo do time: ${formatAgendaDate(next)}`:'Sem jogo marcado';
+      const ctx=findTeamContext(p.teamId),team=ctx?.team;
+      // Times com o mesmo nome em categorias diferentes: mostra a categoria para não confundir
+      const twin=team&&state.groups.some(g=>g.teams.some(t=>t.id!==team.id&&t.name===team.name));
+      return {p,yellow,red,team,teamLabel:`${team?.name||''}${twin?` (${categoryName(ctx.group.categoryId)})`:''}`,now:Boolean(game),slot:game?game.i:999,label};
+    }).filter(Boolean).sort((a,b)=>a.slot-b.slot||(a.team?.name||'').localeCompare(b.team?.name||'','pt-BR')||a.p.name.localeCompare(b.p.name,'pt-BR'));
+  }
   function renderMatchday(){
     const root=$('matchdayContainer');if(!root)return;const rounds=state.agendaRounds||[];
     if(!rounds.length){root.innerHTML=emptyBlock('calendar',PUBLIC_MODE?'A agenda de jogos ainda não foi publicada.':'Nenhuma rodada criada ainda. Monte a agenda para usar o dia de jogo.');return;}
@@ -5400,7 +5444,12 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     const teamIds=new Set(entries.flatMap(e=>[e.teams.home.id,e.teams.away.id]));
     const hanging=state.players.filter(p=>teamIds.has(p.teamId)&&!seen.has(p.id)&&disc.byPlayer.get(p.id)?.hanging).map(p=>({p,team:findTeamContext(p.teamId)?.team}));
     const personRow=(x,extra)=>`<li><span class="md-person">${crest(x.team?.name||'','crest-sm')}<strong>${escapeHtml(x.p.name)}</strong><small>${escapeHtml(x.team?.name||'')}</small></span>${extra?`<span class="md-person-extra">${escapeHtml(extra)}</span>`:''}</li>`;
-    const rulesOff=!disc.rules.enabled;
+    const debts=disc.rules.showDebts?cardDebts(entries):[],debtsNow=debts.filter(x=>x.now),debtsLater=debts.filter(x=>!x.now);
+    const debtRow=x=>`<li class="${x.now?'is-now':''}"><span class="md-person">${crest(x.team?.name||'','crest-sm')}<strong>${escapeHtml(x.p.name)}</strong><small>${escapeHtml(x.teamLabel)}</small></span><span class="md-debt-cards" role="img" aria-label="${escapeHtml(debtText(x))}" title="${escapeHtml(debtText(x))}">${x.yellow?`<span class="card-token yellow"></span>${x.yellow>1?`<b>${x.yellow}</b>`:''}`:''}${x.red?`<span class="card-token red"></span>${x.red>1?`<b>${x.red}</b>`:''}`:''}</span><span class="md-debt-when">${escapeHtml(x.label)}</span></li>`;
+    const panels=[];
+    if(disc.rules.enabled)panels.push(`<div class="md-alert md-alert-susp"><h3>${ico('shield','ico-sm')}Suspensos nesta rodada <span class="abc-count">${suspended.length}</span></h3>${suspended.length?`<ul>${suspended.map(x=>personRow(x,x.label)).join('')}</ul>`:'<p class="md-empty">Ninguém suspenso. Todos liberados para jogar.</p>'}</div>`);
+    if(disc.rules.enabled&&disc.rules.showHanging)panels.push(`<div class="md-alert md-alert-hang"><h3>${ico('card','ico-sm')}Pendurados <span class="abc-count">${hanging.length}</span></h3>${hanging.length?`<ul>${hanging.map(x=>personRow(x,'+1 amarelo = suspensão')).join('')}</ul>`:'<p class="md-empty">Nenhum jogador pendurado entre os times desta rodada.</p>'}</div>`);
+    if(disc.rules.showDebts)panels.push(`<div class="md-alert md-alert-debt"><h3>${ico('card','ico-sm')}Cartões a pagar <span class="abc-count">${debts.length}</span></h3>${debts.length?`${debtsNow.length?`<h4>Jogam nesta rodada</h4><ul class="md-debt-now">${debtsNow.map(debtRow).join('')}</ul>`:''}${debtsLater.length?`${debtsNow.length?'<h4>Também devem</h4>':''}<ul>${debtsLater.map(debtRow).join('')}</ul>`:''}`:'<p class="md-empty">Ninguém está devendo cartão.</p>'}</div>`);
     const options=rounds.map((r,i)=>`<option value="${escapeHtml(r.id)}" ${r.id===round.id?'selected':''}>${escapeHtml(r.name)}${r.date?' · '+formatAgendaDate(r.date):''}</option>`).join('');
     const list=entries.length?entries.map(e=>`<div class="md-entry ${isCompleted(e.match)?'is-done':''}" data-slot="${e.time?`${round.date}T${e.time}`:''}"><div class="md-time"><span class="md-live">Agora</span><b>${e.time||'—'}</b><small>${matchTypeLabel(e.ref).split(' · ').map(p=>`<span>${escapeHtml(p)}</span>`).join('')}</small></div>${renderMatchCard(e.match,e.teams,e.ref.scope,e.ref.ownerId,`PARTIDA ${String(e.i+1).padStart(2,'0')}`,false,`agenda-day-${round.id}`)}</div>`).join(''):emptyBlock('ball','Nenhum jogo nesta rodada.');
     root.innerHTML=`<section class="md-head">
@@ -5411,10 +5460,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       <button type="button" class="md-nav" data-md-step="1" ${index>=rounds.length-1?'disabled':''} aria-label="Próxima rodada">${ico('chevron','ico-sm abc-right')}</button>
     </section>
     <section class="md-list">${list}</section>
-    <section class="md-alerts">
-      <div class="md-alert md-alert-susp"><h3>${ico('shield','ico-sm')}Suspensos nesta rodada <span class="abc-count">${suspended.length}</span></h3>${rulesOff?'<p class="md-empty">A suspensão automática está desligada nas regras do campeonato.</p>':suspended.length?`<ul>${suspended.map(x=>personRow(x,x.label)).join('')}</ul>`:'<p class="md-empty">Ninguém suspenso. Todos liberados para jogar.</p>'}</div>
-      <div class="md-alert md-alert-hang"><h3>${ico('card','ico-sm')}Pendurados <span class="abc-count">${hanging.length}</span></h3>${rulesOff?'<p class="md-empty">—</p>':hanging.length?`<ul>${hanging.map(x=>personRow(x,'+1 amarelo = suspensão')).join('')}</ul>`:'<p class="md-empty">Nenhum jogador pendurado entre os times desta rodada.</p>'}</div>
-    </section>`;
+    ${panels.length?`<section class="md-alerts">${panels.join('')}</section>`:''}`;
     tickMatchday();
   }
   // Marca o jogo do horário atual e mostra quanto falta para a rodada começar (só na véspera e no dia)
