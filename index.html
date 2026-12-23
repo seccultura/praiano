@@ -2414,7 +2414,8 @@ html.booting *{animation-play-state:paused!important}
 .utility-danger{display:grid;gap:2px;margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}
 .hero-utility-popover .utility-danger .btn{color:var(--red-ink)}
 body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
-.hero-utility-popover{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+.hero-utility-popover{grid-template-columns:minmax(0,1fr);max-height:calc(100dvh - 90px);overflow:hidden auto;overscroll-behavior:contain}
+.hero-utility-popover .btn{min-width:0;padding-left:8px;padding-right:8px;white-space:normal;text-align:left}
 
 /* Sobre o ArenaHub: guia das páginas */
 .about-hub h3{margin:34px 0 10px;font-size:17px;font-weight:700;color:var(--heading)}
@@ -3005,7 +3006,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.67</b></p>
+          <p class="about-version"><b>Versão 1.68</b></p>
         </section>
       </section>
 
@@ -6234,6 +6235,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.68','Sem a barra de rolagem horizontal no menu Mais ferramentas.'],
       ['1.67','Telão no celular mostra duas chaves por tela quando elas têm até 6 times.'],
       ['1.66','Modo telão arrumado no celular: uma chave por vez, nada cortado e dá para rolar. Listas longas de suspensos agora passam em partes.'],
       ['1.65','Campeões e premiação em colunas na aba Sobre, e a história pode ter subtítulos.'],
