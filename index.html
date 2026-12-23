@@ -2402,6 +2402,12 @@ html.booting *{animation-play-state:paused!important}
 @media (max-width:560px){.live-channel-fields{grid-template-columns:1fr}}
 @media (min-width:901px){.live-card:not(.has-video) .live-side{grid-template-columns:auto minmax(0,1fr) auto auto}.live-card:not(.has-video) .live-channel{width:auto}}
 
+/* Perguntas de confirmação */
+.ask-dialog{width:min(440px,calc(100vw - 24px))}
+.ask-dialog h2{margin:0;font-size:18px;font-weight:700;line-height:1.35;color:var(--heading);text-wrap:pretty}
+.ask-dialog p{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--muted);white-space:pre-line}
+@media (max-width:480px){.ask-dialog footer .btn{flex:1;min-height:44px}}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -2918,7 +2924,7 @@ html.booting *{animation-play-state:paused!important}
           <div class="about-prose"><p>O ArenaHub organiza campeonatos do primeiro sorteio até a final. A organização monta as chaves, marca as rodadas e lança os resultados. O público acompanha tudo por aqui, sem precisar de cadastro.</p><p>Pode deixar a página aberta durante os jogos: ela busca os resultados novos sozinha, assim que a organização publica. Em <b>Tema</b> você escolhe as cores e o modo claro ou escuro, e a escolha fica guardada neste aparelho.</p></div>
           <ul class="about-features"><li><svg class="ico"><use href="#i-calendar"/></svg><div><b>Agenda e Dia de jogo</b><span>Os jogos de cada rodada, com horário, placar e o que vem a seguir.</span></div></li><li><svg class="ico"><use href="#i-grid"/></svg><div><b>Classificação na hora</b><span>As tabelas são recalculadas a cada resultado lançado.</span></div></li><li><svg class="ico"><use href="#i-bracket"/></svg><div><b>Mata-mata</b><span>O chaveamento avança conforme as partidas terminam.</span></div></li><li><svg class="ico"><use href="#i-users"/></svg><div><b>Elencos e cartões</b><span>Jogadores de cada time, artilharia, cartões e suspensões.</span></div></li><li><svg class="ico"><use href="#i-broadcast"/></svg><div><b>Transmissão ao vivo</b><span>Quando há live, o vídeo aparece no Dia de jogo.</span></div></li><li><svg class="ico"><use href="#i-tv"/></svg><div><b>Modo telão</b><span>Tela cheia com jogos e tabelas, para a TV do local.</span></div></li></ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.59</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
+          <p class="about-version"><b>Versão 1.60</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
         </section>
       </section>
 
@@ -3044,6 +3050,7 @@ html.booting *{animation-play-state:paused!important}
 Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio</b>.</small></div><div class="form-field wide"><label for="about-champions">Campeões anteriores</label><textarea id="about-champions" name="champions" rows="4" placeholder="2026 | Municipal | Nome do time"></textarea><small>Um por linha: <b>ano | categoria | time</b>. A categoria pode ficar de fora.</small></div><div class="form-field wide"><label for="about-support">Apoio e patrocínio</label><textarea id="about-support" name="support" rows="3" placeholder="Um nome por linha"></textarea></div></fieldset><fieldset><legend>Contato</legend><div class="form-field "><label for="about-contactName">Coordenação</label><input id="about-contactName" name="contactName" type="text" autocomplete="off"  placeholder="Nome de quem coordena"></div><div class="form-field "><label for="about-whatsapp">WhatsApp</label><input id="about-whatsapp" name="whatsapp" type="text" autocomplete="off" inputmode="tel" placeholder="(00) 00000-0000"></div><div class="form-field "><label for="about-phone">Telefone</label><input id="about-phone" name="phone" type="text" autocomplete="off" inputmode="tel" placeholder="(00) 0000-0000"></div><div class="form-field "><label for="about-email">E-mail</label><input id="about-email" name="email" type="text" autocomplete="off" inputmode="email" placeholder="contato@exemplo.com"></div><div class="form-field "><label for="about-instagram">Instagram</label><input id="about-instagram" name="instagram" type="text" autocomplete="off"  placeholder="@nome"></div><div class="form-field "><label for="about-facebook">Facebook</label><input id="about-facebook" name="facebook" type="text" autocomplete="off"  placeholder="Link da página"></div><div class="form-field "><label for="about-site">Site oficial</label><input id="about-site" name="site" type="text" autocomplete="off"  placeholder="Link do site"></div></fieldset>
     <footer><button type="button" class="btn btn-soft" data-close-dialog="aboutDialog">Cancelar</button><button type="submit" class="btn btn-primary">Salvar informações</button></footer>
 </form></dialog>
+<dialog id="askDialog" class="arena-dialog ask-dialog" aria-labelledby="askTitle" aria-describedby="askText"><div class="arena-dialog-form"><h2 id="askTitle"></h2><p id="askText"></p><footer><button type="button" class="btn btn-soft" id="askCancel">Cancelar</button><button type="button" class="btn btn-primary" id="askOk">Continuar</button></footer></div></dialog>
 <dialog id="changelogDialog" class="arena-dialog changelog-dialog" aria-labelledby="changelogTitle"><div class="arena-dialog-form"><header><div><h2 id="changelogTitle">Changelog do ArenaHub</h2></div><button type="button" class="dialog-close" data-close-dialog="changelogDialog" aria-label="Fechar">×</button></header><div id="changelogBody" class="changelog-body" tabindex="0"></div></div></dialog>
 <dialog id="historyDialog" class="arena-dialog history-dialog"><div class="arena-dialog-form"><header><div><h2>Histórico de alterações</h2></div><button type="button" class="dialog-close" data-close-dialog="historyDialog" aria-label="Fechar">×</button></header><div id="historyTableContainer"></div><footer><button type="button" class="btn btn-soft" data-close-dialog="historyDialog">Fechar</button></footer></div></dialog>
 <dialog id="matchSheetDialog" class="arena-dialog match-sheet-dialog" aria-labelledby="matchSheetDialogTitle">
@@ -3204,7 +3211,39 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
   let pendingUndo = null, pendingUndoTimer = null;
   const UNDO_STORAGE_KEY = STORAGE_KEY + '_undo_v1';
 
-  function showToast(message) { const t=$('toast'); t.textContent=message; t.classList.add('show'); fxToast(t); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),3500); }
+  // ===== Confirmações do próprio site =====
+  // A janela do navegador fica bloqueada em prévias e em alguns aplicativos (responde "não" sem aparecer), então a pergunta é feita aqui.
+  // confirm() devolve false na primeira vez e abre a pergunta; ao aceitar, a mesma ação é repetida e aí confirm() devolve true.
+  let askEvent=null,askJob=null,askOpening=false,askReplaying=false;const askApproved=new Set();
+  ['click','submit','change'].forEach(type=>window.addEventListener(type,ev=>{if(ev.target?.closest?.('#askDialog'))return;if(!askReplaying)askApproved.clear();askEvent={type,target:ev.target,submitter:ev.submitter||null};},true));
+  function replayEvent({type,target,submitter},value){
+    if(!target?.isConnected){askOpening=false;showToast('A tela mudou enquanto a pergunta estava aberta. Tente de novo.');return;}
+    if(type==='submit')target.requestSubmit(submitter&&submitter.isConnected?submitter:undefined);
+    else if(type==='change'){target.value=value;target.dispatchEvent(new Event('change',{bubbles:true}));}
+    else (target.closest('button,a,summary,label')||target).click();
+  }
+  function openAsk(message,job){
+    const text=String(message),cut=text.indexOf('\n\n'),q=text.indexOf('? ');let head=cut>0?text.slice(0,cut):q>0?text.slice(0,q+1):text;const body=(cut>0?text.slice(cut):q>0?text.slice(q+2):'').trim();
+    head=head.replace(/:$/,'');if(head===head.toUpperCase())head=head.charAt(0)+head.slice(1).toLowerCase();
+    const verb=(head.match(/^(Excluir|Remover|Limpar|Encerrar|Tirar|Recriar|Desfazer|Adiar)/)||[])[1]||'';
+    askJob=job;$('askTitle').textContent=head;$('askText').textContent=body;$('askText').hidden=!body;
+    $('askCancel').hidden=!job.run;$('askOk').textContent=job.run?verb||'Continuar':'Entendi';$('askOk').className=`btn ${job.run&&verb&&!['Desfazer','Adiar'].includes(verb)?'btn-danger':'btn-primary'}`;
+    if(!$('askDialog').open)$('askDialog').showModal();(job.run?$('askCancel'):$('askOk')).focus();
+    askOpening=true;setTimeout(()=>{askOpening=false;},0);
+  }
+  function confirm(message,again){
+    if(askApproved.has(message))return true;
+    const from=askEvent,value=from?.type==='change'?from.target.value:null,approved=[...askApproved,message];
+    openAsk(message,{toast:'',run(){askApproved.clear();approved.forEach(m=>askApproved.add(m));askReplaying=true;try{if(again)again();else if(from)replayEvent(from,value);}finally{askReplaying=false;}}});
+    return false;
+  }
+  function alert(message){openAsk(message,{toast:''});}
+  // Repete a ação direto (sem evento na tela) e guarda o ponto de Desfazer
+  function askAgain(label,fn){return ()=>{finishPendingUndo();const before=snapshotState();fn();commitUndoSnapshot(before,label,'');};}
+  $('askOk')?.addEventListener('click',()=>{const job=askJob;askJob=null;$('askDialog').close();job?.run?.();});
+  $('askCancel')?.addEventListener('click',()=>$('askDialog').close());
+  $('askDialog')?.addEventListener('close',()=>{const job=askJob;askJob=null;if(job?.toast)showToast(job.toast);});
+  function showToast(message) { if(askOpening&&askJob){askJob.toast=message;return;} const t=$('toast'); t.textContent=message; t.classList.add('show'); fxToast(t); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),3500); }
   function setSaveStatus(text) { $('saveStatus').textContent=text; }
   let undoPersistedSignature='';
   function persistUndoStack(){
@@ -4056,7 +4095,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
     const sourceList=agendaReferenceList(sourceId),targetList=agendaReferenceList(targetId);if(!sourceList||!targetList)return;
     const key=agendaRefKey(ref);if(beforeRefKey===key)return;
     const targetRound=targetId===UNSCHEDULED_AGENDA_ID?null:state.agendaRounds.find(round=>round.id===targetId);
-    if(targetRound&&sourceId!==targetId){const conflicts=agendaConflictMessages(ref,targetRound);if(conflicts.length&&!confirm(`Atenção à programação:\n\n${conflicts.join('\n')}\n\nDeseja programar mesmo assim?`))return;}
+    if(targetRound&&sourceId!==targetId){const conflicts=agendaConflictMessages(ref,targetRound);if(conflicts.length&&!confirm(`Atenção à programação:\n\n${conflicts.join('\n')}\n\nDeseja programar mesmo assim?`,askAgain('Mover partida na agenda',()=>moveAgendaReference(ref,sourceId,targetId,beforeRefKey,position))))return;}
     const index=sourceList.findIndex(item=>agendaRefKey(item)===key);if(index<0)return;const [item]=sourceList.splice(index,1);
     let insertionIndex=targetList.length;if(beforeRefKey){const targetIndex=targetList.findIndex(entry=>agendaRefKey(entry)===beforeRefKey);if(targetIndex>=0)insertionIndex=targetIndex+(position==='after'?1:0);}
     targetList.splice(insertionIndex,0,item);
@@ -4128,7 +4167,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
     const id=String(playerId??'');const index=state.players.findIndex(p=>String(p.id)===id);
     if(index<0){renderPlayersTable();showToast('Este jogador já não existe; a lista foi atualizada.');return;}
     const player=state.players[index];
-    if(!confirm(`Remover ${player.name}? Os gols atribuídos a ele nas partidas ficam sem autor, mas os placares são mantidos.`))return;
+    if(!confirm(`Remover ${player.name}? Os gols atribuídos a ele nas partidas ficam sem autor, mas os placares são mantidos.`,askAgain('Remover jogador',()=>deletePlayerById(playerId))))return;
     state.players.splice(index,1);cleanScorersForPlayers(new Set([id]));renderAll();
     showToast(`Jogador “${player.name}” removido.`);
   }
@@ -4212,7 +4251,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
     if(el.matches('.card-cycle')){cycleCard(el.dataset.playerCard,el.dataset.cardKind,el.dataset.cardIndex);fxCardFlip(el.dataset.playerCard,el.dataset.cardKind,el.dataset.cardIndex);return;}
     if(el.matches('.card-add')){addPlayerCard(el.dataset.playerCard,el.dataset.cardKind);fxCardFlip(el.dataset.playerCard,el.dataset.cardKind,null);return;}
     if(el.matches('.delete-playoff-map')){removePlayoffMap(el.dataset.map);return;}
-    if(el.id==='finishChampionshipBtn'){finishClicks++;clearTimeout(finishTimer);finishTimer=setTimeout(()=>{finishClicks=0;el.textContent='Encerrar campeonato (0/3)';$('finishSafetyText').textContent='Clique três vezes seguidas para confirmar.';},5500);el.textContent=`Confirmar encerramento (${finishClicks}/3)`;$('finishSafetyText').textContent=`Confirmação ${finishClicks} de 3. ${finishClicks<3?'Clique de novo em até 5 segundos.':'Falta só a confirmação final.'}`;if(finishClicks>=3){clearTimeout(finishTimer);finishClicks=0;el.textContent='Encerrar campeonato (0/3)';if(confirm('ENCERRAR E REINICIAR O CAMPEONATO? Isso apagará chaves, times, jogadores, cartões, partidas, playoffs e resultados deste navegador. Faça o download do save antes se quiser guardar uma cópia.')){localStorage.removeItem(STORAGE_KEY);state=initialState();setView('manage');renderAll();releaseScroll();window.scrollTo({top:0,behavior:'smooth'});showToast('Campeonato reiniciado. A ferramenta está pronta para um novo evento.');}else{$('finishSafetyText').textContent='Encerramento cancelado. Nenhum dado foi apagado.';}}return;}
+    if(el.id==='finishChampionshipBtn'){finishClicks++;clearTimeout(finishTimer);finishTimer=setTimeout(()=>{finishClicks=0;el.textContent='Encerrar campeonato (0/3)';$('finishSafetyText').textContent='Clique três vezes seguidas para confirmar.';},5500);el.textContent=`Confirmar encerramento (${finishClicks}/3)`;$('finishSafetyText').textContent=`Confirmação ${finishClicks} de 3. ${finishClicks<3?'Clique de novo em até 5 segundos.':'Falta só a confirmação final.'}`;if(finishClicks>=3){clearTimeout(finishTimer);finishClicks=0;el.textContent='Encerrar campeonato (0/3)';if(confirm('ENCERRAR E REINICIAR O CAMPEONATO? Isso apagará chaves, times, jogadores, cartões, partidas, playoffs e resultados deste navegador. Faça o download do save antes se quiser guardar uma cópia.',()=>{finishClicks=2;el.click();})){localStorage.removeItem(STORAGE_KEY);state=initialState();setView('manage');renderAll();releaseScroll();window.scrollTo({top:0,behavior:'smooth'});showToast('Campeonato reiniciado. A ferramenta está pronta para um novo evento.');}else{$('finishSafetyText').textContent='Encerramento cancelado. Nenhum dado foi apagado.';}}return;}
   }
   function normalizeAllRefsAfterLoad(){const teamIds=new Set(state.groups.flatMap(g=>g.teams.map(t=>t.id)));state.players=state.players.filter(p=>teamIds.has(p.teamId));}
 
@@ -5270,13 +5309,16 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     });
     state.unscheduledMatches=state.unscheduledMatches.filter(ref=>!moved.has(agendaRefKey(ref)));
     const unique=[...new Set(conflicts)];
-    if(unique.length&&!confirm(`O sorteio tem conflitos com jogos já programados:\n\n${unique.slice(0,12).join('\n')}${unique.length>12?`\n… e mais ${unique.length-12}`:''}\n\nAplicar mesmo assim?`)){
+    const applied=unique.length?snapshotState():'',finish=()=>{
+      $('scheduleGeneratorDialog').close?.();renderAll();
+      const left=(state.unscheduledMatches||[]).length;
+      showToast(`${fixtures.length} jogos sorteados em ${createdRounds.length} rodadas, de ${formatAgendaDate(createdRounds[0].date)} a ${formatAgendaDate(createdRounds[createdRounds.length-1].date)}.${left?` ${left} jogo(s) de outras chaves continuam sem data.`:''}${result.repeats?` Em ${result.repeats} ponto(s) não deu para evitar a mesma categoria em sequência.`:''}`);
+    };
+    if(unique.length&&!confirm(`O sorteio tem conflitos com jogos já programados:\n\n${unique.slice(0,12).join('\n')}${unique.length>12?`\n… e mais ${unique.length-12}`:''}\n\nAplicar mesmo assim?`,askAgain('Sortear jogos sem data em rodadas',()=>{state=normalizeLoaded(JSON.parse(applied));finish();}))){
       const roundIds=new Set(createdRounds.map(r=>r.id));state.agendaRounds=state.agendaRounds.filter(r=>!roundIds.has(r.id));state.unscheduledMatches=previousUnscheduled;
       showToast('Sorteio cancelado. Nada foi alterado.');return;
     }
-    $('scheduleGeneratorDialog').close?.();renderAll();
-    const left=(state.unscheduledMatches||[]).length;
-    showToast(`${fixtures.length} jogos sorteados em ${createdRounds.length} rodadas, de ${formatAgendaDate(createdRounds[0].date)} a ${formatAgendaDate(createdRounds[createdRounds.length-1].date)}.${left?` ${left} jogo(s) de outras chaves continuam sem data.`:''}${result.repeats?` Em ${result.repeats} ponto(s) não deu para evitar a mesma categoria em sequência.`:''}`);
+    finish();
   }
   function countBy(list,key){const map=new Map();list.forEach(item=>map.set(key(item),(map.get(key(item))||0)+1));return map;}
   // Uma tentativa de distribuição. Cada escolha é sorteada entre os jogos que respeitam as regras.
@@ -5399,14 +5441,17 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       date=nextWeekdayIso(date,opts.weekdays,false);
     });
     const unique=[...new Set(conflicts)];
-    if(unique.length&&!confirm(`A tabela nova tem conflitos com jogos já programados:\n\n${unique.slice(0,12).join('\n')}${unique.length>12?`\n… e mais ${unique.length-12}`:''}\n\nAplicar mesmo assim?`)){
+    const applied=unique.length?snapshotState():'',finish=()=>{
+      $('scheduleGeneratorDialog').close?.();renderAll();
+      const first=createdRounds[0],lastR=createdRounds[createdRounds.length-1];
+      showToast(`${fixtures.length} jogos em ${createdRounds.length} rodadas, de ${formatAgendaDate(first.date)} a ${formatAgendaDate(lastR.date)}.${kept?` ${kept} confrontos já cadastrados foram mantidos.`:''}${result.repeats?` Em ${result.repeats} ponto(s) não deu para evitar a mesma categoria em sequência.`:''}`);
+    };
+    if(unique.length&&!confirm(`A tabela nova tem conflitos com jogos já programados:\n\n${unique.slice(0,12).join('\n')}${unique.length>12?`\n… e mais ${unique.length-12}`:''}\n\nAplicar mesmo assim?`,askAgain('Gerar tabela automática',()=>{state=normalizeLoaded(JSON.parse(applied));finish();}))){
       createdIds.forEach((ids,groupId)=>{const g=getGroup(groupId);if(g)g.matches=g.matches.filter(m=>!ids.includes(m.id));});
       const roundIds=new Set(createdRounds.map(r=>r.id));state.agendaRounds=state.agendaRounds.filter(r=>!roundIds.has(r.id));
       showToast('Geração cancelada. Nada foi alterado.');return;
     }
-    $('scheduleGeneratorDialog').close?.();renderAll();
-    const first=createdRounds[0],lastR=createdRounds[createdRounds.length-1];
-    showToast(`${fixtures.length} jogos em ${createdRounds.length} rodadas, de ${formatAgendaDate(first.date)} a ${formatAgendaDate(lastR.date)}.${kept?` ${kept} confrontos já cadastrados foram mantidos.`:''}${result.repeats?` Em ${result.repeats} ponto(s) não deu para evitar a mesma categoria em sequência.`:''}`);
+    finish();
   }
 
   // ---------- Ajustes de rodada ----------
@@ -6091,6 +6136,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.60','Confirmações do próprio site no lugar das janelas do navegador: excluir volta a funcionar também em prévias.'],
       ['1.59','O canal da transmissão se preenche sozinho ao colar o link da live, com nome e foto.'],
       ['1.58','Cartão do canal na transmissão ao vivo, com foto e botão de inscrição.'],
       ['1.57','Cartões a pagar abre com animação, sem tirar a página do lugar, e o último nome aparece esmaecido para mostrar que há mais.'],
