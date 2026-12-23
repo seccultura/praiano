@@ -2827,7 +2827,7 @@ html.booting *{animation-play-state:paused!important}
           <div class="about-prose"><p>O ArenaHub organiza campeonatos do primeiro sorteio até a final. A organização monta as chaves, marca as rodadas e lança os resultados. O público acompanha tudo por aqui, sem precisar de cadastro.</p><p>Pode deixar a página aberta durante os jogos: ela busca os resultados novos sozinha, assim que a organização publica. Em <b>Tema</b> você escolhe as cores e o modo claro ou escuro, e a escolha fica guardada neste aparelho.</p></div>
           <ul class="about-features"><li><svg class="ico"><use href="#i-calendar"/></svg><div><b>Agenda e Dia de jogo</b><span>Os jogos de cada rodada, com horário, placar e o que vem a seguir.</span></div></li><li><svg class="ico"><use href="#i-grid"/></svg><div><b>Classificação na hora</b><span>As tabelas são recalculadas a cada resultado lançado.</span></div></li><li><svg class="ico"><use href="#i-bracket"/></svg><div><b>Mata-mata</b><span>O chaveamento avança conforme as partidas terminam.</span></div></li><li><svg class="ico"><use href="#i-users"/></svg><div><b>Elencos e cartões</b><span>Jogadores de cada time, artilharia, cartões e suspensões.</span></div></li><li><svg class="ico"><use href="#i-broadcast"/></svg><div><b>Transmissão ao vivo</b><span>Quando há live, o vídeo aparece no Dia de jogo.</span></div></li><li><svg class="ico"><use href="#i-tv"/></svg><div><b>Modo telão</b><span>Tela cheia com jogos e tabelas, para a TV do local.</span></div></li></ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.53</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
+          <p class="about-version"><b>Versão 1.54</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
         </section>
       </section>
 
@@ -4744,7 +4744,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   }
   function mapChampion(map){const tie=map?.bracket?.stages.find(x=>x.kind==='final')?.ties?.[0];const side=tie&&tieWinnerSide(map,tie);const m=side&&map.matches.find(x=>x.id===tie.matchId);if(!m)return null;return side==='home'?getTeam(getGroup(m.homeGroupId),m.homeTeamId):getTeam(getGroup(m.awayGroupId),m.awayTeamId);}
   function championBanner(map){const team=mapChampion(map);if(!team)return '';return `<div class="champion-banner"><span class="champion-rays" aria-hidden="true"></span><span class="champion-cup" aria-hidden="true">${ico('trophy')}</span>${crest(team.name,'crest-xl')}<div><small>Campeão</small><strong>${escapeHtml(team.name)}</strong></div></div>`;}
-  function renderBracket(map,readOnly=false){
+  function renderBracket(map,readOnly=PUBLIC_MODE){
     if(!map.bracket)return '';const byId=new Map(bracketTies(map).map(t=>[t.id,t]));
     const tieCard=tie=>{
       const m=tie.matchId?map.matches.find(x=>x.id===tie.matchId):null;
@@ -4757,7 +4757,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       const status=m?(done?(m.wo?'W.O.':'Finalizada'):'Pendente'):'';
       const needsDecision=!readOnly&&done&&m.homeGoals===m.awayGoals&&!winner;
       const decided=done&&m.homeGoals===m.awayGoals&&winner&&m.advance;
-      const decision=needsDecision?`<div class="bracket-advance-row"><span>Empate. Quem avançou?</span><button type="button" class="bracket-advance" data-map="${escapeHtml(map.id)}" data-match="${escapeHtml(m.id)}" data-side="home">${escapeHtml(home.name)}</button><button type="button" class="bracket-advance" data-map="${escapeHtml(map.id)}" data-match="${escapeHtml(m.id)}" data-side="away">${escapeHtml(away.name)}</button></div>`:(!readOnly&&decided?`<div class="bracket-advance-row is-set"><span>Avançou nos pênaltis</span><button type="button" class="bracket-advance" data-map="${escapeHtml(map.id)}" data-match="${escapeHtml(m.id)}" data-side="">Alterar</button></div>`:'');
+      const decision=needsDecision?`<div class="bracket-advance-row"><span>Empate. Quem avançou?</span><button type="button" class="bracket-advance" data-map="${escapeHtml(map.id)}" data-match="${escapeHtml(m.id)}" data-side="home">${escapeHtml(home.name)}</button><button type="button" class="bracket-advance" data-map="${escapeHtml(map.id)}" data-match="${escapeHtml(m.id)}" data-side="away">${escapeHtml(away.name)}</button></div>`:(!readOnly&&decided?`<div class="bracket-advance-row is-set"><span>Avançou nos pênaltis</span><button type="button" class="bracket-advance" data-map="${escapeHtml(map.id)}" data-match="${escapeHtml(m.id)}" data-side="">Alterar</button></div>`:PUBLIC_MODE&&decided?`<div class="bracket-advance-row is-set"><span>${escapeHtml((winner==='home'?home:away).name)} avançou nos pênaltis</span></div>`:'');
       const srcH=m&&resolveBracketSrc(map,tie.home,byId),srcA=m&&resolveBracketSrc(map,tie.away,byId);const stale=!readOnly&&m&&((srcH&&srcH.teamId!==m.homeTeamId)||(srcA&&srcA.teamId!==m.awayTeamId))?'<div class="bracket-stale">O resultado da fase anterior mudou depois deste jogo. Confira os times.</div>':'';
       return `<div class="bracket-tie">${row('home',home,m?.homeGoals)}${row('away',away,m?.awayGoals)}<div class="bracket-tie-foot"><span>${escapeHtml(tie.name)}</span><span>${escapeHtml(when)}${status?` · ${status}`:''}</span></div>${stale}${decision}</div>`;
     };
@@ -5893,6 +5893,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.54','No site público, o mata-mata mostra quem avançou nos pênaltis, sem o botão da organização.'],
       ['1.53','Revisão para celular: cabeçalho compacto, botões maiores, placar da gestão refeito para o dedo e ícone neutro na aba do navegador.'],
       ['1.52','Placar com menos cliques: o primeiro + já vai para 1, dá para voltar ao vazio e, ao finalizar, o lado vazio vira 0.']
     ]],
