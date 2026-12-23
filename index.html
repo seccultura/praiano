@@ -2940,7 +2940,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.63</b></p>
+          <p class="about-version"><b>Versão 1.64</b></p>
         </section>
       </section>
 
@@ -4593,7 +4593,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
   $('publicExportBtn')?.addEventListener('click',exportPublicSave);
   $('saveBtn').addEventListener('click',()=>{const payload={...state,undoHistory:undoStack.slice(-25),exportedAt:new Date().toISOString(),application:'ArenaHub — Gestão de Competições'};const date=todayISO();downloadFile(`ArenaHub_save_${date}.json`,JSON.stringify(payload,null,2),'application/json;charset=utf-8');setSaveStatus('Save exportado agora. Também existe uma cópia automática neste navegador.');showToast('Save baixado com chaves, jogadores, cartões, partidas e playoffs.');});
   $('loadBtn').addEventListener('click',()=>$('saveFileInput').click());
-  $('saveFileInput').addEventListener('change',()=>{const file=$('saveFileInput').files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{finishPendingUndo();const previousSnapshot=snapshotState();const parsed=JSON.parse(String(reader.result||''));state=normalizeLoaded(parsed);rosterDrafts.clear();fxSeen=null;fxRank.clear();undoStack=(Array.isArray(parsed.undoHistory)?parsed.undoHistory:[]).filter(item=>item&&typeof item.snapshot==='string').slice(-25);recordLoadedSaveUndo(previousSnapshot,file.name);normalizeAllRefsAfterLoad();renderAll();shrinkSavedLogo();showToast('Save carregado.');setSaveStatus(`Save carregado de ${file.name}.`);}catch(err){showToast(`Não foi possível carregar: ${err.message||'arquivo inválido'}`);}finally{$('saveFileInput').value='';}};reader.onerror=()=>{showToast('Não foi possível ler o arquivo selecionado.');$('saveFileInput').value='';};reader.readAsText(file,'UTF-8');});
+  $('saveFileInput').addEventListener('change',()=>{const file=$('saveFileInput').files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{finishPendingUndo();const previousSnapshot=snapshotState();const parsed=JSON.parse(String(reader.result||''));if(parsed?.about&&!parsed.groups&&!parsed.categories){state.about=normalizeAbout(parsed.about);recordLoadedSaveUndo(previousSnapshot,file.name);renderAll();showToast('Informações da aba Sobre preenchidas. O resto do save não mudou.');return;}state=normalizeLoaded(parsed);rosterDrafts.clear();fxSeen=null;fxRank.clear();undoStack=(Array.isArray(parsed.undoHistory)?parsed.undoHistory:[]).filter(item=>item&&typeof item.snapshot==='string').slice(-25);recordLoadedSaveUndo(previousSnapshot,file.name);normalizeAllRefsAfterLoad();renderAll();shrinkSavedLogo();showToast('Save carregado.');setSaveStatus(`Save carregado de ${file.name}.`);}catch(err){showToast(`Não foi possível carregar: ${err.message||'arquivo inválido'}`);}finally{$('saveFileInput').value='';}};reader.onerror=()=>{showToast('Não foi possível ler o arquivo selecionado.');$('saveFileInput').value='';};reader.readAsText(file,'UTF-8');});
   $('resetStandingsCriteria').addEventListener('click',()=>{state.standingsOrder=[...DEFAULT_STANDINGS_ORDER];renderAll();$('standingsCriteriaDetails').open=true;showToast('Ordem padrão dos critérios restaurada.');});
   $('manageExpandAllBtn').addEventListener('click',toggleAllMatchDrawers);$('agendaExpandAllBtn').addEventListener('click',toggleAllAgendaRounds);
   $('printAgendaBtn').addEventListener('click',openAgendaPrintDialog);$('printOverviewBtn').addEventListener('click',()=>printReport('overview'));$('printManageBtn').addEventListener('click',()=>printReport('manage'));$('printPlayersBtn').addEventListener('click',()=>printReport('players'));$('printPlayoffsBtn').addEventListener('click',()=>printReport('playoffs'));window.addEventListener('afterprint',resetPrintReport);
@@ -6152,6 +6152,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.64','Dá para carregar só as informações da aba Sobre, sem mexer no resto do save.'],
       ['1.63','Texto sobre o ArenaHub mais leve, com os ícones de volta.'],
       ['1.62','Texto sobre o ArenaHub reescrito, com a explicação de cada página.'],
       ['1.61','A live já abre tocando, o cartão mostra sempre o canal dela, e Limpar agenda e Encerrar campeonato foram para Mais ferramentas.'],
