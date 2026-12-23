@@ -2095,16 +2095,21 @@ body.admin-mode .needs-adm{display:none}
 .about-reg>.ico-sm{rotate:-90deg;transition:translate .25s var(--spring)}.about-reg:hover>.ico-sm{translate:4px 0}
 .about-block>h3,.about-hub h2{margin:0 0 12px;font-family:var(--cond);font-weight:700;font-size:26px;line-height:1.1;color:var(--heading)}
 .about-block>h3 span{font-family:var(--sans,inherit);font-size:14px;font-weight:400;color:var(--muted)}
-.about-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px 32px}
+.about-cols{display:grid;gap:26px}
+.about-prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:4px 28px}
+.about-prose h4{margin:22px 0 6px;font-family:var(--cond);font-size:20px;line-height:1.2;color:var(--heading)}
+.about-prose h4:first-child{margin-top:0}
 .about-cols:empty{display:none}
 .about-champ ul{margin:0;padding:0;list-style:none}
 .about-prizes li,.about-champs li li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:15px;line-height:1.4}
 .about-prizes .ico,.about-champs .ico{flex:none;margin-top:2px;color:var(--accent)}
 .about-prizes b{display:block;color:var(--heading)}
-.about-champs>li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:5px 0;border-top:1px solid var(--line)}
-.about-champs>li:first-child{border-top:0}
-.about-champs strong{padding-top:4px;font-family:var(--cond);font-size:23px;line-height:1.2;color:var(--heading)}
-.about-champs>li>ul:only-child{grid-column:1/-1}
+.about-champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:20px 24px}
+.about-champs>li{min-width:0;border-top:2px solid var(--line);padding-top:10px}
+.about-champs strong{display:block;font-family:var(--cond);font-size:23px;line-height:1.2;color:var(--heading)}
+.about-champs li li b{display:block;overflow-wrap:anywhere}
+.about-champs li li .about-soft{font-size:13.5px}
+@media (max-width:560px){.about-champs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.about-champs li li{gap:8px;padding:6px 0;font-size:14.5px}}
 .about-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:18px 28px}
 .about-cat h4{margin:0 0 6px;padding-bottom:7px;border-bottom:2px solid var(--accent);font-size:15.5px;color:var(--heading)}
 .about-cat h4 span{font-weight:400;font-size:13px;color:var(--muted)}
@@ -2940,7 +2945,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.64</b></p>
+          <p class="about-version"><b>Versão 1.65</b></p>
         </section>
       </section>
 
@@ -3062,7 +3067,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
 </form></dialog>
 <dialog id="aboutDialog" class="arena-dialog about-dialog" aria-labelledby="aboutDialogTitle"><form class="arena-dialog-form" id="aboutForm" method="dialog" novalidate>
     <header><div><h2 id="aboutDialogTitle">Sobre o campeonato</h2><p>Tudo é opcional: o que ficar em branco não aparece. Os contatos ficam públicos no site.</p></div><button type="button" class="dialog-close" data-close-dialog="aboutDialog" aria-label="Fechar">×</button></header>
-    <fieldset><legend>Apresentação</legend><div class="form-field wide"><label for="about-slogan">Frase de destaque</label><input id="about-slogan" name="slogan" type="text" autocomplete="off"  placeholder="Ex.: O verão começa na areia"></div><div class="form-field wide"><label for="about-intro">Apresentação</label><textarea id="about-intro" name="intro" rows="5" placeholder="Conte em poucas linhas o que é o campeonato."></textarea></div><div class="form-field wide"><label for="about-history">História</label><textarea id="about-history" name="history" rows="5" placeholder="Como começou, edições marcantes, curiosidades."></textarea></div></fieldset><fieldset><legend>Quando e onde</legend><div class="form-field "><label for="about-period">Período</label><input id="about-period" name="period" type="text" autocomplete="off"  placeholder="Ex.: 27 de dezembro a fevereiro"></div><div class="form-field "><label for="about-hours">Horário dos jogos</label><input id="about-hours" name="hours" type="text" autocomplete="off"  placeholder="Ex.: domingos, a partir das 16h"></div><div class="form-field "><label for="about-place">Local</label><input id="about-place" name="place" type="text" autocomplete="off"  placeholder="Ex.: Arena de areia"></div><div class="form-field "><label for="about-address">Endereço</label><input id="about-address" name="address" type="text" autocomplete="off"  placeholder="Rua, bairro e cidade"></div><div class="form-field "><label for="about-map">Link do mapa (opcional)</label><input id="about-map" name="map" type="text" autocomplete="off"  placeholder="Se vazio, o site busca pelo endereço"></div><div class="form-field "><label for="about-entry">Entrada</label><input id="about-entry" name="entry" type="text" autocomplete="off"  placeholder="Ex.: gratuita"></div></fieldset><fieldset><legend>Prêmios, campeões e apoio</legend><div class="form-field wide"><label for="about-prizes">Premiação</label><textarea id="about-prizes" name="prizes" rows="4" placeholder="Campeão: troféu e medalhas
+    <fieldset><legend>Apresentação</legend><div class="form-field wide"><label for="about-slogan">Frase de destaque</label><input id="about-slogan" name="slogan" type="text" autocomplete="off"  placeholder="Ex.: O verão começa na areia"></div><div class="form-field wide"><label for="about-intro">Apresentação</label><textarea id="about-intro" name="intro" rows="5" placeholder="Conte em poucas linhas o que é o campeonato."></textarea></div><div class="form-field wide"><label for="about-history">História</label><textarea id="about-history" name="history" rows="5" placeholder="Como começou, edições marcantes, curiosidades."></textarea><small>Para criar um subtítulo, comece a linha com <b>#</b>.</small></div></fieldset><fieldset><legend>Quando e onde</legend><div class="form-field "><label for="about-period">Período</label><input id="about-period" name="period" type="text" autocomplete="off"  placeholder="Ex.: 27 de dezembro a fevereiro"></div><div class="form-field "><label for="about-hours">Horário dos jogos</label><input id="about-hours" name="hours" type="text" autocomplete="off"  placeholder="Ex.: domingos, a partir das 16h"></div><div class="form-field "><label for="about-place">Local</label><input id="about-place" name="place" type="text" autocomplete="off"  placeholder="Ex.: Arena de areia"></div><div class="form-field "><label for="about-address">Endereço</label><input id="about-address" name="address" type="text" autocomplete="off"  placeholder="Rua, bairro e cidade"></div><div class="form-field "><label for="about-map">Link do mapa (opcional)</label><input id="about-map" name="map" type="text" autocomplete="off"  placeholder="Se vazio, o site busca pelo endereço"></div><div class="form-field "><label for="about-entry">Entrada</label><input id="about-entry" name="entry" type="text" autocomplete="off"  placeholder="Ex.: gratuita"></div></fieldset><fieldset><legend>Prêmios, campeões e apoio</legend><div class="form-field wide"><label for="about-prizes">Premiação</label><textarea id="about-prizes" name="prizes" rows="4" placeholder="Campeão: troféu e medalhas
 Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio</b>.</small></div><div class="form-field wide"><label for="about-champions">Campeões anteriores</label><textarea id="about-champions" name="champions" rows="4" placeholder="2026 | Municipal | Nome do time"></textarea><small>Um por linha: <b>ano | categoria | time</b>. A categoria pode ficar de fora.</small></div><div class="form-field wide"><label for="about-support">Apoio e patrocínio</label><textarea id="about-support" name="support" rows="3" placeholder="Um nome por linha"></textarea></div></fieldset><fieldset><legend>Contato</legend><div class="form-field "><label for="about-contactName">Coordenação</label><input id="about-contactName" name="contactName" type="text" autocomplete="off"  placeholder="Nome de quem coordena"></div><div class="form-field "><label for="about-whatsapp">WhatsApp</label><input id="about-whatsapp" name="whatsapp" type="text" autocomplete="off" inputmode="tel" placeholder="(00) 00000-0000"></div><div class="form-field "><label for="about-phone">Telefone</label><input id="about-phone" name="phone" type="text" autocomplete="off" inputmode="tel" placeholder="(00) 0000-0000"></div><div class="form-field "><label for="about-email">E-mail</label><input id="about-email" name="email" type="text" autocomplete="off" inputmode="email" placeholder="contato@exemplo.com"></div><div class="form-field "><label for="about-instagram">Instagram</label><input id="about-instagram" name="instagram" type="text" autocomplete="off"  placeholder="@nome"></div><div class="form-field "><label for="about-facebook">Facebook</label><input id="about-facebook" name="facebook" type="text" autocomplete="off"  placeholder="Link da página"></div><div class="form-field "><label for="about-site">Site oficial</label><input id="about-site" name="site" type="text" autocomplete="off"  placeholder="Link do site"></div></fieldset>
     <footer><button type="button" class="btn btn-soft" data-close-dialog="aboutDialog">Cancelar</button><button type="submit" class="btn btn-primary">Salvar informações</button></footer>
 </form></dialog>
@@ -6102,7 +6107,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   function aboutFields(){return {slogan:140,intro:4000,history:6000,period:200,place:200,address:300,map:600,hours:300,entry:300,prizes:3000,champions:6000,support:3000,contactName:120,whatsapp:40,phone:40,email:160,instagram:200,facebook:300,site:300};}
   function normalizeAbout(raw){const r=raw&&typeof raw==='object'?raw:{},out={};for(const [k,max] of Object.entries(aboutFields()))out[k]=String(r[k]||'').replace(/\r\n?/g,'\n').trim().slice(0,max);return out;}
   function aboutLines(text){return String(text||'').split('\n').map(l=>l.trim()).filter(Boolean);}
-  function aboutProse(text){return String(text||'').split(/\n+/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${escapeHtml(p)}</p>`).join('');}
+  function aboutProse(text){return String(text||'').split(/\n+/).map(p=>p.trim()).filter(Boolean).map(p=>/^#+\s*\S/.test(p)?`<h4>${escapeHtml(p.replace(/^#+\s*/,''))}</h4>`:`<p>${escapeHtml(p)}</p>`).join('');}
   function aboutInstagram(v){const m=String(v||'').trim().match(/^@?([\w.]{2,40})$/);return m?`https://www.instagram.com/${m[1]}/`:liveUrl(v);}
   function aboutWhatsapp(v){let d=String(v||'').replace(/\D/g,'');if(d.length<10)return '';if(d.length<=11)d='55'+d;return `https://wa.me/${d}`;}
   function aboutContacts(a){
@@ -6133,7 +6138,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       ${state.regulation?.text?`<button type="button" class="about-reg" data-about-regulation>${ico('file')}<span><b>Leia o regulamento</b>Regras de inscrição, jogos, cartões e desempate</span>${ico('chevron','ico-sm')}</button>`:''}
       <div class="about-cols">${block('Premiação',prizes?`<ul class="about-prizes">${prizes}</ul>`:'')}${block('Campeões anteriores',champs?`<ul class="about-champs">${champs}</ul>`:'')}</div>
       ${block(`Quem joga${athletes?` <span>${athletes} ${athletes===1?'inscrição':'inscrições'}</span>`:''}`,teams?`<div class="about-cats">${teams}</div>`:'')}
-      ${block('História',a.history?`<div class="about-prose">${aboutProse(a.history)}</div>`:'')}
+      ${block('História e organização',a.history?`<div class="about-prose">${aboutProse(a.history)}</div>`:'')}
       ${block('Apoio e patrocínio',support?`<ul class="about-support">${support}</ul>`:'')}
       ${block('Fale com a organização',contacts?`<div class="about-contacts">${contacts}</div>`:'')}`;
   }
@@ -6152,6 +6157,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.65','Campeões e premiação em colunas na aba Sobre, e a história pode ter subtítulos.'],
       ['1.64','Dá para carregar só as informações da aba Sobre, sem mexer no resto do save.'],
       ['1.63','Texto sobre o ArenaHub mais leve, com os ícones de volta.'],
       ['1.62','Texto sobre o ArenaHub reescrito, com a explicação de cada página.'],
