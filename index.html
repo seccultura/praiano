@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<script>window.ARENAHUB_PUBLIC=true</script>
+<script>window.ARENAHUB_PUBLIC=true;window.ARENAHUB_COUNTER="https://lelhanabi.goatcounter.com/counter/TOTAL.json"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#133a2c">
@@ -2525,6 +2525,11 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
 .players-teams-cols>div{display:grid;gap:8px;min-width:0}
 .prize-podiums+.about-prizes{margin-top:22px}
 
+/* Visitas no rodapé do site público */
+.site-visits{padding-left:10px;margin-left:2px;border-left:1px solid var(--line-2);font-variant-numeric:tabular-nums}
+.site-visits[hidden]{display:none}
+@media (max-width:600px){.site-credit{flex-wrap:wrap;row-gap:4px}.site-visits{flex-basis:100%;margin:0;padding:0;border:0;text-align:center}}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -3046,7 +3051,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.73</b></p>
+          <p class="about-version"><b>Versão 1.74</b></p>
         </section>
       </section>
 
@@ -3068,7 +3073,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
         </details>
         <div id="playoffMapsContainer" class="playoff-maps-list" aria-live="polite"></div>
       </section>
-      <footer class="site-credit"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg><span><b>ArenaHub</b>, um site de Leonardo Vargas</span></footer>
+      <footer class="site-credit"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg><span><b>ArenaHub</b>, um site de Leonardo Vargas</span><span class="site-visits" id="siteVisits" hidden></span></footer>
     </main>
   </div>
 </div>
@@ -6300,6 +6305,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.74','Número de visitas no rodapé do site público.'],
       ['1.73','O site público passou a contar as visitas, sem usar cookies.'],
       ['1.72','O site só baixa os resultados de novo quando algo mudou. Gasta bem menos internet de quem deixa aberto.'],
       ['1.71','No celular, o Dia de jogo mostra só as listas de cartões que têm alguém. As vazias viram uma linha.'],
@@ -6435,6 +6441,13 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     queueMicrotask(()=>{try{const saved=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(saved?.text){apply(saved.text,new Date(saved.stamp));fromCache=true;version=saved.version||'';lastStamp=new Date(saved.stamp);}}catch(_){try{localStorage.removeItem(CACHE_KEY);}catch(_){}}load();});
     setInterval(()=>{if(document.visibilityState==='visible')load();},60000);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load();});
+  }
+  // Total de visitas no rodapé do site público. Se o serviço não responder, simplesmente não aparece
+  if(PUBLIC_MODE&&window.ARENAHUB_COUNTER){
+    fetch(window.ARENAHUB_COUNTER).then(res=>res.ok?res.json():null).then(data=>{
+      const total=Number(String(data?.count??'').replace(/\D/g,'')),el=$('siteVisits');if(!el||!total)return;
+      el.textContent=`${total.toLocaleString('pt-BR')} ${total===1?'visita':'visitas'}`;el.hidden=false;
+    }).catch(()=>{});
   }
   // Ondinha nos botões
   document.addEventListener('pointerdown',ev=>{
