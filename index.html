@@ -2460,6 +2460,31 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
   .tv-progress{margin-bottom:6px}.tv-controls button{min-height:36px;padding:4px 12px}
 }
 
+/* Telão no celular com duas chaves: a altura da linha sai do espaço que sobra */
+@media (max-width:760px),(max-height:520px){
+  .tv-stage{container-type:size}
+  .tv-tables.is-pair{--row:clamp(20px,calc((100cqh - 104px)/var(--rows)),40px);gap:12px}
+  .tv-tables:not(.is-pair) td{height:clamp(28px,calc((100cqh - 32px)/var(--rows)),46px);padding:0 5px}
+  .tv-tables.is-pair table{table-layout:fixed}
+  .tv-tables.is-pair th{width:30px}.tv-tables.is-pair th:first-child{width:28px}.tv-tables.is-pair th:nth-child(2){width:auto}.tv-tables.is-pair th:nth-child(n+6){width:40px}
+  .tv-tables.is-pair td:nth-child(2){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .tv-tables.is-pair .tv-table h3{display:block;margin:0 0 4px;font-size:20px;line-height:22px}
+  .tv-tables.is-pair .tv-table h3 small{display:none}
+  .tv-tables.is-pair table{font-size:min(15px,calc(var(--row)*.56))}
+  .tv-tables.is-pair th{height:18px;padding:0 5px;font-size:11px;line-height:18px}
+  .tv-tables.is-pair td{height:var(--row);padding:0 5px;line-height:1.15}
+  .tv-tables.is-pair .crest{--s:min(22px,calc(var(--row)*.74))}
+}
+@media (max-height:520px) and (min-width:521px){
+  .tv-tables.is-pair{--row:clamp(20px,calc((100cqh - 54px)/var(--rows-max)),40px);grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+}
+@media (max-width:400px),(max-height:520px){
+  .tv-tables.is-pair th,.tv-tables.is-pair td{padding:0 2px}
+  .tv-tables.is-pair th{width:23px}.tv-tables.is-pair th:first-child{width:22px}.tv-tables.is-pair th:nth-child(n+6){width:32px}
+  .tv-tables.is-pair td:nth-child(2),.tv-tables.is-pair th:nth-child(2){padding-left:5px}
+}
+@media (max-width:365px){.tv-tables.is-pair td:nth-child(2){font-size:12px}.tv-tables.is-pair .tv-std-team .crest{margin-right:5px}}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -2980,7 +3005,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.66</b></p>
+          <p class="about-version"><b>Versão 1.67</b></p>
         </section>
       </section>
 
@@ -5053,6 +5078,9 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   function currentRound(){const rounds=(state.agendaRounds||[]).filter(r=>r.matches.length);if(!rounds.length)return null;const today=rounds.find(r=>r.date===todayISO());if(today)return today;const next=defaultMatchdayRound();return next?.matches.length?next:rounds[rounds.length-1];}
   function roundDateLabel(round){if(!round)return '';const parts=[];if(round.date){const [y,m,d]=round.date.split('-');parts.push(`${d}/${m}/${y}`);}if(round.time)parts.push(round.time);return parts.join(' · ');}
   function chunk(list,size){const out=[];for(let i=0;i<list.length;i+=size)out.push(list.slice(i,i+size));return out;}
+  // No celular, duas chaves por tela só quando as duas têm até 6 times; maior que isso, uma por vez
+  const TV_PAIR_MAX=6;
+  function tvGroupPages(groups){if(!tvPhone.matches)return chunk(groups,2);const pages=[],fits=g=>g&&g.teams.length<=TV_PAIR_MAX;for(let i=0;i<groups.length;i++)pages.push(fits(groups[i])&&fits(groups[i+1])?[groups[i],groups[++i]]:[groups[i]]);return pages;}
   function tvSlides(){return withScoredCache(()=>tvSlidesInner());}
   function tvSlidesInner(){
     const slides=[];
@@ -5062,7 +5090,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       chunk(rows,Math.ceil(rows.length/Math.ceil(rows.length/5))||1).forEach((part,i,all)=>slides.push({kicker:`${round.name}${roundDateLabel(round)?` · ${roundDateLabel(round)}`:''}`,title:all.length>1?`Jogos da rodada (${i+1}/${all.length})`:'Jogos da rodada',html:`<div class="tv-matches">${part.join('')}</div>`}));
     }
     const groups=state.groups.filter(g=>g.teams.length);
-    chunk(groups,tvPhone.matches?1:2).forEach(pair=>slides.push({kicker:tvPhone.matches&&categoryName(pair[0].categoryId)!==pair[0].name?`Classificação · ${categoryName(pair[0].categoryId)}`:'Classificação',title:pair.map(g=>g.name).join(' e '),html:`<div class="tv-tables">${pair.map(g=>`<div class="tv-table"><h3>${escapeHtml(g.name)}<small>${escapeHtml(categoryName(g.categoryId))}</small></h3><table><thead><tr><th>#</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>SG</th><th>Pts</th></tr></thead><tbody>${calcStandings(g).map((r,i)=>`<tr class="${i===0?'is-first':''}"><td>${r.place}</td><td class="tv-std-team">${crest(r.team.name)}${escapeHtml(r.team.name)}</td><td>${r.played}</td><td>${r.wins}</td><td>${r.draws}</td><td>${fmtGoalDiff(r.goalDiff)}</td><td class="tv-pts">${r.points}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`}));
+    tvGroupPages(groups).forEach(pair=>slides.push({kicker:tvPhone.matches&&pair.length===1&&categoryName(pair[0].categoryId)!==pair[0].name?`Classificação · ${categoryName(pair[0].categoryId)}`:'Classificação',title:tvPhone.matches&&pair.length>1?[...new Set(pair.map(g=>categoryName(g.categoryId)||g.name))].join(' e '):pair.map(g=>g.name).join(' e '),html:`<div class="tv-tables${pair.length>1?' is-pair':''}" style="--rows:${pair.reduce((n,g)=>n+g.teams.length,0)};--rows-max:${Math.max(...pair.map(g=>g.teams.length))}">${pair.map(g=>`<div class="tv-table"><h3>${escapeHtml(g.name)}<small>${escapeHtml(categoryName(g.categoryId))}</small></h3><table><thead><tr><th>#</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>SG</th><th>Pts</th></tr></thead><tbody>${calcStandings(g).map((r,i)=>`<tr class="${i===0?'is-first':''}"><td>${r.place}</td><td class="tv-std-team">${crest(r.team.name)}${escapeHtml(r.team.name)}</td><td>${r.played}</td><td>${r.wins}</td><td>${r.draws}</td><td>${fmtGoalDiff(r.goalDiff)}</td><td class="tv-pts">${r.points}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`}));
     const scorers=state.players.map(p=>({p,g:playerTotalGoals(p)})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g||a.p.name.localeCompare(b.p.name,'pt-BR')).slice(0,10);
     if(scorers.length)slides.push({kicker:'Artilharia',title:'Goleadores',html:`<ol class="tv-rank">${scorers.map((x,i)=>`<li><span class="tv-rank-pos">${i+1}</span><span class="tv-rank-name">${escapeHtml(x.p.name)}<small>${escapeHtml(findTeamContext(x.p.teamId)?.team.name||'')}</small></span><span class="tv-rank-val">${x.g}</span></li>`).join('')}</ol>`});
     const disc=getDiscipline();const suspended=state.players.filter(p=>disc.byPlayer.get(p.id)?.suspended),hanging=state.players.filter(p=>disc.byPlayer.get(p.id)?.hanging);
@@ -6206,6 +6234,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.67','Telão no celular mostra duas chaves por tela quando elas têm até 6 times.'],
       ['1.66','Modo telão arrumado no celular: uma chave por vez, nada cortado e dá para rolar. Listas longas de suspensos agora passam em partes.'],
       ['1.65','Campeões e premiação em colunas na aba Sobre, e a história pode ter subtítulos.'],
       ['1.64','Dá para carregar só as informações da aba Sobre, sem mexer no resto do save.'],
