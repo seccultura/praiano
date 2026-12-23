@@ -3046,7 +3046,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.71</b></p>
+          <p class="about-version"><b>Versão 1.72</b></p>
         </section>
       </section>
 
@@ -6300,6 +6300,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.72','O site só baixa os resultados de novo quando algo mudou. Gasta bem menos internet de quem deixa aberto.'],
       ['1.71','No celular, o Dia de jogo mostra só as listas de cartões que têm alguém. As vazias viram uma linha.'],
       ['1.70','Sem a contagem regressiva grande no Dia de jogo, que ocupava muito espaço no celular.'],
       ['1.69','Contagem regressiva para a próxima rodada, premiação em pódio, tabelas sem líder antes do primeiro jogo e prévia do link no WhatsApp.'],
@@ -6411,13 +6412,26 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       booted();
       if(!firstLoad&&!fromCache){const news=celebrate(before);showToast(!liveWas&&liveIsOn()?'A transmissão ao vivo começou!':news||'Resultados atualizados.');}liveWas=liveIsOn();firstLoad=false;return true;
     };
+    // Primeiro pergunta ao servidor se o save mudou (só o cabeçalho, poucos bytes) e baixa o arquivo apenas quando há novidade
+    let version='',lastStamp=null,busy=false;
+    const versionOf=res=>(res.headers.get('etag')||'').replace(/^W\//,'')||res.headers.get('last-modified')||'';
     const load=async()=>{
-      try{const res=await fetch(`save.json?t=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error(String(res.status));const text=await res.text();const mod=res.headers.get('last-modified'),stamp=mod?new Date(mod):new Date();if(!apply(text,stamp))setSaveStatus(`Atualizado em ${fmt(stamp)}`);fromCache=false;try{localStorage.setItem(CACHE_KEY,JSON.stringify({text,stamp:+stamp}));}catch(_){}}
+      if(busy)return;busy=true;
+      try{
+        if(version&&lastText){
+          let same=false;try{const head=await fetch(`save.json?t=${Date.now()}`,{method:'HEAD',cache:'no-store'});same=head.ok&&versionOf(head)===version;}catch(_){}
+          if(same){fromCache=false;if(lastStamp)setSaveStatus(`Atualizado em ${fmt(lastStamp)}`);return;}
+        }
+        const res=await fetch(`save.json?t=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error(String(res.status));const text=await res.text();const mod=res.headers.get('last-modified'),stamp=mod?new Date(mod):new Date(),tag=versionOf(res);
+        if(!apply(text,stamp))setSaveStatus(`Atualizado em ${fmt(stamp)}`);fromCache=false;version=tag;lastStamp=stamp;
+        try{localStorage.setItem(CACHE_KEY,JSON.stringify({text,stamp:+stamp,version}));}catch(_){}
+      }
       catch(error){if(!firstLoad)setSaveStatus('Sem conexão. Mostrando os últimos resultados.');else showLoadError(location.protocol==='file:'?'Aberto direto do computador, o navegador não deixa ler o save.json. Publique no GitHub Pages ou use o botão abaixo para testar.':'Não foi possível carregar o save.json. Confira se o arquivo está na mesma pasta do index.html no repositório.');}
+      finally{busy=false;}
     };
     document.addEventListener('change',ev=>{const input=ev.target.closest?.('.public-local-open input');if(!input?.files?.[0])return;input.files[0].text().then(text=>apply(text,new Date(input.files[0].lastModified))).catch(()=>showToast('Arquivo inválido.'));},true);
     setSaveStatus('Carregando resultados…');
-    queueMicrotask(()=>{try{const saved=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(saved?.text){apply(saved.text,new Date(saved.stamp));fromCache=true;}}catch(_){try{localStorage.removeItem(CACHE_KEY);}catch(_){}}load();});
+    queueMicrotask(()=>{try{const saved=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(saved?.text){apply(saved.text,new Date(saved.stamp));fromCache=true;version=saved.version||'';lastStamp=new Date(saved.stamp);}}catch(_){try{localStorage.removeItem(CACHE_KEY);}catch(_){}}load();});
     setInterval(()=>{if(document.visibilityState==='visible')load();},60000);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load();});
   }
