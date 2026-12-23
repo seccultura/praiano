@@ -827,8 +827,10 @@ body.tv-window .app,body.tv-window .back-to-top{display:none}
 .tv-kicker{margin-top:.6vh;font-size:clamp(14px,1.45vw,26px);font-weight:600;color:var(--accent)}
 .tv-title{font-family:var(--cond);font-weight:700;font-size:clamp(34px,4.6vw,84px);line-height:1}
 .tv-clock{font-family:var(--cond);font-weight:700;font-size:clamp(30px,3.6vw,64px);font-variant-numeric:tabular-nums;color:rgba(255,255,255,.9)}
-.tv-stage{display:flex;flex:1;align-items:center;min-height:0;padding:2.4vh 0;overflow:hidden}
-.tv-slide{width:100%;max-height:100%}
+.tv-stage{display:flex;flex:1;align-items:center;min-height:0;padding:2.4vh 0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tv-stage::-webkit-scrollbar{display:none}
+.tv-stage.has-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
+.tv-slide{width:100%;margin:auto 0}
 .tv-slide.is-entering{animation:tvIn .6s var(--ease)}
 .tv-matches{display:grid;gap:1.3vh}
 .tv-match{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;column-gap:1.4vw;row-gap:.3vh;padding:1vh 1.6vw;border-radius:14px;background:rgba(255,255,255,.05)}
@@ -2425,6 +2427,39 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
 .about-guide p{margin:4px 0 0;max-width:52ch;font-size:15px;line-height:1.55;color:var(--muted)}
 @media (max-width:640px){.about-guide{gap:22px}.about-hub h3{margin-top:28px}}
 
+/* Modo telão no celular, em pé ou deitado */
+@media (max-width:760px),(max-height:520px){
+  .tv{padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+  .tv-head{align-items:flex-start;gap:14px;padding-bottom:12px}
+  .tv-competition{font-size:12.5px}.tv-kicker{margin-top:2px;font-size:14px}
+  .tv-title{font-size:30px;line-height:1.05}.tv-clock{font-size:26px;line-height:1.1}
+  .tv-stage{padding:14px 0;touch-action:pan-y}
+  .tv-slide{margin:0 0 auto}
+  .tv-tables,.tv-discipline{grid-template-columns:minmax(0,1fr)}
+  .tv-table h3{display:none}
+  .tv-table table{font-size:15px}.tv-table th{padding:6px 5px}.tv-table td{padding:9px 5px}
+  .tv-std-team .crest{--s:22px;margin-right:7px}
+  .tv-matches{gap:8px}.tv-match{padding:9px 10px}
+  .tv-rank{column-gap:10px;row-gap:8px}.tv-rank li{gap:8px;padding:8px 10px}
+  .tv-discipline ul{gap:7px}.tv-discipline li{padding:9px 12px;font-size:15px}
+  .tv-progress{margin-bottom:10px}
+  .tv.is-idle .tv-controls{opacity:1}
+  .tv-controls button{min-width:44px;min-height:44px;justify-content:center}
+  .tv-controls #tvPopout{display:none}
+}
+@media (max-width:600px){
+  .tv-rank{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}
+  .tv-rank-name{font-size:15px}.tv-rank-name small{display:inline;margin-left:7px;font-size:12.5px}.tv-rank-pos,.tv-rank-val{font-size:21px;line-height:1.1}
+  .tv-bracket{font-size:14px;overflow-x:auto;touch-action:pan-x pan-y}
+}
+@media (max-height:520px) and (min-width:601px){
+  .tv{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .tv-head{padding-bottom:6px}.tv-competition{display:none}.tv-title{font-size:24px}.tv-kicker{font-size:12.5px}
+  .tv-stage{padding:8px 0}.tv-table td{padding:5px}.tv-table th{padding:3px 5px}
+  .tv-discipline ul{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-discipline li{padding:6px 10px;font-size:14px}
+  .tv-progress{margin-bottom:6px}.tv-controls button{min-height:36px;padding:4px 12px}
+}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -2945,7 +2980,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.65</b></p>
+          <p class="about-version"><b>Versão 1.66</b></p>
         </section>
       </section>
 
@@ -5011,7 +5046,9 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
 
   // ---------- Modo telão ----------
   const TV_SLIDE_MS=14000;
-  const tvState={open:false,index:0,paused:false,timer:null,clock:null,idle:null};
+  const tvState={open:false,index:0,paused:false,timer:null,clock:null,idle:null,hold:null};
+  // Celular (em pé ou deitado): uma chave por vez, botões sempre à mão e rolagem com o dedo
+  const tvPhone=window.matchMedia('(max-width:760px),(max-height:520px)');
   function roundHasPending(round){return round.matches.some(ref=>{const c=getContextMatch(ref.scope,ref.ownerId,ref.matchId);return c?.match&&!isCompleted(c.match);});}
   function currentRound(){const rounds=(state.agendaRounds||[]).filter(r=>r.matches.length);if(!rounds.length)return null;const today=rounds.find(r=>r.date===todayISO());if(today)return today;const next=defaultMatchdayRound();return next?.matches.length?next:rounds[rounds.length-1];}
   function roundDateLabel(round){if(!round)return '';const parts=[];if(round.date){const [y,m,d]=round.date.split('-');parts.push(`${d}/${m}/${y}`);}if(round.time)parts.push(round.time);return parts.join(' · ');}
@@ -5025,11 +5062,14 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       chunk(rows,Math.ceil(rows.length/Math.ceil(rows.length/5))||1).forEach((part,i,all)=>slides.push({kicker:`${round.name}${roundDateLabel(round)?` · ${roundDateLabel(round)}`:''}`,title:all.length>1?`Jogos da rodada (${i+1}/${all.length})`:'Jogos da rodada',html:`<div class="tv-matches">${part.join('')}</div>`}));
     }
     const groups=state.groups.filter(g=>g.teams.length);
-    chunk(groups,2).forEach(pair=>slides.push({kicker:'Classificação',title:pair.map(g=>g.name).join(' e '),html:`<div class="tv-tables">${pair.map(g=>`<div class="tv-table"><h3>${escapeHtml(g.name)}<small>${escapeHtml(categoryName(g.categoryId))}</small></h3><table><thead><tr><th>#</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>SG</th><th>Pts</th></tr></thead><tbody>${calcStandings(g).map((r,i)=>`<tr class="${i===0?'is-first':''}"><td>${r.place}</td><td class="tv-std-team">${crest(r.team.name)}${escapeHtml(r.team.name)}</td><td>${r.played}</td><td>${r.wins}</td><td>${r.draws}</td><td>${fmtGoalDiff(r.goalDiff)}</td><td class="tv-pts">${r.points}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`}));
+    chunk(groups,tvPhone.matches?1:2).forEach(pair=>slides.push({kicker:tvPhone.matches&&categoryName(pair[0].categoryId)!==pair[0].name?`Classificação · ${categoryName(pair[0].categoryId)}`:'Classificação',title:pair.map(g=>g.name).join(' e '),html:`<div class="tv-tables">${pair.map(g=>`<div class="tv-table"><h3>${escapeHtml(g.name)}<small>${escapeHtml(categoryName(g.categoryId))}</small></h3><table><thead><tr><th>#</th><th>Time</th><th>J</th><th>V</th><th>E</th><th>SG</th><th>Pts</th></tr></thead><tbody>${calcStandings(g).map((r,i)=>`<tr class="${i===0?'is-first':''}"><td>${r.place}</td><td class="tv-std-team">${crest(r.team.name)}${escapeHtml(r.team.name)}</td><td>${r.played}</td><td>${r.wins}</td><td>${r.draws}</td><td>${fmtGoalDiff(r.goalDiff)}</td><td class="tv-pts">${r.points}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`}));
     const scorers=state.players.map(p=>({p,g:playerTotalGoals(p)})).filter(x=>x.g>0).sort((a,b)=>b.g-a.g||a.p.name.localeCompare(b.p.name,'pt-BR')).slice(0,10);
     if(scorers.length)slides.push({kicker:'Artilharia',title:'Goleadores',html:`<ol class="tv-rank">${scorers.map((x,i)=>`<li><span class="tv-rank-pos">${i+1}</span><span class="tv-rank-name">${escapeHtml(x.p.name)}<small>${escapeHtml(findTeamContext(x.p.teamId)?.team.name||'')}</small></span><span class="tv-rank-val">${x.g}</span></li>`).join('')}</ol>`});
     const disc=getDiscipline();const suspended=state.players.filter(p=>disc.byPlayer.get(p.id)?.suspended),hanging=state.players.filter(p=>disc.byPlayer.get(p.id)?.hanging);
-    if(suspended.length||hanging.length){const list=(items,cls)=>items.length?items.map(p=>`<li class="${cls}"><span>${escapeHtml(p.name)}</span><small>${escapeHtml(findTeamContext(p.teamId)?.team.name||'')}</small></li>`).join(''):'<li class="tv-none">Ninguém</li>';slides.push({kicker:'Disciplina',title:disc.rules.showHanging?'Suspensos e pendurados':'Suspensos',html:`<div class="tv-discipline"><div><h3>Suspensos</h3><ul>${list(suspended,'is-suspended')}</ul></div>${disc.rules.showHanging?`<div><h3>Pendurados</h3><ul>${list(hanging,'is-hanging')}</ul></div>`:''}</div>`});}
+    if(suspended.length||hanging.length){const list=(items,cls)=>items.length?items.map(p=>`<li class="${cls}"><span>${escapeHtml(p.name)}</span><small>${escapeHtml(findTeamContext(p.teamId)?.team.name||'')}</small></li>`).join(''):'<li class="tv-none">Ninguém</li>';
+      const col=(title,items,cls)=>`<div><h3>${title}</h3><ul>${list(items,cls)}</ul></div>`,many=(i,n)=>n>1?` (${i+1}/${n})`:'',PER=8,sus=chunk(suspended,PER),han=disc.rules.showHanging?chunk(hanging,PER):[];
+      if(tvPhone.matches){for(const [title,pages,cls] of [['Suspensos',sus,'is-suspended'],['Pendurados',han,'is-hanging']])pages.forEach((part,i)=>slides.push({kicker:'Disciplina',title:title+many(i,pages.length),html:`<div class="tv-discipline"><div><ul>${list(part,cls)}</ul></div></div>`}));}
+      else{const n=Math.max(sus.length,han.length,1);for(let i=0;i<n;i++){const cols=[];if(sus[i]||i===0)cols.push(col('Suspensos',sus[i]||[],'is-suspended'));if(disc.rules.showHanging&&(han[i]||i===0))cols.push(col('Pendurados',han[i]||[],'is-hanging'));slides.push({kicker:'Disciplina',title:(disc.rules.showHanging?'Suspensos e pendurados':'Suspensos')+many(i,n),html:`<div class="tv-discipline">${cols.join('')}</div>`});}}}
     (state.playoffMaps||[]).filter(m=>m.bracket).forEach(map=>slides.push({kicker:'Mata-mata',title:map.name,html:`<div class="tv-bracket">${renderBracket(map,true)}</div>`}));
     return slides.length?slides:[{kicker:'',title:state.competitionInfo?.name||'ArenaHub',html:'<div class="tv-empty">Cadastre jogos na Agenda para exibir no telão.</div>'}];
   }
@@ -5039,8 +5079,16 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     $('tvCompetition').textContent=state.competitionInfo?.name||'ArenaHub';$('tvKicker').textContent=s.kicker||'';$('tvTitle').textContent=s.title||'';
     $('tvStage').innerHTML=`<div class="tv-slide ${animate?'is-entering':''}">${s.html}</div>`;
     $('tvDots').innerHTML=slides.map((_,i)=>`<span class="${i===tvState.index?'is-active':''}"></span>`).join('');
-    if(animate)restartTvProgress();
+    if(animate){$('tvStage').scrollTop=0;$('tvStage').scrollLeft=0;clearTimeout(tvState.hold);restartTvProgress();}
+    markTvScroll();
   }
+  function markTvScroll(){const st=$('tvStage');if(st)st.classList.toggle('has-more',st.scrollHeight-st.clientHeight-st.scrollTop>parseFloat(getComputedStyle(st).paddingBottom)+2);}
+  // Quem está rolando a tela não perde o lugar: a troca espera alguns segundos parado
+  function holdTv(){if(!tvState.open||tvState.paused)return;clearTimeout(tvState.timer);clearTimeout(tvState.hold);$('tvProgress').style.animation='none';tvState.hold=setTimeout(()=>{if(!tvState.open||tvState.paused)return;restartTvProgress();scheduleTv();},5000);}
+  $('tvStage')?.addEventListener('scroll',markTvScroll,{passive:true});
+  $('tvStage')?.addEventListener('animationend',markTvScroll);window.addEventListener('resize',()=>{if(tvState.open)markTvScroll();});
+  for(const type of ['touchstart','touchmove','wheel'])$('tvStage')?.addEventListener(type,holdTv,{passive:true});
+  tvPhone.addEventListener?.('change',()=>{if(tvState.open){tvState.index=0;renderTv(true);scheduleTv();}});
   function scheduleTv(){clearTimeout(tvState.timer);if(tvState.paused||!tvState.open)return;tvState.timer=setTimeout(()=>{tvState.index++;renderTv(true);scheduleTv();},TV_SLIDE_MS);}
   function tvGo(delta){const n=tvSlides().length;tvState.index=((tvState.index+delta)%n+n)%n;renderTv(true);scheduleTv();}
   function tickTvClock(){const el=$('tvClock');if(el)el.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
@@ -5050,11 +5098,12 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     closeGoalBubbles();const root=$('tvMode');root.hidden=false;document.body.classList.add('tv-open');
     tvState.open=true;tvState.index=0;tvState.paused=false;updateTvPauseButton();renderTv(true);scheduleTv();tickTvClock();clearInterval(tvState.clock);tvState.clock=setInterval(tickTvClock,5000);wakeTvControls();
     if(TV_WINDOW)$('tvPopout').hidden=true;
+    if(!root.requestFullscreen)$('tvFullscreen').hidden=true;
   }
   function closeTv(){
     if(document.fullscreenElement)document.exitFullscreen?.();
     if(TV_WINDOW){window.close();}
-    $('tvMode').hidden=true;document.body.classList.remove('tv-open','tv-window');tvState.open=false;clearTimeout(tvState.timer);clearInterval(tvState.clock);
+    $('tvMode').hidden=true;document.body.classList.remove('tv-open','tv-window');tvState.open=false;clearTimeout(tvState.timer);clearTimeout(tvState.hold);clearInterval(tvState.clock);
   }
   window.addEventListener('storage',ev=>{
     if(PUBLIC_MODE||!ev.newValue)return;
@@ -5201,7 +5250,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     if(el.id==='tvClose'){closeTv();return;}
     if(el.id==='tvPrev'){tvGo(-1);return;}
     if(el.id==='tvNext'){tvGo(1);return;}
-    if(el.id==='tvPause'){tvState.paused=!tvState.paused;updateTvPauseButton();restartTvProgress();scheduleTv();return;}
+    if(el.id==='tvPause'){tvState.paused=!tvState.paused;clearTimeout(tvState.hold);updateTvPauseButton();restartTvProgress();scheduleTv();return;}
     if(el.id==='tvFullscreen'){const root=$('tvMode');if(document.fullscreenElement)document.exitFullscreen?.();else root.requestFullscreen?.().catch(()=>showToast('O navegador não permitiu tela cheia.'));return;}
     if(el.id==='tvPopout'){const w=window.open(`${location.href.split('#')[0]}#telao`,'arenahub_telao','width=1280,height=760');if(!w){showToast('O navegador bloqueou a nova janela. Permita pop-ups para este arquivo.');return;}closeTv();return;}
   });
@@ -6157,6 +6206,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.66','Modo telão arrumado no celular: uma chave por vez, nada cortado e dá para rolar. Listas longas de suspensos agora passam em partes.'],
       ['1.65','Campeões e premiação em colunas na aba Sobre, e a história pode ter subtítulos.'],
       ['1.64','Dá para carregar só as informações da aba Sobre, sem mexer no resto do save.'],
       ['1.63','Texto sobre o ArenaHub mais leve, com os ícones de volta.'],
