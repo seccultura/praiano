@@ -2408,6 +2408,12 @@ html.booting *{animation-play-state:paused!important}
 .ask-dialog p{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--muted);white-space:pre-line}
 @media (max-width:480px){.ask-dialog footer .btn{flex:1;min-height:44px}}
 
+/* Ações que apagam, no fim de Mais ferramentas; Limpar agenda só na aba Agenda */
+.utility-danger{display:grid;gap:2px;margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}
+.hero-utility-popover .utility-danger .btn{color:var(--red-ink)}
+body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
+.hero-utility-popover{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -2626,6 +2632,7 @@ html.booting *{animation-play-state:paused!important}
   <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-logo" viewBox="10 10 80 80"><path d="M38.69 17H61.31L71.26 44H68.03A19 19 0 0 0 31.97 44H28.74ZM24.62 56H31.97A19 19 0 0 0 68.03 56H75.38L85.32 83H65.7L64.2 73.5H35.8L34.3 83H14.68Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="50" r="9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol>
   <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.6l3.7 2.7-1.4 4.4H9.7l-1.4-4.4z"/><path d="M12 3v4.6M15.7 10.3l4.6-1.6M14.3 14.7l2.8 3.9M9.7 14.7l-2.8 3.9M8.3 10.3 3.7 8.7"/></symbol>
   <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
   <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></symbol>
@@ -2709,6 +2716,10 @@ html.booting *{animation-play-state:paused!important}
               <label class="utility-toggle" title="Liga ou desliga a suspensão automática do campeonato"><input type="checkbox" data-discipline-rule="enabled"><span>Suspensos</span></label>
               <label class="utility-toggle" title="Precisa da suspensão ligada"><input type="checkbox" id="panelHangingToggle" data-discipline-rule="showHanging"><span>Pendurados</span></label>
             </fieldset>
+            <div class="utility-danger">
+              <button class="btn btn-small" id="clearAgendaBtn" type="button" title="Remove rodadas, partidas e placares. Chaves, times, jogadores e cartões ficam."><svg class="ico"><use href="#i-trash"/></svg>Limpar agenda</button>
+              <button class="btn btn-small" id="finishChampionshipBtn" type="button" title="Apaga tudo deste navegador para começar um novo campeonato"><svg class="ico"><use href="#i-flag"/></svg>Encerrar campeonato</button>
+            </div>
           </div>
         </details>
         <input id="saveFileInput" type="file" accept=".json,.save,application/json" hidden>
@@ -2803,11 +2814,6 @@ html.booting *{animation-play-state:paused!important}
           <div class="section-head"><div><h2><span class="h2-ico" aria-hidden="true"><svg class="ico"><use href="#i-link"/></svg></span>Duelos cruzados</h2><p>Cada time de uma chave enfrenta todos da outra; o resultado conta nas duas classificações.</p></div></div>
           <div id="specialPairsContainer" aria-live="polite"></div>
         </section>
-        <section class="finish-championship-panel admin-only" aria-label="Encerramento do campeonato">
-          <div><h2>Encerrar campeonato</h2><p>Apaga todos os dados deste navegador para começar um novo evento. Baixe o save antes.</p></div>
-          <button class="btn btn-danger" id="finishChampionshipBtn" type="button">Encerrar campeonato (0/3)</button>
-          <p id="finishSafetyText" class="finish-safety-text">Clique três vezes seguidas para confirmar.</p>
-        </section>
       </section>
 
       <section id="matchdayView" class="view-panel active-view" role="tabpanel" aria-label="Dia de jogo">
@@ -2843,13 +2849,6 @@ html.booting *{animation-play-state:paused!important}
           </form>
         </details>
         <div id="agendaContainer" class="agenda-round-list" aria-live="polite"></div>
-        <section class="agenda-clear-panel admin-only" aria-label="Limpar agenda">
-          <div>
-            <strong>Limpar a agenda</strong>
-            <p>Remove rodadas, partidas, placares e autores dos gols. Chaves, equipes, jogadores e cartões ficam.</p>
-          </div>
-          <button class="btn btn-danger" id="clearAgendaBtn" type="button"><svg class="ico ico-sm"><use href="#i-trash"/></svg>Limpar agenda</button>
-        </section>
       </section>
 
       <section id="overviewView" class="view-panel overview-view" role="tabpanel" aria-label="Visão geral das classificações">
@@ -2924,7 +2923,7 @@ html.booting *{animation-play-state:paused!important}
           <div class="about-prose"><p>O ArenaHub organiza campeonatos do primeiro sorteio até a final. A organização monta as chaves, marca as rodadas e lança os resultados. O público acompanha tudo por aqui, sem precisar de cadastro.</p><p>Pode deixar a página aberta durante os jogos: ela busca os resultados novos sozinha, assim que a organização publica. Em <b>Tema</b> você escolhe as cores e o modo claro ou escuro, e a escolha fica guardada neste aparelho.</p></div>
           <ul class="about-features"><li><svg class="ico"><use href="#i-calendar"/></svg><div><b>Agenda e Dia de jogo</b><span>Os jogos de cada rodada, com horário, placar e o que vem a seguir.</span></div></li><li><svg class="ico"><use href="#i-grid"/></svg><div><b>Classificação na hora</b><span>As tabelas são recalculadas a cada resultado lançado.</span></div></li><li><svg class="ico"><use href="#i-bracket"/></svg><div><b>Mata-mata</b><span>O chaveamento avança conforme as partidas terminam.</span></div></li><li><svg class="ico"><use href="#i-users"/></svg><div><b>Elencos e cartões</b><span>Jogadores de cada time, artilharia, cartões e suspensões.</span></div></li><li><svg class="ico"><use href="#i-broadcast"/></svg><div><b>Transmissão ao vivo</b><span>Quando há live, o vídeo aparece no Dia de jogo.</span></div></li><li><svg class="ico"><use href="#i-tv"/></svg><div><b>Modo telão</b><span>Tela cheia com jogos e tabelas, para a TV do local.</span></div></li></ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.60</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
+          <p class="about-version"><b>Versão 1.61</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
         </section>
       </section>
 
@@ -3193,7 +3192,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
   const emptyGroup = name => ({id:newId('group'),name,categoryId:DEFAULT_CATEGORY_ID,teams:[],matches:[],closed:false});
   const initialState = () => ({version:11,competition:'Nova competição',competitionInfo:{name:'Nova competição',season:'',modality:'',organizer:'',logoDataUrl:'',maxPlayersPerTeam:16},categories:[{id:DEFAULT_CATEGORY_ID,name:'Geral'}],live:{active:false,youtube:'',facebook:'',other:''},regulation:{title:'',text:'',file:'',updatedAt:''},groups:[],specialPairs:[],players:[],cardHistory:[],changeHistory:[],playoffMaps:[],fillerMatches:[],agendaRounds:[],unscheduledMatches:[],standingsOrder:[...DEFAULT_STANDINGS_ORDER]});
   let state = initialState();
-  let toastTimer = null, finishClicks = 0, finishTimer = null;
+  let toastTimer = null;
   const expandedMatchGroups = new Set();
   // Gaveta de cadastro de times: fechada por padrão (só se usa ao montar o campeonato)
   const expandedTeamGroups = new Set();
@@ -4226,7 +4225,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
   function handleClick(ev){const el=ev.target.closest('button');if(!el)return;
     if(el.matches('.generate-match-sheet')){openMatchSheet(el.dataset.scope,el.dataset.owner,el.dataset.match);return;}
     if(el.id==='printMatchSheetBtn'){if(!activeSumulaRef)return;clearTimeout(updateSumulaMeta.timer);renderMatchSumula();autoSaveLocal();if(el.disabled){showToast($('sumulaRosterWarning').textContent||'Ajuste os dados da súmula antes de imprimir.');return;}document.body.classList.add('print-match-sheet');window.print();return;}
-    if(el.id==='clearAgendaBtn'){clearEntireAgenda();return;}
+    if(el.id==='clearAgendaBtn'){el.closest('details')?.removeAttribute('open');clearEntireAgenda();return;}
     if(el.matches('.regenerate-special-fixtures')){const pair=state.specialPairs.find(item=>item.id===el.dataset.pair);if(!pair)return;if(!confirm('Recriar todos os duelos cruzados deste par de chaves? Os novos confrontos começarão sem placar e serão enviados para “Ainda sem data prevista”.'))return;pair.fixturesCleared=false;syncSpecialFixtures();renderAll();showToast('Duelos cruzados recriados e enviados para a área ainda sem data prevista.');return;}
     if(el.matches('.players-view-mode-button')){const mode=el.dataset.playersMode;playersViewMode=['team','general','key','discipline'].includes(mode)?mode:'team';renderPlayersTable();return;}
     if(el.matches('.card-history-delete')){const n=state.cardHistory.length;state.cardHistory=state.cardHistory.filter(x=>x.id!==el.dataset.id);if(state.cardHistory.length===n)return;renderPlayersTable();autoSaveLocal();showToast('Registro apagado do histórico. O cartão do jogador não mudou.');return;}
@@ -4251,7 +4250,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
     if(el.matches('.card-cycle')){cycleCard(el.dataset.playerCard,el.dataset.cardKind,el.dataset.cardIndex);fxCardFlip(el.dataset.playerCard,el.dataset.cardKind,el.dataset.cardIndex);return;}
     if(el.matches('.card-add')){addPlayerCard(el.dataset.playerCard,el.dataset.cardKind);fxCardFlip(el.dataset.playerCard,el.dataset.cardKind,null);return;}
     if(el.matches('.delete-playoff-map')){removePlayoffMap(el.dataset.map);return;}
-    if(el.id==='finishChampionshipBtn'){finishClicks++;clearTimeout(finishTimer);finishTimer=setTimeout(()=>{finishClicks=0;el.textContent='Encerrar campeonato (0/3)';$('finishSafetyText').textContent='Clique três vezes seguidas para confirmar.';},5500);el.textContent=`Confirmar encerramento (${finishClicks}/3)`;$('finishSafetyText').textContent=`Confirmação ${finishClicks} de 3. ${finishClicks<3?'Clique de novo em até 5 segundos.':'Falta só a confirmação final.'}`;if(finishClicks>=3){clearTimeout(finishTimer);finishClicks=0;el.textContent='Encerrar campeonato (0/3)';if(confirm('ENCERRAR E REINICIAR O CAMPEONATO? Isso apagará chaves, times, jogadores, cartões, partidas, playoffs e resultados deste navegador. Faça o download do save antes se quiser guardar uma cópia.',()=>{finishClicks=2;el.click();})){localStorage.removeItem(STORAGE_KEY);state=initialState();setView('manage');renderAll();releaseScroll();window.scrollTo({top:0,behavior:'smooth'});showToast('Campeonato reiniciado. A ferramenta está pronta para um novo evento.');}else{$('finishSafetyText').textContent='Encerramento cancelado. Nenhum dado foi apagado.';}}return;}
+    if(el.id==='finishChampionshipBtn'){el.closest('details')?.removeAttribute('open');if(!confirm('Encerrar e apagar todo o campeonato?\n\nSaem chaves, times, jogadores, cartões, partidas, playoffs e resultados deste navegador. Baixe o save antes se quiser guardar uma cópia.'))return;localStorage.removeItem(STORAGE_KEY);state=initialState();setView('manage');renderAll();releaseScroll();window.scrollTo({top:0,behavior:'smooth'});showToast('Campeonato reiniciado. A ferramenta está pronta para um novo evento.');return;}
   }
   function normalizeAllRefsAfterLoad(){const teamIds=new Set(state.groups.flatMap(g=>g.teams.map(t=>t.id)));state.players=state.players.filter(p=>teamIds.has(p.teamId));}
 
@@ -5813,17 +5812,15 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   }
   function isFacebookUrl(url){return /(^|\.)(facebook\.com|fb\.watch|fb\.com|fb\.me|fb\.gg)$/.test(liveHost(url));}
   function livePlatform(url){const h=liveHost(url);const known=[['instagram.com','Instagram'],['twitch.tv','Twitch'],['tiktok.com','TikTok'],['kick.com','Kick'],['facebook.com','Facebook'],['fb.watch','Facebook'],['youtube.com','YouTube'],['youtu.be','YouTube']].find(([d])=>h===d||h.endsWith('.'+d));return known?known[1]:h;}
-  // Canal que faz a transmissão. Save sem essa informação já vem com o canal que cobre o Praiano; deixar o campo vazio na gestão tira o cartão
-  function defaultChannel(){return {url:'https://www.youtube.com/@visiontechaf',name:'Vision Tech Arte e Mídia'};}
   function channelPhoto(url){return /\/@visiontechaf$/i.test(url)?'https://yt3.googleusercontent.com/prRChzXs5LesmOAkSVuvGRiGhyYcbewhpglmzkI3SjiWnzaaqPrR611fpKX_7GOLizL2DqleMg=s176-c-k-c0x00ffffff-no-rj':'';}
   function channelUrl(raw){
     const text=String(raw||'').trim();if(/^@[\w.·-]{3,40}$/.test(text))return `https://www.youtube.com/${text}`;
     const url=liveUrl(text);if(!url||liveHost(url)!=='youtube.com')return '';const p=new URL(url).pathname.split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x);}catch(_){return x;}});
     if(/^@.{3,}/.test(p[0]||''))return `https://www.youtube.com/${p[0]}`;return ['channel','c','user'].includes(p[0])&&p[1]?`https://www.youtube.com/${p[0]}/${p[1]}`:'';
   }
-  function normalizeChannel(raw){if(raw===undefined||raw===null)return defaultChannel();const url=channelUrl(raw.url);const photo=String(raw.photo||'');return {url,name:url?String(raw.name||'').trim().slice(0,60):'',photo:url&&/^data:image\/(webp|png|jpeg);base64,/.test(photo)&&photo.length<80000?photo:''};}
+  function normalizeChannel(raw){raw=raw&&typeof raw==='object'?raw:{};const url=channelUrl(raw.url);const photo=String(raw.photo||'');return {url,name:url?String(raw.name||'').trim().slice(0,60):'',photo:url&&/^data:image\/(webp|png|jpeg);base64,/.test(photo)&&photo.length<80000?photo:''};}
   function channelCard(channel){
-    if(!channel.url)return '';const handle=channel.url.split('/').pop(),name=channel.name||handle.replace(/^@/,''),photo=channel.photo||channelPhoto(channel.url);
+    if(!channel.url)return '';const handle=channel.url.split('/').pop(),name=channel.name||handle.replace(/^@/,''),photo=channel.photo||channelPhoto(channel.url)||(handle.startsWith('@')?`https://unavatar.io/youtube/${encodeURIComponent(handle.slice(1))}?fallback=false`:'');
     return `<div class="live-channel"><a class="live-channel-id" href="${escapeHtml(channel.url)}" target="_blank" rel="noopener"><span class="live-channel-photo">${ico('play')}${photo?`<img src="${escapeHtml(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><span class="live-channel-text"><strong>${escapeHtml(name)}</strong><small>${handle.startsWith('@')?escapeHtml(handle):'Canal no YouTube'}</small></span></a><a class="live-subscribe" href="${escapeHtml(channel.url)}?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Inscrever-se no canal ${escapeHtml(name)}">Inscrever-se</a></div>`;
   }
   function normalizeLive(raw){const r=raw&&typeof raw==='object'?raw:{};const id=youtubeId(r.youtube),fb=liveUrl(r.facebook);return {active:Boolean(r.active),youtube:id?`https://www.youtube.com/watch?v=${id}`:'',facebook:fb&&isFacebookUrl(fb)?fb:'',other:liveUrl(r.other),channel:normalizeChannel(r.channel)};}
@@ -5839,7 +5836,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     const id=youtubeId(live.youtube),link=(url,verb,name,cls,icon)=>`<a class="live-link ${cls}" href="${escapeHtml(url)}" target="_blank" rel="noopener">${ico(icon,'ico-sm')}<span><span class="live-verb">${verb} </span>${escapeHtml(name)}</span></a>`;
     // Aberto direto do computador (file://) o YouTube recusa o vídeo embutido; ali entra a capa com o link
     const video=!id?'':location.protocol==='file:'?`<a class="live-video live-cover" href="${escapeHtml(live.youtube)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="live-cover-play">${ico('play')}</span><span class="live-cover-note">Prévia. No site público, o vídeo toca aqui.</span></a>`
-      :`<div class="live-video"><iframe src="https://www.youtube.com/embed/${id}?playsinline=1&rel=0" title="Transmissão ao vivo no YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>`;
+      :`<div class="live-video"><iframe src="https://www.youtube.com/embed/${id}?playsinline=1&rel=0${navigator.connection?.saveData?'':'&autoplay=1&mute=1'}" title="Transmissão ao vivo no YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div>`;
     root.innerHTML=`<section class="live-card ${id?'has-video':''}" aria-label="Transmissão ao vivo">${video}<div class="live-side"><span class="live-waves" aria-hidden="true"><i></i><i></i><i></i></span><span class="live-badge">Ao vivo</span><h3>${id?'Assista aos jogos por aqui':'Assista aos jogos ao vivo'}</h3>${channelCard(live.channel)}<div class="live-links">${id?link(live.youtube,'Abrir no','YouTube','is-youtube','play'):''}${live.facebook?link(live.facebook,'Ver no','Facebook','is-facebook','external'):''}${live.other?link(live.other,'Ver no',livePlatform(live.other),'is-other','external'):''}</div></div></section>`;
     if(wasOff&&fxOK())root.firstElementChild.classList.add('is-arriving');
   }
@@ -5889,7 +5886,8 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   $('liveOpenBtn')?.addEventListener('click',ev=>{
     ev.currentTarget.closest('details')?.removeAttribute('open');const live=normalizeLive(state.live),f=$('liveForm').elements;
     f.active.checked=live.active;f.youtube.value=live.youtube;f.facebook.value=live.facebook;f.other.value=live.other;f.channel.value=live.channel.url;f.channelName.value=live.channel.name;
-    liveLookupId++;liveLookup=null;liveChannelPhoto=live.channel.photo||'';liveSeenVideo=youtubeId(live.youtube);liveSeenChannel=live.channel.url;liveSeenName=live.channel.name;channelStatus('');paintLiveForm();paintChannelPreview();$('liveDialog').showModal();
+    liveLookupId++;liveLookup=null;liveChannelPhoto=live.channel.photo||'';liveSeenVideo=youtubeId(live.youtube);liveSeenChannel=live.channel.url;liveSeenName=live.channel.name;channelStatus('');paintLiveForm();paintChannelPreview();
+    if(!live.channel.url&&liveSeenVideo&&state.live?.channel===undefined)channelFromVideo(liveSeenVideo);$('liveDialog').showModal();
   });
   $('liveForm')?.addEventListener('input',ev=>{
     const r=paintLiveForm();if(['channel','channelName'].includes(ev.target.name))paintChannelPreview();
@@ -6136,6 +6134,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.61','A live já abre tocando, o cartão mostra sempre o canal dela, e Limpar agenda e Encerrar campeonato foram para Mais ferramentas.'],
       ['1.60','Confirmações do próprio site no lugar das janelas do navegador: excluir volta a funcionar também em prévias.'],
       ['1.59','O canal da transmissão se preenche sozinho ao colar o link da live, com nome e foto.'],
       ['1.58','Cartão do canal na transmissão ao vivo, com foto e botão de inscrição.'],
