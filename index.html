@@ -2324,8 +2324,6 @@ html.booting *{animation-play-state:paused!important}
 }
 /* Avisos de cartões */
 .md-note{margin:-2px 0 6px;font-size:12.5px;color:var(--muted)}
-.md-more{display:block;width:100%;min-height:40px;margin-top:8px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--heading);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.md-more:hover{background:var(--surface-2)}
 .md-alert.md-alert-debt ul{max-height:none}
 .md-person{flex-wrap:wrap;row-gap:0}.md-person strong,.md-person small{white-space:normal}
 /* Agenda */
@@ -2362,6 +2360,20 @@ html.booting *{animation-play-state:paused!important}
   .card-history-delete{width:40px;height:40px}
 }
 .ch-card .card-token{display:inline-block;vertical-align:-3px;margin-right:3px}
+
+/* Cartões a pagar: lista cortada com esmaecido; aberta, o botão acompanha a rolagem */
+.md-alert-debt.is-long{position:relative}
+.md-debt-clip{overflow:hidden}
+.md-alert-debt.is-long:not(.is-open) .md-debt-clip{height:392px;-webkit-mask-image:linear-gradient(#000 calc(100% - 128px),rgba(0,0,0,.35) calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 128px),rgba(0,0,0,.35) calc(100% - 56px),transparent)}
+.md-more-bar{display:grid;justify-items:center;pointer-events:none}
+.md-alert-debt.is-long:not(.is-open) .md-more-bar{position:absolute;left:0;right:0;bottom:14px}
+.md-alert-debt.is-open .md-more-bar{position:sticky;bottom:16px;margin-top:12px}
+.md-more{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 20px 0 16px;border:0;border-radius:99px;background:var(--heading);color:var(--surface);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.55);transition:transform .25s var(--spring)}
+.md-more:hover{transform:translateY(-2px)}
+.md-more .ico{stroke-width:2.4;transition:transform .35s var(--spring)}
+.md-more[aria-expanded="true"] .ico{transform:rotate(180deg)}
+@media print{.md-debt-clip{height:auto!important;mask-image:none!important;-webkit-mask-image:none!important}.md-more-bar{display:none}}
+.md-debt-clip>h4:first-child{margin-top:0}
 
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
@@ -2879,7 +2891,7 @@ html.booting *{animation-play-state:paused!important}
           <div class="about-prose"><p>O ArenaHub organiza campeonatos do primeiro sorteio até a final. A organização monta as chaves, marca as rodadas e lança os resultados. O público acompanha tudo por aqui, sem precisar de cadastro.</p><p>Pode deixar a página aberta durante os jogos: ela busca os resultados novos sozinha, assim que a organização publica. Em <b>Tema</b> você escolhe as cores e o modo claro ou escuro, e a escolha fica guardada neste aparelho.</p></div>
           <ul class="about-features"><li><svg class="ico"><use href="#i-calendar"/></svg><div><b>Agenda e Dia de jogo</b><span>Os jogos de cada rodada, com horário, placar e o que vem a seguir.</span></div></li><li><svg class="ico"><use href="#i-grid"/></svg><div><b>Classificação na hora</b><span>As tabelas são recalculadas a cada resultado lançado.</span></div></li><li><svg class="ico"><use href="#i-bracket"/></svg><div><b>Mata-mata</b><span>O chaveamento avança conforme as partidas terminam.</span></div></li><li><svg class="ico"><use href="#i-users"/></svg><div><b>Elencos e cartões</b><span>Jogadores de cada time, artilharia, cartões e suspensões.</span></div></li><li><svg class="ico"><use href="#i-broadcast"/></svg><div><b>Transmissão ao vivo</b><span>Quando há live, o vídeo aparece no Dia de jogo.</span></div></li><li><svg class="ico"><use href="#i-tv"/></svg><div><b>Modo telão</b><span>Tela cheia com jogos e tabelas, para a TV do local.</span></div></li></ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.56</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
+          <p class="about-version"><b>Versão 1.57</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
         </section>
       </section>
 
@@ -5620,7 +5632,21 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     return `${label.charAt(0).toUpperCase()+label.slice(1)}${round.time?' · '+round.time:''} · ${rel}`;
   }
   let debtsOpen=false;
-  document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-debts-toggle]');if(!b)return;debtsOpen=!debtsOpen;renderMatchday();const next=document.querySelector('[data-debts-toggle]');next?.focus({preventScroll:true});if(!debtsOpen)next?.closest('.md-alert')?.scrollIntoView({block:'nearest'});});
+  const debtsLabel=n=>`${ico('chevron','ico-sm')}<span>${debtsOpen?'Mostrar menos':`Ver todos os ${n}`}</span>`;
+  // Abre e fecha no lugar: o topo do quadro não sai de onde está. Só a parte que cabe na tela é animada
+  function toggleDebts(btn){
+    const panel=btn.closest('.md-alert-debt'),clip=panel?.querySelector('.md-debt-clip');if(!clip)return;
+    const root=document.documentElement,from=clip.offsetHeight,y0=panel.getBoundingClientRect().top;releaseScroll();root.style.overflowAnchor='none';
+    debtsOpen=!debtsOpen;panel.classList.toggle('is-open',debtsOpen);btn.setAttribute('aria-expanded',String(debtsOpen));btn.innerHTML=debtsLabel(btn.dataset.debtsToggle);
+    const to=clip.offsetHeight,cap=innerHeight+Math.min(from,to);
+    if(!debtsOpen){const gap=(document.querySelector('.sidebar')?.offsetHeight||0),top=innerWidth<=1024?gap+12:20,y=panel.getBoundingClientRect().top;if(y<top)window.scrollBy({top:y-top,behavior:'instant'});}
+    else holdScroll(()=>panel.isConnected?panel:null,y0);
+    const done=()=>requestAnimationFrame(()=>{root.style.overflowAnchor='';});
+    if(!fxOK()||!clip.animate){done();return;}
+    const anim=clip.animate([{height:`${Math.min(from,cap)}px`},{height:`${Math.min(to,cap)}px`}],{duration:debtsOpen?620:420,easing:'cubic-bezier(.2,.75,.2,1)'});anim.onfinish=anim.oncancel=done;
+    if(debtsOpen){const base=clip.getBoundingClientRect().top+from-90;let n=0;for(const li of clip.querySelectorAll('li')){const y=li.getBoundingClientRect().top;if(y<base)continue;if(y>innerHeight||n>14)break;li.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,delay:60+n*45,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});n++;}}
+  }
+  document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-debts-toggle]');if(b)toggleDebts(b);});
   function debtText(x){const part=(n,name)=>n?`${n} ${name}${n>1?'s':''}`:'';return `${[part(x.yellow,'amarelo'),part(x.red,'vermelho')].filter(Boolean).join(' e ')} a pagar`;}
   // Quem tem cartão em aberto, de qualquer time. Quem ainda vai entrar em campo nesta rodada vem primeiro, em destaque
   function cardDebts(entries){
@@ -5658,8 +5684,8 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     if(disc.rules.enabled)panels.push(`<div class="md-alert md-alert-susp"><h3>${ico('shield','ico-sm')}Suspensos nesta rodada <span class="abc-count">${suspended.length}</span></h3>${suspended.length?`<ul>${suspended.map(x=>personRow(x,x.label)).join('')}</ul>`:'<p class="md-empty">Ninguém suspenso. Todos liberados para jogar.</p>'}</div>`);
     if(disc.rules.enabled&&disc.rules.showHanging)panels.push(`<div class="md-alert md-alert-hang"><h3>${ico('card','ico-sm')}Pendurados <span class="abc-count">${hanging.length}</span></h3>${hanging.length?`<p class="md-note">Com mais um amarelo, ficam suspensos.</p><ul>${hanging.map(x=>personRow(x,'')).join('')}</ul>`:'<p class="md-empty">Nenhum jogador pendurado entre os times desta rodada.</p>'}</div>`);
     if(disc.rules.showDebts){
-      const long=debts.length>8,shown=long&&!debtsOpen?debts.slice(0,6):debts,now=shown.filter(x=>x.now),later=shown.filter(x=>!x.now);
-      panels.unshift(`<div class="md-alert md-alert-debt"><h3>${ico('card','ico-sm')}Cartões a pagar <span class="abc-count">${debts.length}</span></h3>${debts.length?`${now.length?`<h4>Jogam nesta rodada${long?` (${debtsNow.length})`:''}</h4><ul class="md-debt-now">${now.map(debtRow).join('')}</ul>`:''}${later.length?`${debtsNow.length?`<h4>Também devem${long?` (${debtsLater.length})`:''}</h4>`:''}<ul>${later.map(debtRow).join('')}</ul>`:''}${long?`<button type="button" class="md-more" data-debts-toggle aria-expanded="${debtsOpen}">${debtsOpen?'Mostrar menos':`Ver todos os ${debts.length}`}</button>`:''}`:'<p class="md-empty">Ninguém está devendo cartão.</p>'}</div>`);
+      const long=debts.length>8,lists=`${debtsNow.length?`<h4>Jogam nesta rodada${long?` (${debtsNow.length})`:''}</h4><ul class="md-debt-now">${debtsNow.map(debtRow).join('')}</ul>`:''}${debtsLater.length?`${debtsNow.length?`<h4>Também devem${long?` (${debtsLater.length})`:''}</h4>`:''}<ul>${debtsLater.map(debtRow).join('')}</ul>`:''}`;
+      panels.unshift(`<div class="md-alert md-alert-debt ${long?'is-long':''} ${long&&debtsOpen?'is-open':''}"><h3>${ico('card','ico-sm')}Cartões a pagar <span class="abc-count">${debts.length}</span></h3>${!debts.length?'<p class="md-empty">Ninguém está devendo cartão.</p>':long?`<div class="md-debt-clip">${lists}</div><div class="md-more-bar"><button type="button" class="md-more" data-debts-toggle="${debts.length}" aria-expanded="${debtsOpen}">${debtsLabel(debts.length)}</button></div>`:lists}</div>`);
     }
     const options=rounds.map((r,i)=>`<option value="${escapeHtml(r.id)}" ${r.id===round.id?'selected':''}>${escapeHtml(r.name)}${r.date?' · '+formatAgendaDate(r.date):''}</option>`).join('');
     const list=entries.length?entries.map(e=>`<div class="md-entry ${isCompleted(e.match)?'is-done':''}" data-slot="${e.time?`${round.date}T${e.time}`:''}"><div class="md-time"><span class="md-live">Agora</span><b>${e.time||'—'}</b><small>${matchTypeLabel(e.ref).split(' · ').map(p=>`<span>${escapeHtml(p)}</span>`).join('')}</small></div>${renderMatchCard(e.match,e.teams,e.ref.scope,e.ref.ownerId,`PARTIDA ${String(e.i+1).padStart(2,'0')}`,false,`agenda-day-${round.id}`)}</div>`).join(''):emptyBlock('ball','Nenhum jogo nesta rodada.');
@@ -5980,6 +6006,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.57','Cartões a pagar abre com animação, sem tirar a página do lugar, e o último nome aparece esmaecido para mostrar que há mais.'],
       ['1.56','Cada aba abre do começo, e a animação de entrada alcança todos os itens visíveis, mesmo em listas longas.'],
       ['1.55','Setas para passar as abas no celular, tabela completa na imagem da classificação, rodada atual em destaque na Agenda, avisos de cartões mais curtos e histórico de cartões que pode ser limpo.'],
       ['1.54','No site público, o mata-mata mostra quem avançou nos pênaltis, sem o botão da organização.'],
