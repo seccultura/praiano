@@ -2411,14 +2411,14 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
 
 /* Sobre o ArenaHub: guia das páginas */
 .about-hub h3{margin:34px 0 10px;font-size:17px;font-weight:700;color:var(--heading)}
-.about-guide{margin:0}
-.about-guide>div{display:grid;grid-template-columns:150px minmax(0,68ch);gap:4px 28px;padding:16px 0;border-top:1px solid var(--line)}
-.about-guide>div:last-child{border-bottom:1px solid var(--line)}
-.about-guide dt button{padding:0;border:0;background:none;color:var(--heading);font:inherit;font-size:15.5px;font-weight:650;text-align:left;text-decoration:underline;text-decoration-color:var(--line-2);text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
-.about-guide dt button:hover{text-decoration-color:currentColor}
-.about-guide dd{margin:0;font-size:15px;line-height:1.6;color:var(--text)}
-.about-guide>div[hidden]{display:none}
-@media (max-width:640px){.about-guide>div{grid-template-columns:minmax(0,1fr);padding:14px 0}.about-guide dt button{min-height:32px}.about-hub h3{margin-top:28px}}
+.about-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:26px 40px;margin:18px 0 0;padding:0;list-style:none}
+.about-guide li{display:flex;gap:14px}
+.about-guide li[hidden]{display:none}
+.about-guide .ico{flex:none;width:24px;height:24px;margin-top:1px;color:var(--primary)}
+.about-guide button,.about-guide b{display:block;padding:0;border:0;background:none;color:var(--heading);font:inherit;font-size:16.5px;font-weight:700;line-height:1.35;text-align:left}
+.about-guide button{cursor:pointer}.about-guide button:hover{text-decoration:underline;text-underline-offset:4px}
+.about-guide p{margin:4px 0 0;max-width:52ch;font-size:15px;line-height:1.55;color:var(--muted)}
+@media (max-width:640px){.about-guide{gap:22px}.about-hub h3{margin-top:28px}}
 
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
@@ -2925,23 +2925,22 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
         </div>
         <div id="aboutChampionship" class="about-champ"></div>
         <section class="about-hub" aria-labelledby="aboutHubTitle">
-          <header><span class="about-hub-mark" aria-hidden="true"><svg class="ico"><use href="#i-logo"/></svg></span><div><h2 id="aboutHubTitle">Sobre o ArenaHub</h2><p>Sistema de gestão de campeonatos</p></div></header>
-          <div class="about-prose"><p>O ArenaHub é o sistema que a organização usa para administrar o campeonato: inscrição de times e jogadores, sorteio da tabela, súmulas, placares e cartões. Este site é a parte pública dele, aberta a qualquer pessoa e sem cadastro.</p><p>As páginas usam a mesma base de dados. Um resultado publicado pela organização muda de uma vez a classificação, a artilharia e as suspensões. Quem está com o site aberto não precisa recarregar, porque a página procura novidades a cada minuto.</p></div>
-          <h3>O que há em cada página</h3>
-          <dl class="about-guide">
-            <div data-about-row="matchday"><dt><button type="button" data-about-go="matchday">Dia de jogo</button></dt><dd>A rodada de hoje ou, se não houver jogo, a próxima. Cada partida traz horário, placar e situação, e as setas levam às outras rodadas. Conforme o campeonato, abaixo dos jogos ficam os suspensos, os jogadores a um amarelo da suspensão e quem tem cartão a pagar. Se houver transmissão, o vídeo fica no alto da página.</dd></div>
-            <div data-about-row="agenda"><dt><button type="button" data-about-go="agenda">Agenda</button></dt><dd>O calendário completo. A rodada atual vem primeiro, já aberta, e as anteriores ficam juntas no fim, com os resultados. Quando ainda há jogos sem data marcada, a página informa quantos são.</dd></div>
-            <div data-about-row="overview"><dt><button type="button" data-about-go="overview">Visão geral</button></dt><dd>As tabelas de todas as chaves lado a lado. É por onde começar para saber quem lidera cada grupo. O botão Imagem monta uma figura com a classificação, pronta para mandar no WhatsApp.</dd></div>
-            <div data-about-row="players"><dt><button type="button" data-about-go="players">Jogadores</button></dt><dd>O elenco de cada time, com gols e cartões de cada atleta. A busca aceita nome de jogador ou de equipe. Em Geral está a artilharia, e em Cartões, o registro de cada amarelo e vermelho.</dd></div>
-            <div data-about-row="manage"><dt><button type="button" data-about-go="manage">Chaves</button></dt><dd>A classificação de cada chave junto das partidas que contam para ela. Vitória vale três pontos e empate, um. A ordem dos critérios de desempate aparece no alto da página.</dd></div>
-            <div data-about-row="playoffs"><dt><button type="button" data-about-go="playoffs">Playoffs</button></dt><dd>O chaveamento do mata-mata. Os confrontos seguintes são preenchidos quando os jogos terminam. Se a vaga saiu nos pênaltis, o chaveamento indica quem passou.</dd></div>
-            <div data-about-row="stats"><dt><button type="button" data-about-go="stats">Estatísticas</button></dt><dd>Total de gols, média por jogo e as dez equipes com melhor ataque, melhor defesa e menos cartões.</dd></div>
-            <div data-about-row="regulation"><dt><button type="button" data-about-go="regulation">Regulamento</button></dt><dd>O texto integral das regras, com sumário e busca por palavra. Para dúvidas sobre inscrição, punição ou desempate, vale o que está escrito ali.</dd></div>
-          </dl>
-          <h3>No local dos jogos</h3>
-          <div class="about-prose"><p>O Modo telão, aberto pelo ícone de televisão no menu, é uma apresentação em tela cheia para TV ou projetor. Ela alterna os jogos da rodada, a classificação, os goleadores, os suspensos e o mata-mata.</p><p>Tabelas, agenda, elencos e regulamento também podem ser impressos. O botão com a impressora fica no alto de cada página.</p></div>
+          <header><span class="about-hub-mark" aria-hidden="true"><svg class="ico"><use href="#i-logo"/></svg></span><div><h2 id="aboutHubTitle">Sobre o ArenaHub</h2><p>O sistema por trás deste site</p></div></header>
+          <div class="about-prose"><p>O ArenaHub cuida do campeonato do sorteio até a final. A organização lança os placares e os cartões, e o site faz as contas: classificação, artilharia e suspensões mudam na hora em que o resultado é publicado.</p><p>Pode deixar a página aberta durante os jogos. Ela procura resultado novo a cada minuto, sem você precisar atualizar.</p></div>
+          <h3>O que tem em cada aba</h3>
+          <ul class="about-guide">
+            <li data-about-row="matchday"><svg class="ico" aria-hidden="true"><use href="#i-whistle"/></svg><div><button type="button" data-about-go="matchday">Dia de jogo</button><p>Comece por aqui. Tem os jogos da rodada com horário e placar, quem está suspenso e quem está devendo cartão. Em dia de transmissão, dá para assistir ali mesmo.</p></div></li>
+            <li data-about-row="agenda"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><div><button type="button" data-about-go="agenda">Agenda</button><p>Quer saber quando seu time joga? Todas as rodadas estão aqui, com a próxima já aberta. As que já passaram ficam guardadas no fim, com os placares.</p></div></li>
+            <li data-about-row="overview"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><div><button type="button" data-about-go="overview">Visão geral</button><p>Todas as tabelas de uma vez, para ver quem está na frente em cada chave. O botão Imagem monta a classificação pronta para mandar no grupo do time.</p></div></li>
+            <li data-about-row="players"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><div><button type="button" data-about-go="players">Jogadores</button><p>O elenco de cada time, a briga pela artilharia e os cartões de cada um. Dá para buscar pelo nome.</p></div></li>
+            <li data-about-row="manage"><svg class="ico" aria-hidden="true"><use href="#i-manage"/></svg><div><button type="button" data-about-go="manage">Chaves</button><p>A tabela de cada chave, junto com os jogos dela. Se dois times empatam em pontos, a ordem do desempate está no alto da página.</p></div></li>
+            <li data-about-row="playoffs"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><div><button type="button" data-about-go="playoffs">Playoffs</button><p>O caminho até a final. Conforme os jogos terminam, os próximos confrontos vão aparecendo.</p></div></li>
+            <li data-about-row="stats"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><div><button type="button" data-about-go="stats">Estatísticas</button><p>Quem faz mais gols, quem leva menos e quais times passam o campeonato quase sem cartão.</p></div></li>
+            <li data-about-row="regulation"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><div><button type="button" data-about-go="regulation">Regulamento</button><p>Bateu a dúvida ou deu discussão? As regras estão todas aqui, e dá para procurar por palavra.</p></div></li>
+            <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
+          </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.62</b></p>
+          <p class="about-version"><b>Versão 1.63</b></p>
         </section>
       </section>
 
@@ -6153,6 +6152,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.63','Texto sobre o ArenaHub mais leve, com os ícones de volta.'],
       ['1.62','Texto sobre o ArenaHub reescrito, com a explicação de cada página.'],
       ['1.61','A live já abre tocando, o cartão mostra sempre o canal dela, e Limpar agenda e Encerrar campeonato foram para Mais ferramentas.'],
       ['1.60','Confirmações do próprio site no lugar das janelas do navegador: excluir volta a funcionar também em prévias.'],
