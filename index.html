@@ -2388,7 +2388,16 @@ html.booting *{animation-play-state:paused!important}
 .live-subscribe{display:inline-grid;place-items:center;flex:0 1 auto;min-height:38px;padding:0 16px;border-radius:99px;background:#fff;color:#16181b;font-size:13.5px;font-weight:700;text-decoration:none;transition:translate .25s var(--spring)}
 .live-subscribe:hover{translate:0 -2px}
 .live-channel a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:99px}
-.live-channel-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.live-channel-setup{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.live-channel-setup h3{margin:0;font-size:15px;color:var(--heading)}
+.live-channel-setup>p{margin:-6px 0 0;font-size:12.5px;color:var(--muted)}
+#liveChannelStatus{font-size:12.5px;font-weight:600;color:var(--green)}#liveChannelStatus:empty{display:none}#liveChannelStatus.is-error{color:#c0392b}
+.live-channel-preview .live-channel{background:var(--court)}
+.live-channel-preview .live-channel a{pointer-events:none}
+.live-channel-none{margin:0;padding:12px;border:1px dashed var(--line-2);border-radius:12px;font-size:13px;color:var(--muted)}
+.live-channel-actions{display:flex;flex-wrap:wrap;gap:8px}
+.live-channel-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.live-channel-fields input{width:100%;min-width:0}
 @media (max-width:900px){.live-channel{grid-column:1/-1}}
 @media (max-width:560px){.live-channel-fields{grid-template-columns:1fr}}
 @media (min-width:901px){.live-card:not(.has-video) .live-side{grid-template-columns:auto minmax(0,1fr) auto auto}.live-card:not(.has-video) .live-channel{width:auto}}
@@ -2909,7 +2918,7 @@ html.booting *{animation-play-state:paused!important}
           <div class="about-prose"><p>O ArenaHub organiza campeonatos do primeiro sorteio até a final. A organização monta as chaves, marca as rodadas e lança os resultados. O público acompanha tudo por aqui, sem precisar de cadastro.</p><p>Pode deixar a página aberta durante os jogos: ela busca os resultados novos sozinha, assim que a organização publica. Em <b>Tema</b> você escolhe as cores e o modo claro ou escuro, e a escolha fica guardada neste aparelho.</p></div>
           <ul class="about-features"><li><svg class="ico"><use href="#i-calendar"/></svg><div><b>Agenda e Dia de jogo</b><span>Os jogos de cada rodada, com horário, placar e o que vem a seguir.</span></div></li><li><svg class="ico"><use href="#i-grid"/></svg><div><b>Classificação na hora</b><span>As tabelas são recalculadas a cada resultado lançado.</span></div></li><li><svg class="ico"><use href="#i-bracket"/></svg><div><b>Mata-mata</b><span>O chaveamento avança conforme as partidas terminam.</span></div></li><li><svg class="ico"><use href="#i-users"/></svg><div><b>Elencos e cartões</b><span>Jogadores de cada time, artilharia, cartões e suspensões.</span></div></li><li><svg class="ico"><use href="#i-broadcast"/></svg><div><b>Transmissão ao vivo</b><span>Quando há live, o vídeo aparece no Dia de jogo.</span></div></li><li><svg class="ico"><use href="#i-tv"/></svg><div><b>Modo telão</b><span>Tela cheia com jogos e tabelas, para a TV do local.</span></div></li></ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.58</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
+          <p class="about-version"><b>Versão 1.59</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
         </section>
       </section>
 
@@ -3003,10 +3012,17 @@ html.booting *{animation-play-state:paused!important}
       <div class="form-field"><label for="liveYoutube">Link da live no YouTube</label><input id="liveYoutube" name="youtube" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/live/…"><small data-live-msg="youtube" aria-live="polite"></small></div>
       <div class="form-field"><label for="liveFacebook">Link no Facebook (opcional)</label><input id="liveFacebook" name="facebook" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.facebook.com/…"><small data-live-msg="facebook" aria-live="polite"></small></div>
       <div class="form-field"><label for="liveOther">Outra plataforma (opcional)</label><input id="liveOther" name="other" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Instagram, Twitch, TikTok…"><small data-live-msg="other" aria-live="polite"></small></div>
-      <div class="live-channel-fields">
-        <div class="form-field"><label for="liveChannel">Canal do YouTube</label><input id="liveChannel" name="channel" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="youtube.com/@nomedocanal"><small data-live-msg="channel" aria-live="polite"></small></div>
-        <div class="form-field"><label for="liveChannelName">Nome do canal</label><input id="liveChannelName" name="channelName" type="text" maxlength="60" autocomplete="off" placeholder="Como aparece no site"></div>
-      </div>
+      <section class="live-channel-setup" aria-labelledby="liveChannelTitle">
+        <h3 id="liveChannelTitle">Canal que está transmitindo</h3>
+        <p>Ao colar o link da live, o canal dela entra aqui sozinho.</p>
+        <small id="liveChannelStatus" aria-live="polite"></small>
+        <div id="liveChannelPreview" class="live-channel-preview"></div>
+        <div class="live-channel-actions"><button type="button" class="btn btn-soft btn-small" id="liveChannelPhotoBtn">Trocar foto</button><button type="button" class="btn btn-soft btn-small" id="liveChannelClear">Remover canal</button><input id="liveChannelFile" type="file" accept="image/*" hidden></div>
+        <div class="live-channel-fields">
+          <div class="form-field"><label for="liveChannel">Link do canal</label><input id="liveChannel" name="channel" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="youtube.com/@nomedocanal"><small data-live-msg="channel" aria-live="polite"></small></div>
+          <div class="form-field"><label for="liveChannelName">Nome no cartão</label><input id="liveChannelName" name="channelName" type="text" maxlength="60" autocomplete="off" placeholder="Como aparece no site"></div>
+        </div>
+      </section>
     </div>
     <p class="live-hint">O site público só muda depois que o novo save.json for enviado ao GitHub.</p>
     <footer><button type="submit" class="btn btn-soft" value="export">Salvar e exportar para o site</button><button type="submit" class="btn btn-primary" value="save">Salvar</button></footer>
@@ -5760,10 +5776,10 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     const url=liveUrl(text);if(!url||liveHost(url)!=='youtube.com')return '';const p=new URL(url).pathname.split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x);}catch(_){return x;}});
     if(/^@.{3,}/.test(p[0]||''))return `https://www.youtube.com/${p[0]}`;return ['channel','c','user'].includes(p[0])&&p[1]?`https://www.youtube.com/${p[0]}/${p[1]}`:'';
   }
-  function normalizeChannel(raw){if(raw===undefined||raw===null)return defaultChannel();const url=channelUrl(raw.url);return {url,name:url?String(raw.name||'').trim().slice(0,60):''};}
+  function normalizeChannel(raw){if(raw===undefined||raw===null)return defaultChannel();const url=channelUrl(raw.url);const photo=String(raw.photo||'');return {url,name:url?String(raw.name||'').trim().slice(0,60):'',photo:url&&/^data:image\/(webp|png|jpeg);base64,/.test(photo)&&photo.length<80000?photo:''};}
   function channelCard(channel){
-    if(!channel.url)return '';const handle=channel.url.split('/').pop(),name=channel.name||handle.replace(/^@/,''),photo=channelPhoto(channel.url);
-    return `<div class="live-channel"><a class="live-channel-id" href="${escapeHtml(channel.url)}" target="_blank" rel="noopener"><span class="live-channel-photo">${ico('play')}${photo?`<img src="${photo}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><span class="live-channel-text"><strong>${escapeHtml(name)}</strong><small>${handle.startsWith('@')?escapeHtml(handle):'Canal no YouTube'}</small></span></a><a class="live-subscribe" href="${escapeHtml(channel.url)}?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Inscrever-se no canal ${escapeHtml(name)}">Inscrever-se</a></div>`;
+    if(!channel.url)return '';const handle=channel.url.split('/').pop(),name=channel.name||handle.replace(/^@/,''),photo=channel.photo||channelPhoto(channel.url);
+    return `<div class="live-channel"><a class="live-channel-id" href="${escapeHtml(channel.url)}" target="_blank" rel="noopener"><span class="live-channel-photo">${ico('play')}${photo?`<img src="${escapeHtml(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><span class="live-channel-text"><strong>${escapeHtml(name)}</strong><small>${handle.startsWith('@')?escapeHtml(handle):'Canal no YouTube'}</small></span></a><a class="live-subscribe" href="${escapeHtml(channel.url)}?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Inscrever-se no canal ${escapeHtml(name)}">Inscrever-se</a></div>`;
   }
   function normalizeLive(raw){const r=raw&&typeof raw==='object'?raw:{};const id=youtubeId(r.youtube),fb=liveUrl(r.facebook);return {active:Boolean(r.active),youtube:id?`https://www.youtube.com/watch?v=${id}`:'',facebook:fb&&isFacebookUrl(fb)?fb:'',other:liveUrl(r.other),channel:normalizeChannel(r.channel)};}
   function liveHasLink(live){return Boolean(live&&(live.youtube||live.facebook||live.other));}
@@ -5790,7 +5806,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     if(ot&&!liveUrl(ot))errors.other='Esse link não parece válido.';
     const ch=f.channel.value.trim();if(ch&&!channelUrl(ch))errors.channel='Coloque o link do canal, como youtube.com/@nomedocanal.';
     if(f.active.checked&&!yt&&!fb&&!ot)errors.active='Coloque pelo menos um link para ligar a transmissão.';
-    return {errors,id,value:normalizeLive({active:f.active.checked,youtube:yt,facebook:fb,other:ot,channel:{url:ch,name:f.channelName.value}})};
+    return {errors,id,value:normalizeLive({active:f.active.checked,youtube:yt,facebook:fb,other:ot,channel:{url:ch,name:f.channelName.value,photo:liveChannelPhoto}})};
   }
   function paintLiveForm(showAll=false){
     const form=$('liveForm'),r=liveFormCheck();if(!r)return r;
@@ -5798,13 +5814,46 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     form.querySelector('.live-switch strong').textContent=form.elements.active.checked?'Transmissão ligada':'Transmissão desligada';
     return r;
   }
+  // Colou o link da live: o YouTube diz de qual canal ela é, e nome, link e foto se preenchem sozinhos (só na gestão; o resultado vai no save)
+  let liveChannelPhoto='',liveSeenVideo='',liveSeenChannel='',liveLookup=null,liveLookupId=0;
+  function channelStatus(text,bad=false){const el=$('liveChannelStatus');el.textContent=text;el.classList.toggle('is-error',bad);}
+  function paintChannelPreview(){
+    const f=$('liveForm').elements,url=channelUrl(f.channel.value),box=$('liveChannelPreview');$('liveChannelPhotoBtn').disabled=$('liveChannelClear').disabled=!f.channel.value.trim();
+    box.innerHTML=url?channelCard({url,name:f.channelName.value.trim(),photo:liveChannelPhoto}):'<p class="live-channel-none">Sem canal: o cartão não aparece no site.</p>';
+  }
+  async function fetchQuick(url,ms=7000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal,referrerPolicy:'no-referrer',credentials:'omit'});if(!r.ok)throw new Error(String(r.status));return r;}finally{clearTimeout(t);}}
+  async function squarePhoto(blob){
+    const src=URL.createObjectURL(blob);try{const img=new Image();img.src=src;await img.decode();const size=112,side=Math.min(img.naturalWidth,img.naturalHeight),canvas=document.createElement('canvas');canvas.width=canvas.height=size;const ctx=canvas.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,size,size);const webp=canvas.toDataURL('image/webp',.88);return webp.startsWith('data:image/webp')?webp:canvas.toDataURL('image/jpeg',.88);}finally{URL.revokeObjectURL(src);}
+  }
+  async function fetchChannelPhoto(url){const handle=url.match(/\/@([^/?#]+)$/)?.[1];if(!handle)return '';try{return await squarePhoto(await (await fetchQuick(`https://unavatar.io/youtube/${encodeURIComponent(handle)}?fallback=false`)).blob());}catch(_){return '';}}
+  function lookupChannel(run){
+    const id=++liveLookupId,f=$('liveForm').elements;channelStatus('Buscando o canal…');
+    const job=(async()=>{try{const found=await run();if(id!==liveLookupId)return;f.channel.value=found.url;f.channelName.value=found.name;liveChannelPhoto=found.photo;liveSeenChannel=found.url;channelStatus(found.photo||channelPhoto(found.url)?'Canal encontrado. Confira abaixo.':'Canal encontrado, mas sem a foto. Se quiser, envie uma.');}
+      catch(_){if(id===liveLookupId)channelStatus('Não consegui descobrir o canal dessa live. Confira os campos abaixo.',true);}
+      finally{if(id===liveLookupId){liveLookup=null;paintLiveForm();paintChannelPreview();}}})();
+    liveLookup=job;return job;
+  }
+  function channelFromVideo(videoId){return lookupChannel(async()=>{const data=await (await fetchQuick(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v='+videoId)}`)).json(),url=channelUrl(data.author_url);if(!url)throw new Error('sem canal');return {url,name:String(data.author_name||'').trim().slice(0,60),photo:await fetchChannelPhoto(url)};});}
+  function channelFromLink(url){const f=$('liveForm').elements,typed=f.channelName.value.trim(),old=liveSeenName;return lookupChannel(async()=>({url,name:typed&&typed!==old?typed:url.split('/').pop().replace(/^@/,''),photo:await fetchChannelPhoto(url)}));}
+  let liveSeenName='';
+  $('liveChannel')?.addEventListener('change',ev=>{const url=channelUrl(ev.target.value);if(!url||url===liveSeenChannel)return;channelFromLink(url);});
+  $('liveChannelName')?.addEventListener('focus',()=>{liveSeenName=liveSeenName||$('liveChannelName').value;});
+  $('liveChannelPhotoBtn')?.addEventListener('click',()=>$('liveChannelFile').click());
+  $('liveChannelFile')?.addEventListener('change',async ev=>{const file=ev.target.files?.[0];ev.target.value='';if(!file)return;try{liveChannelPhoto=await squarePhoto(file);channelStatus('Foto trocada.');}catch(_){channelStatus('Não consegui abrir essa imagem. Tente um JPG ou PNG.',true);}paintChannelPreview();});
+  $('liveChannelClear')?.addEventListener('click',()=>{const f=$('liveForm').elements;liveLookupId++;liveLookup=null;f.channel.value='';f.channelName.value='';liveChannelPhoto='';liveSeenChannel='';channelStatus('Cartão do canal removido.');paintLiveForm();paintChannelPreview();});
   $('liveOpenBtn')?.addEventListener('click',ev=>{
     ev.currentTarget.closest('details')?.removeAttribute('open');const live=normalizeLive(state.live),f=$('liveForm').elements;
-    f.active.checked=live.active;f.youtube.value=live.youtube;f.facebook.value=live.facebook;f.other.value=live.other;f.channel.value=live.channel.url;f.channelName.value=live.channel.name;paintLiveForm();$('liveDialog').showModal();
+    f.active.checked=live.active;f.youtube.value=live.youtube;f.facebook.value=live.facebook;f.other.value=live.other;f.channel.value=live.channel.url;f.channelName.value=live.channel.name;
+    liveLookupId++;liveLookup=null;liveChannelPhoto=live.channel.photo||'';liveSeenVideo=youtubeId(live.youtube);liveSeenChannel=live.channel.url;liveSeenName=live.channel.name;channelStatus('');paintLiveForm();paintChannelPreview();$('liveDialog').showModal();
   });
-  $('liveForm')?.addEventListener('input',()=>paintLiveForm());
+  $('liveForm')?.addEventListener('input',ev=>{
+    const r=paintLiveForm();if(['channel','channelName'].includes(ev.target.name))paintChannelPreview();
+    if(ev.target.name==='youtube'&&r?.id&&r.id!==liveSeenVideo){liveSeenVideo=r.id;channelFromVideo(r.id);}
+  });
   $('liveForm')?.addEventListener('submit',ev=>{
-    ev.preventDefault();const r=paintLiveForm(true),bad=Object.keys(r.errors)[0];if(bad){$('liveForm').elements[bad].focus();return;}
+    ev.preventDefault();
+    if(liveLookup){const button=ev.submitter;channelStatus('Buscando o canal… salvo assim que terminar.');liveLookup.then(()=>$('liveDialog').open&&$('liveForm').requestSubmit(button));return;}
+    const r=paintLiveForm(true),bad=Object.keys(r.errors)[0];if(bad){$('liveForm').elements[bad].focus();return;}
     const before=liveIsOn();state.live=r.value;renderAll();autoSaveLocal();$('liveDialog').close();
     if(ev.submitter?.value==='export'){exportPublicSave();return;}
     showToast(liveIsOn()===before?'Transmissão atualizada. Exporte o save para o site público.':liveIsOn()?'Transmissão ligada. Exporte o save para ela aparecer no site.':'Transmissão desligada. Exporte o save para ela sair do site.');
@@ -6042,6 +6091,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.59','O canal da transmissão se preenche sozinho ao colar o link da live, com nome e foto.'],
       ['1.58','Cartão do canal na transmissão ao vivo, com foto e botão de inscrição.'],
       ['1.57','Cartões a pagar abre com animação, sem tirar a página do lugar, e o último nome aparece esmaecido para mostrar que há mais.'],
       ['1.56','Cada aba abre do começo, e a animação de entrada alcança todos os itens visíveis, mesmo em listas longas.'],
