@@ -2501,6 +2501,8 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
 /* Nenhum aviso na rodada */
 .md-allclear{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:14px;color:var(--muted)}
 .md-allclear .ico{flex:none;color:var(--green)}
+.md-allclear.is-partial{display:none}
+@media screen and (max-width:900px){.md-alert.is-empty{display:none}.md-allclear.is-partial{display:flex;padding:0 6px;border:0;background:none;font-size:13.5px}}
 /* Chave que ainda não começou */
 .group-open-badge.is-waiting{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
 .stats-waiting{margin-top:18px}
@@ -3044,7 +3046,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.70</b></p>
+          <p class="about-version"><b>Versão 1.71</b></p>
         </section>
       </section>
 
@@ -5916,15 +5918,17 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     const debts=disc.rules.showDebts?cardDebts(entries):[],debtsNow=debts.filter(x=>x.now),debtsLater=debts.filter(x=>!x.now);
     const debtRow=x=>`<li class="${x.now?'is-now':''}"><span class="md-person">${crest(x.team?.name||'','crest-sm')}<strong>${escapeHtml(x.p.name)}</strong><small>${escapeHtml(x.teamLabel)}</small></span><span class="md-debt-cards" role="img" aria-label="${escapeHtml(debtText(x))}" title="${escapeHtml(debtText(x))}">${x.yellow?`<span class="card-token yellow"></span>${x.yellow>1?`<b>${x.yellow}</b>`:''}`:''}${x.red?`<span class="card-token red"></span>${x.red>1?`<b>${x.red}</b>`:''}`:''}</span><span class="md-debt-when">${escapeHtml(x.label)}</span></li>`;
     const panels=[];
-    if(disc.rules.enabled)panels.push(`<div class="md-alert md-alert-susp"><h3>${ico('shield','ico-sm')}Suspensos nesta rodada <span class="abc-count">${suspended.length}</span></h3>${suspended.length?`<ul>${suspended.map(x=>personRow(x,x.label)).join('')}</ul>`:'<p class="md-empty">Ninguém suspenso. Todos liberados para jogar.</p>'}</div>`);
-    if(disc.rules.enabled&&disc.rules.showHanging)panels.push(`<div class="md-alert md-alert-hang"><h3>${ico('card','ico-sm')}Pendurados <span class="abc-count">${hanging.length}</span></h3>${hanging.length?`<p class="md-note">Com mais um amarelo, ficam suspensos.</p><ul>${hanging.map(x=>personRow(x,'')).join('')}</ul>`:'<p class="md-empty">Nenhum jogador pendurado entre os times desta rodada.</p>'}</div>`);
+    if(disc.rules.enabled)panels.push(`<div class="md-alert md-alert-susp ${suspended.length?'':'is-empty'}"><h3>${ico('shield','ico-sm')}Suspensos nesta rodada <span class="abc-count">${suspended.length}</span></h3>${suspended.length?`<ul>${suspended.map(x=>personRow(x,x.label)).join('')}</ul>`:'<p class="md-empty">Ninguém suspenso. Todos liberados para jogar.</p>'}</div>`);
+    if(disc.rules.enabled&&disc.rules.showHanging)panels.push(`<div class="md-alert md-alert-hang ${hanging.length?'':'is-empty'}"><h3>${ico('card','ico-sm')}Pendurados <span class="abc-count">${hanging.length}</span></h3>${hanging.length?`<p class="md-note">Com mais um amarelo, ficam suspensos.</p><ul>${hanging.map(x=>personRow(x,'')).join('')}</ul>`:'<p class="md-empty">Nenhum jogador pendurado entre os times desta rodada.</p>'}</div>`);
     if(disc.rules.showDebts){
       const long=debts.length>8,lists=`${debtsNow.length?`<h4>Jogam nesta rodada${long?` (${debtsNow.length})`:''}</h4><ul class="md-debt-now">${debtsNow.map(debtRow).join('')}</ul>`:''}${debtsLater.length?`${debtsNow.length?`<h4>Também devem${long?` (${debtsLater.length})`:''}</h4>`:''}<ul>${debtsLater.map(debtRow).join('')}</ul>`:''}`;
-      panels.unshift(`<div class="md-alert md-alert-debt ${long?'is-long':''} ${long&&debtsOpen?'is-open':''}"><h3>${ico('card','ico-sm')}Cartões a pagar <span class="abc-count">${debts.length}</span></h3>${!debts.length?'<p class="md-empty">Ninguém está devendo cartão.</p>':long?`<div class="md-debt-clip">${lists}</div><div class="md-more-bar"><button type="button" class="md-more" data-debts-toggle="${debts.length}" aria-expanded="${debtsOpen}">${debtsLabel(debts.length)}</button></div>`:lists}</div>`);
+      panels.unshift(`<div class="md-alert md-alert-debt ${debts.length?'':'is-empty'} ${long?'is-long':''} ${long&&debtsOpen?'is-open':''}"><h3>${ico('card','ico-sm')}Cartões a pagar <span class="abc-count">${debts.length}</span></h3>${!debts.length?'<p class="md-empty">Ninguém está devendo cartão.</p>':long?`<div class="md-debt-clip">${lists}</div><div class="md-more-bar"><button type="button" class="md-more" data-debts-toggle="${debts.length}" aria-expanded="${debtsOpen}">${debtsLabel(debts.length)}</button></div>`:lists}</div>`);
     }
-    if(panels.length&&!debts.length&&!suspended.length&&!(disc.rules.enabled&&disc.rules.showHanging&&hanging.length)){
-      const names=[disc.rules.showDebts&&'cartões a pagar',disc.rules.enabled&&'suspensos',disc.rules.enabled&&disc.rules.showHanging&&'pendurados'].filter(Boolean);
-      panels.splice(0,panels.length,`<p class="md-allclear">${ico('check','ico-sm')}<span>Sem ${names.length>1?`${names.slice(0,-1).join(', ')} ou ${names[names.length-1]}`:names[0]} nesta rodada.</span></p>`);
+    // Listas vazias: se todas estiverem, viram uma linha; no celular, as vazias também dão lugar à linha e só fica aberta a que tem alguém
+    const vacant=[disc.rules.showDebts&&!debts.length&&'cartões a pagar',disc.rules.enabled&&!suspended.length&&'suspensos',disc.rules.enabled&&disc.rules.showHanging&&!hanging.length&&'pendurados'].filter(Boolean);
+    if(vacant.length){
+      const all=vacant.length===panels.length,line=`<p class="md-allclear ${all?'':'is-partial'}">${ico('check','ico-sm')}<span>Sem ${vacant.length>1?`${vacant.slice(0,-1).join(', ')} ou ${vacant[vacant.length-1]}`:vacant[0]} nesta rodada.</span></p>`;
+      if(all)panels.splice(0,panels.length,line);else panels.push(line);
     }
     const options=rounds.map((r,i)=>`<option value="${escapeHtml(r.id)}" ${r.id===round.id?'selected':''}>${escapeHtml(r.name)}${r.date?' · '+formatAgendaDate(r.date):''}</option>`).join('');
     const list=entries.length?entries.map(e=>`<div class="md-entry ${isCompleted(e.match)?'is-done':''}" data-slot="${e.time?`${round.date}T${e.time}`:''}"><div class="md-time"><span class="md-live">Agora</span><b>${e.time||'—'}</b><small>${matchTypeLabel(e.ref).split(' · ').map(p=>`<span>${escapeHtml(p)}</span>`).join('')}</small></div>${renderMatchCard(e.match,e.teams,e.ref.scope,e.ref.ownerId,`PARTIDA ${String(e.i+1).padStart(2,'0')}`,false,`agenda-day-${round.id}`)}</div>`).join(''):emptyBlock('ball','Nenhum jogo nesta rodada.');
@@ -6296,6 +6300,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.71','No celular, o Dia de jogo mostra só as listas de cartões que têm alguém. As vazias viram uma linha.'],
       ['1.70','Sem a contagem regressiva grande no Dia de jogo, que ocupava muito espaço no celular.'],
       ['1.69','Contagem regressiva para a próxima rodada, premiação em pódio, tabelas sem líder antes do primeiro jogo e prévia do link no WhatsApp.'],
       ['1.68','Sem a barra de rolagem horizontal no menu Mais ferramentas.'],
