@@ -2498,15 +2498,6 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
 }
 @media (max-width:365px){.tv-tables.is-pair td:nth-child(2){font-size:12px}.tv-tables.is-pair .tv-std-team .crest{margin-right:5px}}
 
-/* 1.69 · Contagem regressiva no cabeçalho do Dia de jogo, no estilo de placar */
-.md-countdown{display:flex;align-items:center;gap:6px}
-.md-countdown-label{margin-right:8px;font-size:13.5px;font-weight:600;color:var(--heading)}
-.md-digit{display:grid;justify-items:center;gap:3px;min-width:54px}
-.md-digit b{display:block;width:100%;padding:7px 4px 6px;border-radius:9px;overflow:hidden;background:linear-gradient(rgba(255,255,255,.07) 50%,rgba(0,0,0,.1) 50%),var(--court);color:#fff;font-family:var(--cond);font-weight:700;font-size:30px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
-.md-digit:nth-child(2) b{color:var(--accent)}
-.md-digit small{font-size:11.5px;color:var(--muted)}
-[data-mode="dark"] .md-digit b{background-color:color-mix(in oklab,var(--court) 72%,var(--surface));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-@media (max-width:900px){.md-countdown{order:1;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;padding-top:12px;border-top:1px solid var(--line)}.md-countdown-label{grid-column:1/-1;margin:0 0 4px;text-align:center}.md-digit{min-width:0}}
 /* Nenhum aviso na rodada */
 .md-allclear{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:14px;color:var(--muted)}
 .md-allclear .ico{flex:none;color:var(--green)}
@@ -2530,7 +2521,6 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
 /* Elencos em duas colunas no site, quando a tela é larga */
 .players-teams-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
 .players-teams-cols>div{display:grid;gap:8px;min-width:0}
-@media print{.md-countdown{display:none!important}}
 .prize-podiums+.about-prizes{margin-top:22px}
 
 
@@ -3054,7 +3044,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.69</b></p>
+          <p class="about-version"><b>Versão 1.70</b></p>
         </section>
       </section>
 
@@ -5936,23 +5926,18 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       const names=[disc.rules.showDebts&&'cartões a pagar',disc.rules.enabled&&'suspensos',disc.rules.enabled&&disc.rules.showHanging&&'pendurados'].filter(Boolean);
       panels.splice(0,panels.length,`<p class="md-allclear">${ico('check','ico-sm')}<span>Sem ${names.length>1?`${names.slice(0,-1).join(', ')} ou ${names[names.length-1]}`:names[0]} nesta rodada.</span></p>`);
     }
-    // Rodada que ainda não começou: no lugar do anel vazio, quanto falta para a bola rolar
-    const startISO=round.date&&round.time?`${round.date}T${round.time}`:'',waitMs=startISO?new Date(startISO).getTime()-Date.now():0,counting=waitMs>=1000&&waitMs<30*864e5&&!done&&entries.length>0;
-    const opening=!allMatches().some(isCompleted)&&!rounds.some(r=>r.date&&r.date<round.date);
-    const when=counting?matchdayWhen(round).split(' · ').slice(0,-1).join(' · '):matchdayWhen(round);
     const options=rounds.map((r,i)=>`<option value="${escapeHtml(r.id)}" ${r.id===round.id?'selected':''}>${escapeHtml(r.name)}${r.date?' · '+formatAgendaDate(r.date):''}</option>`).join('');
     const list=entries.length?entries.map(e=>`<div class="md-entry ${isCompleted(e.match)?'is-done':''}" data-slot="${e.time?`${round.date}T${e.time}`:''}"><div class="md-time"><span class="md-live">Agora</span><b>${e.time||'—'}</b><small>${matchTypeLabel(e.ref).split(' · ').map(p=>`<span>${escapeHtml(p)}</span>`).join('')}</small></div>${renderMatchCard(e.match,e.teams,e.ref.scope,e.ref.ownerId,`PARTIDA ${String(e.i+1).padStart(2,'0')}`,false,`agenda-day-${round.id}`)}</div>`).join(''):emptyBlock('ball','Nenhum jogo nesta rodada.');
     root.innerHTML=`<section class="md-head">
       <button type="button" class="md-nav" data-md-step="-1" ${index<=0?'disabled':''} aria-label="Rodada anterior">${ico('chevron','ico-sm abc-left')}</button>
       ${dateTile(round.date)}
-      <div class="md-title"><select id="matchdaySelect" aria-label="Escolher rodada">${options}</select><p class="md-when">${(()=>{const [day,...rest]=when.split(' · ');return `<span>${escapeHtml(day)}</span>${rest.length?`<i> · </i><span>${escapeHtml(rest.join(' · '))}</span>`:''}`;})()}<span class="md-count" data-start="${counting?'':startISO}" hidden></span></p>${def&&def.id!==round.id?`<button type="button" class="md-today" data-md-today>Voltar para ${def.date===todayISO()?'a rodada de hoje':'a próxima rodada'}</button>`:''}</div>
-      ${counting?`<div class="md-countdown" data-countdown="${startISO}" role="timer"><span class="md-countdown-label">${opening?'A bola rola em':'Começa em'}</span>${[['d','dias'],['h','horas'],['m','min'],['s','seg']].map(([k,label])=>`<span class="md-digit" aria-hidden="true"><b data-unit="${k}">00</b><small>${label}</small></span>`).join('')}</div>`:''}
-      ${counting?'':`<div class="md-stats ${done===entries.length&&entries.length?'is-complete':''}"><div class="md-ring" style="--p:${pct}"><span><b>${done}</b>/${entries.length}</span></div><div><strong>${done===entries.length&&entries.length?'Rodada concluída':`${entries.length-done} ${entries.length-done===1?'jogo pendente':'jogos pendentes'}`}</strong><small>${goals} ${goals===1?'gol':'gols'} até agora</small></div></div>`}
+      <div class="md-title"><select id="matchdaySelect" aria-label="Escolher rodada">${options}</select><p class="md-when">${(()=>{const [day,...rest]=matchdayWhen(round).split(' · ');return `<span>${escapeHtml(day)}</span>${rest.length?`<i> · </i><span>${escapeHtml(rest.join(' · '))}</span>`:''}`;})()}<span class="md-count" data-start="${round.date&&round.time?`${round.date}T${round.time}`:''}" hidden></span></p>${def&&def.id!==round.id?`<button type="button" class="md-today" data-md-today>Voltar para ${def.date===todayISO()?'a rodada de hoje':'a próxima rodada'}</button>`:''}</div>
+      <div class="md-stats ${done===entries.length&&entries.length?'is-complete':''}"><div class="md-ring" style="--p:${pct}"><span><b>${done}</b>/${entries.length}</span></div><div><strong>${done===entries.length&&entries.length?'Rodada concluída':`${entries.length-done} ${entries.length-done===1?'jogo pendente':'jogos pendentes'}`}</strong><small>${goals} ${goals===1?'gol':'gols'} até agora</small></div></div>
       <button type="button" class="md-nav" data-md-step="1" ${index>=rounds.length-1?'disabled':''} aria-label="Próxima rodada">${ico('chevron','ico-sm abc-right')}</button>
     </section>
     <section class="md-list">${list}</section>
     ${panels.length?`<section class="md-alerts">${panels.join('')}</section>`:''}`;
-    tickMatchday();tickCountdown();
+    tickMatchday();
   }
   // Marca o jogo do horário atual e mostra quanto falta para a rodada começar (só na véspera e no dia)
   function tickMatchday(){
@@ -5962,15 +5947,6 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     const today=(state.agendaRounds||[]).some(r=>r.date===todayISO()&&roundHasPending(r));$('matchdayTab')?.classList.toggle('has-live',today||liveIsOn());
   }
   setInterval(tickMatchday,20000);
-  function tickCountdown(){
-    const box=document.querySelector('.md-countdown');if(!box)return;
-    const left=Math.floor((new Date(box.dataset.countdown).getTime()-Date.now())/1000);if(!(left>0)){renderMatchday();return;}
-    const v={d:Math.floor(left/86400),h:Math.floor(left/3600)%24,m:Math.floor(left/60)%60,s:left%60};
-    for(const el of box.querySelectorAll('[data-unit]')){const text=String(v[el.dataset.unit]).padStart(2,'0');if(el.textContent===text)continue;const first=!box.dataset.on;el.textContent=text;if(!first&&el.dataset.unit!=='s'&&fxOK())el.animate?.([{transform:'translateY(-60%)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
-      if(el.dataset.unit==='d')el.nextElementSibling.textContent=v.d===1?'dia':'dias';}
-    box.dataset.on='1';const say=`Faltam ${v.d} ${v.d===1?'dia':'dias'}, ${v.h} h e ${v.m} min`;if(box.getAttribute('aria-label')!==say)box.setAttribute('aria-label',say);
-  }
-  setInterval(()=>{if(!document.hidden&&document.body.dataset.view==='matchday')tickCountdown();},1000);
   function matchdayGo(roundId){matchdayRoundId=roundId;renderMatchday();const head=document.querySelector('#matchdayView .md-head');head?.animate?.([{opacity:.4,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});}
   document.addEventListener('click',ev=>{
     const step=ev.target.closest?.('[data-md-step]');if(step){const rounds=state.agendaRounds,i=rounds.findIndex(r=>r.id===matchdayRoundId)+Number(step.dataset.mdStep);if(rounds[i])matchdayGo(rounds[i].id);return;}
@@ -6320,6 +6296,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.70','Sem a contagem regressiva grande no Dia de jogo, que ocupava muito espaço no celular.'],
       ['1.69','Contagem regressiva para a próxima rodada, premiação em pódio, tabelas sem líder antes do primeiro jogo e prévia do link no WhatsApp.'],
       ['1.68','Sem a barra de rolagem horizontal no menu Mais ferramentas.'],
       ['1.67','Telão no celular mostra duas chaves por tela quando elas têm até 6 times.'],
