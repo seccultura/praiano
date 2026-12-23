@@ -2195,6 +2195,18 @@ html.booting *{animation-play-state:paused!important}
 .utility-group .utility-toggle{clear:both;margin:0;padding:6px 10px;border-top:0}
 .utility-toggle:has(input:disabled){opacity:.5;cursor:not-allowed}
 
+/* Changelog escondido */
+.about-version b{user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.changelog-dialog{width:min(620px,calc(100vw - 24px))}
+.changelog-body{max-height:min(66vh,620px);overflow:auto;outline:0}
+.changelog-body h3{margin:22px 0 4px;font-size:15px;color:var(--heading)}
+.changelog-body h3:first-child{margin-top:0}
+.changelog-body dl{margin:0}
+.changelog-body dl>div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.changelog-body dl>div:first-child{border-top:0}
+.changelog-body dt{font-family:var(--cond);font-size:17px;font-weight:700;line-height:1.3;color:var(--heading)}
+.changelog-body dd{margin:0;font-size:14px;line-height:1.5}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -2708,7 +2720,7 @@ html.booting *{animation-play-state:paused!important}
           <div class="about-prose"><p>O ArenaHub organiza campeonatos do primeiro sorteio até a final. A organização monta as chaves, marca as rodadas e lança os resultados. O público acompanha tudo por aqui, sem precisar de cadastro.</p><p>Pode deixar a página aberta durante os jogos: ela busca os resultados novos sozinha, assim que a organização publica. Em <b>Tema</b> você escolhe as cores e o modo claro ou escuro, e a escolha fica guardada neste aparelho.</p></div>
           <ul class="about-features"><li><svg class="ico"><use href="#i-calendar"/></svg><div><b>Agenda e Dia de jogo</b><span>Os jogos de cada rodada, com horário, placar e o que vem a seguir.</span></div></li><li><svg class="ico"><use href="#i-grid"/></svg><div><b>Classificação na hora</b><span>As tabelas são recalculadas a cada resultado lançado.</span></div></li><li><svg class="ico"><use href="#i-bracket"/></svg><div><b>Mata-mata</b><span>O chaveamento avança conforme as partidas terminam.</span></div></li><li><svg class="ico"><use href="#i-users"/></svg><div><b>Elencos e cartões</b><span>Jogadores de cada time, artilharia, cartões e suspensões.</span></div></li><li><svg class="ico"><use href="#i-broadcast"/></svg><div><b>Transmissão ao vivo</b><span>Quando há live, o vídeo aparece no Dia de jogo.</span></div></li><li><svg class="ico"><use href="#i-tv"/></svg><div><b>Modo telão</b><span>Tela cheia com jogos e tabelas, para a TV do local.</span></div></li></ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.49</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
+          <p class="about-version"><b>Versão 1.50</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
         </section>
       </section>
 
@@ -2823,6 +2835,7 @@ html.booting *{animation-play-state:paused!important}
 Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio</b>.</small></div><div class="form-field wide"><label for="about-champions">Campeões anteriores</label><textarea id="about-champions" name="champions" rows="4" placeholder="2026 | Municipal | Nome do time"></textarea><small>Um por linha: <b>ano | categoria | time</b>. A categoria pode ficar de fora.</small></div><div class="form-field wide"><label for="about-support">Apoio e patrocínio</label><textarea id="about-support" name="support" rows="3" placeholder="Um nome por linha"></textarea></div></fieldset><fieldset><legend>Contato</legend><div class="form-field "><label for="about-contactName">Coordenação</label><input id="about-contactName" name="contactName" type="text" autocomplete="off"  placeholder="Nome de quem coordena"></div><div class="form-field "><label for="about-whatsapp">WhatsApp</label><input id="about-whatsapp" name="whatsapp" type="text" autocomplete="off" inputmode="tel" placeholder="(00) 00000-0000"></div><div class="form-field "><label for="about-phone">Telefone</label><input id="about-phone" name="phone" type="text" autocomplete="off" inputmode="tel" placeholder="(00) 0000-0000"></div><div class="form-field "><label for="about-email">E-mail</label><input id="about-email" name="email" type="text" autocomplete="off" inputmode="email" placeholder="contato@exemplo.com"></div><div class="form-field "><label for="about-instagram">Instagram</label><input id="about-instagram" name="instagram" type="text" autocomplete="off"  placeholder="@nome"></div><div class="form-field "><label for="about-facebook">Facebook</label><input id="about-facebook" name="facebook" type="text" autocomplete="off"  placeholder="Link da página"></div><div class="form-field "><label for="about-site">Site oficial</label><input id="about-site" name="site" type="text" autocomplete="off"  placeholder="Link do site"></div></fieldset>
     <footer><button type="button" class="btn btn-soft" data-close-dialog="aboutDialog">Cancelar</button><button type="submit" class="btn btn-primary">Salvar informações</button></footer>
 </form></dialog>
+<dialog id="changelogDialog" class="arena-dialog changelog-dialog" aria-labelledby="changelogTitle"><div class="arena-dialog-form"><header><div><h2 id="changelogTitle">Changelog do ArenaHub</h2></div><button type="button" class="dialog-close" data-close-dialog="changelogDialog" aria-label="Fechar">×</button></header><div id="changelogBody" class="changelog-body" tabindex="0"></div></div></dialog>
 <dialog id="historyDialog" class="arena-dialog history-dialog"><div class="arena-dialog-form"><header><div><h2>Histórico de alterações</h2></div><button type="button" class="dialog-close" data-close-dialog="historyDialog" aria-label="Fechar">×</button></header><div id="historyTableContainer"></div><footer><button type="button" class="btn btn-soft" data-close-dialog="historyDialog">Fechar</button></footer></div></dialog>
 <dialog id="matchSheetDialog" class="arena-dialog match-sheet-dialog" aria-labelledby="matchSheetDialogTitle">
   <div class="arena-dialog-form match-sheet-dialog-form">
@@ -5763,6 +5776,72 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   document.addEventListener('click',ev=>{const t=ev.target;
     if(t.closest?.('[data-about-edit]')){const a=normalizeAbout(state.about),f=$('aboutForm').elements;for(const k of Object.keys(aboutFields()))f[k].value=a[k];$('aboutDialog').showModal();$('aboutForm').scrollTop=0;return;}
     if(t.closest?.('[data-about-regulation]')){setView('regulation');window.scrollTo({top:0});}
+  });
+
+  // ===== Changelog escondido: 5 toques seguidos no número da versão, no fim da aba Sobre =====
+  // A cada publicação: nova linha no topo e o mesmo número em .about-version
+  const CHANGELOG=[
+    ['22 de dezembro de 2026',[
+      ['1.50','Este changelog, escondido onde só quem procura acha.'],
+      ['1.49','Cartões a pagar passa a ser o primeiro aviso do Dia de jogo.'],
+      ['1.48','Cartões a pagar no Dia de jogo, com destaque para quem joga na rodada. Suspensos, pendurados e cartões a pagar podem ser desligados em Mais ferramentas.'],
+      ['1.47','Fim das piscadas ao abrir o site. O último resultado fica guardado no aparelho e aparece até sem internet. Crédito do rodapé mais simples.'],
+      ['1.46','Número da versão na aba Sobre e rodapé em estilo de cinema, que durou menos de uma hora.'],
+      ['1.45','Em Jogadores, os times começam recolhidos. Busca com poucos resultados já abre os elencos.'],
+      ['1.44','Nova aba Sobre, com as informações do campeonato e do ArenaHub.'],
+      ['1.43','Elenco e comissão técnica viram um formulário só. O que foi digitado e não foi salvo deixa de se perder.'],
+      ['1.42','Nova aba Regulamento: o PDF importado vira texto do próprio site, com capítulos e busca.'],
+      ['1.41','Fim da travada de meio segundo na abertura.'],
+      ['1.40','Transmissão ao vivo no Dia de jogo, com vídeo do YouTube e link do Facebook.'],
+      ['1.39','O campeonato começa vazio, sem a Chave A pronta.'],
+      ['1.38','Pódio da artilharia, coroa do líder, comemoração de campeão, aviso de gol no site público e animações novas em quase tudo.'],
+      ['1.37','Atalho do painel de gols para o elenco do time, com botão para voltar ao jogo.'],
+      ['1.36','Revisão geral: a página para de pular ao salvar, duas abas abertas não apagam o trabalho uma da outra e a classificação cabe inteira no celular.'],
+      ['1.35','Elenco continua aberto e no mesmo lugar depois de salvar.'],
+      ['1.34','Agenda mais compacta.'],
+      ['1.33','Painel de gols arrastável, tema sorteado na primeira visita, modo claro ou escuro conforme o aparelho e assinatura no rodapé.'],
+      ['1.32','Painel de gols e cartões refeito, sem cortes. No celular, ele sobe de baixo da tela.']
+    ]],
+    ['21 de dezembro de 2026',[
+      ['1.31','Cartões em miniatura no site público, com o check de pago.'],
+      ['1.30','Tabela de jogadores cabe na tela do celular sem arrastar.'],
+      ['1.29','Site público mostra só o total de gols de cada jogador.'],
+      ['1.28','Escudos voltam a aparecer nos cartões estreitos.'],
+      ['1.26 e 1.27','Dia de jogo ajustado para o celular: horário em faixa e nomes dos times com mais espaço.'],
+      ['1.25','Nasce o site público no GitHub, só para leitura, que se atualiza sozinho.'],
+      ['1.24','O site passa a abrir direto no Dia de jogo.'],
+      ['1.23','Nova aba Dia de jogo, com a rodada pronta para usar na quadra.'],
+      ['1.22','Mais velocidade em campeonatos grandes e correções em exclusões e nomes longos.'],
+      ['1.21','Editor visual da agenda refeito, com arrastar e soltar mais leve.'],
+      ['1.20','Doze temas novos: Canarinho, Oceano, Menta, Jade, Oliva, Café, Ferrugem, Cereja, Clássico, Aço, Noite e Lavanda.'],
+      ['1.19','Lista de jogadores mais limpa. Remover vai para dentro da edição.'],
+      ['1.18','Confrontos impressos com o × sempre alinhado.'],
+      ['1.17','Nome da organização quebra em linhas nas impressões.'],
+      ['1.16','Impressões com escudos, uma página por categoria, escolha de rodadas e chaveamento em árvore.'],
+      ['1.15','Súmula com todos os nomes do mesmo tamanho.'],
+      ['1.14','Renomear times, horário de cada jogo da rodada e correção do ano que saía errado nas datas.']
+    ]],
+    ['18 de dezembro de 2026',[
+      ['1.13','Escudo próprio para cada time, por envio ou arrastando a imagem.'],
+      ['1.12','Cadastro de times vai para uma gaveta fechada.'],
+      ['1.11','Escudos automáticos, medalhas, selo de próxima rodada e desenhos nas telas vazias.'],
+      ['1.10','Primeiras animações: gol com faíscas, confete para o campeão e troca de tema em círculo.'],
+      ['1.9','Menus fecham ao clicar fora. Limpeza do código do gerador antigo.'],
+      ['1.8','Desfazer mais econômico e jogadores mais rápidos.'],
+      ['1.7','Sorteio dos jogos que já existem e estão sem data.'],
+      ['1.5 e 1.6','Gerador de tabela reescrito, com sorteio e regras. Ajuste de horário, adiamento de rodada e jogos avulsos.'],
+      ['1.4','Cartões dentro da partida, suspensão automática, W.O. por 3 × 0, mata-mata, modo telão e compartilhar como imagem.'],
+      ['1.0 a 1.3','Visual refeito do zero, mantendo todas as funções. Primeiros temas, com modo claro e escuro.']
+    ]],
+    ['Antes de tudo',[['Pré-alfa','O rascunho que deu origem ao ArenaHub.']]]
+  ];
+  let versionTaps=0,versionTimer=0;
+  document.addEventListener('click',ev=>{
+    if(!ev.target.closest?.('.about-version b'))return;
+    clearTimeout(versionTimer);versionTimer=setTimeout(()=>{versionTaps=0;},900);
+    if(++versionTaps<5)return;versionTaps=0;
+    $('changelogBody').innerHTML=CHANGELOG.map(([day,rows])=>`<h3>${day}</h3><dl>${rows.map(([v,text])=>`<div><dt>${v}</dt><dd>${text}</dd></div>`).join('')}</dl>`).join('');
+    $('changelogDialog').showModal();$('changelogBody').scrollTop=0;
   });
 
   // ===== Versão pública =====
