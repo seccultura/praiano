@@ -2879,7 +2879,7 @@ html.booting *{animation-play-state:paused!important}
           <div class="about-prose"><p>O ArenaHub organiza campeonatos do primeiro sorteio até a final. A organização monta as chaves, marca as rodadas e lança os resultados. O público acompanha tudo por aqui, sem precisar de cadastro.</p><p>Pode deixar a página aberta durante os jogos: ela busca os resultados novos sozinha, assim que a organização publica. Em <b>Tema</b> você escolhe as cores e o modo claro ou escuro, e a escolha fica guardada neste aparelho.</p></div>
           <ul class="about-features"><li><svg class="ico"><use href="#i-calendar"/></svg><div><b>Agenda e Dia de jogo</b><span>Os jogos de cada rodada, com horário, placar e o que vem a seguir.</span></div></li><li><svg class="ico"><use href="#i-grid"/></svg><div><b>Classificação na hora</b><span>As tabelas são recalculadas a cada resultado lançado.</span></div></li><li><svg class="ico"><use href="#i-bracket"/></svg><div><b>Mata-mata</b><span>O chaveamento avança conforme as partidas terminam.</span></div></li><li><svg class="ico"><use href="#i-users"/></svg><div><b>Elencos e cartões</b><span>Jogadores de cada time, artilharia, cartões e suspensões.</span></div></li><li><svg class="ico"><use href="#i-broadcast"/></svg><div><b>Transmissão ao vivo</b><span>Quando há live, o vídeo aparece no Dia de jogo.</span></div></li><li><svg class="ico"><use href="#i-tv"/></svg><div><b>Modo telão</b><span>Tela cheia com jogos e tabelas, para a TV do local.</span></div></li></ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.55</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
+          <p class="about-version"><b>Versão 1.56</b><span>Dezembro de 2026. Tudo começou com um rascunho, a pré-alfa.</span></p>
         </section>
       </section>
 
@@ -4498,6 +4498,8 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
   try{setAdminMode(localStorage.getItem(ADM_STORAGE_KEY)==='on');}catch(_){setAdminMode(false);}
   // A tela inicial é o Dia de jogo; na gestão ainda sem rodadas, começa em Chaves
   if(!PUBLIC_MODE&&!TV_WINDOW)queueMicrotask(()=>{if(!(state.agendaRounds||[]).length&&activeView()==='matchday')setView('manage');});
+  // Tocar numa aba sempre leva ao começo dela; os atalhos internos (ver elenco, voltar ao jogo) cuidam da própria posição
+  document.querySelector('.view-tabs')?.addEventListener('click',ev=>{if(!ev.target.closest('.view-tab'))return;releaseScroll();window.scrollTo({top:0,behavior:'instant'});},true);
   $('manageTab').addEventListener('click',()=>setView('manage'));$('agendaTab').addEventListener('click',()=>setView('agenda'));$('matchdayTab').addEventListener('click',()=>setView('matchday'));$('overviewTab').addEventListener('click',()=>setView('overview'));$('playersTab').addEventListener('click',()=>{if(activeView()!=='players'&&openPlayerTeams.size){openPlayerTeams.clear();playersDirty=true;}setView('players');});$('statsTab').addEventListener('click',()=>setView('stats'));$('playoffsTab').addEventListener('click',()=>setView('playoffs'));$('regulationTab').addEventListener('click',()=>setView('regulation'));$('aboutTab').addEventListener('click',()=>setView('about'));
   $('playersTableContainer').addEventListener('click',ev=>{const editButton=ev.target.closest('.edit-player');if(editButton&&$('playersTableContainer').contains(editButton)){ev.preventDefault();ev.stopPropagation();openPlayerEditDialog(editButton.dataset.playerEdit);return;}const deleteButton=ev.target.closest('.delete-player');if(!deleteButton||!$('playersTableContainer').contains(deleteButton))return;ev.preventDefault();ev.stopPropagation();deletePlayerById(deleteButton.dataset.player);});
   $('playerEditForm').addEventListener('submit',savePlayerEdits);$('playerEditDelete').addEventListener('click',()=>{const id=String($('playerEditId').value||'');closePlayerEditDialog();deletePlayerById(id);});$('playerEditCancel').addEventListener('click',closePlayerEditDialog);
@@ -5471,7 +5473,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // Abas: o conteúdo entra em cascata
   function fxStagger(panel){
     if(!fxOK()||!panel)return;const items=[...panel.querySelectorAll('.group-card,.special-pair-card,.agenda-round-card,.players-team-section,.players-table-wrap,.overview-card,.stats-kpi,.stats-card,.playoff-map-card,.bracket-stage,.empty-state')];
-    let n=0;for(const el of items){const box=el.getBoundingClientRect();if(!box.height)continue;if(box.top>innerHeight+40)break;el.animate?.([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,delay:Math.min(n,10)*45,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});if(++n>=14)break;}
+    let n=0;for(const el of items){const box=el.getBoundingClientRect();if(!box.height||box.bottom<0)continue;if(box.top>innerHeight+40)break;el.animate?.([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,delay:Math.min(n,12)*45,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});if(++n>=60)break;}
   }
   // Ao abrir a aba: barras crescem, pódio sobe e os números contam
   function fxViewIn(panel){
@@ -5978,6 +5980,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.56','Cada aba abre do começo, e a animação de entrada alcança todos os itens visíveis, mesmo em listas longas.'],
       ['1.55','Setas para passar as abas no celular, tabela completa na imagem da classificação, rodada atual em destaque na Agenda, avisos de cartões mais curtos e histórico de cartões que pode ser limpo.'],
       ['1.54','No site público, o mata-mata mostra quem avançou nos pênaltis, sem o botão da organização.'],
       ['1.53','Revisão para celular: cabeçalho compacto, botões maiores, placar da gestão refeito para o dedo e ícone neutro na aba do navegador.'],
