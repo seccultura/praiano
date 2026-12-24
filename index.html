@@ -2554,10 +2554,27 @@ html.obs-mode body>*:not(.obs-stage){display:none!important}
 .obs-line>*{line-height:1}
 .obs-pos{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:calc(var(--rh)*.68);color:#bcd0c6}
 .obs-line .crest{--s:calc(var(--rh)*.6);margin:0;justify-self:start}
-.obs-team{text-align:left;font-weight:600;font-size:calc(var(--rh)*.58);line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obs-team{text-align:left;font-weight:600;font-size:min(calc(var(--rh)*.58),calc(29px*var(--fit,1)));margin-right:14px;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .obs-pts{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:calc(var(--rh)*.8);color:#f4c20d}
 .obs-line.is-first .obs-pos{color:#f4c20d}
 .obs-pos,.obs-pts{position:relative;top:-.06em}
+
+/* Versão grande, quase tela cheia. Sem &faixa no link é esta que aparece */
+.is-big .obs-block{left:40px;right:40px;bottom:44px}
+.is-big .obs-tag{height:88px;padding:0 60px 0 28px;gap:20px;font-size:54px}
+.is-big .obs-tag img{height:152px;margin:0 10px 6px 0}
+.is-big .obs-tables{gap:28px}
+.is-big .obs-table{flex-basis:906px;width:906px}
+.is-big .obs-head{height:92px}
+.is-big .obs-cols,.is-big .obs-line{grid-template-columns:74px 84px minmax(0,1fr) repeat(4,62px) 90px 112px}
+.is-big .obs-cols{font-size:36px}
+.is-big .obs-title{max-width:470px}
+.is-big .obs-title b{height:92px;line-height:90px;font-size:68px;padding:0 82px 0 28px;clip-path:polygon(0 0,100% 0,calc(100% - 60px) 100%,0 100%)}
+.is-big .obs-line{font-size:min(calc(var(--rh)*.54),45px)}
+.is-big .obs-pos{font-size:min(calc(var(--rh)*.68),62px)}
+.is-big .obs-line .crest{--s:min(calc(var(--rh)*.62),68px)}
+.is-big .obs-team{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:min(calc(var(--rh)*.7),calc(64px*var(--fit,1)));margin-right:20px}
+.is-big .obs-pts{font-size:min(calc(var(--rh)*.8),84px)}
 
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
@@ -3080,7 +3097,7 @@ html.obs-mode body>*:not(.obs-stage){display:none!important}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.75</b></p>
+          <p class="about-version"><b>Versão 1.76</b></p>
         </section>
       </section>
 
@@ -6337,6 +6354,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.76','Tabela do OBS quase em tela cheia e sem a piscada antes da animação.'],
       ['1.75','Tabela de classificação para usar no OBS, com fundo transparente e animação (rascunho).'],
       ['1.74','Número de visitas no rodapé do site público.'],
       ['1.73','O site público passou a contar as visitas, sem usar cookies.'],
@@ -6530,10 +6548,10 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
 
   // ===== Tabela para o OBS (#obs-tabela): fundo transparente, entra animada, troca de página e sai sozinha =====
   function startObsTable(){
-    const SLOTS=2,ROOM=400,OUT='cubic-bezier(.16,1,.3,1)',IN='cubic-bezier(.6,0,.8,.2)',OPEN='inset(0 0 0 0)',SHUT_L='inset(0 100% 0 0)',SHUT_R='inset(0 0 0 100%)',SHUT_UP='inset(0 0 100% 0)',TAG_OPEN='inset(-60px 0 0 0)',TAG_SHUT='inset(-60px 100% 0 0)';
+    const BIG=!/[&?]faixa\b/.test(location.hash),SLOTS=2,ROOM=BIG?750:400,ROW=BIG?150:50,OUT='cubic-bezier(.16,1,.3,1)',IN='cubic-bezier(.6,0,.8,.2)',OPEN='inset(0 0 0 0)',SHUT_L='inset(0 100% 0 0)',SHUT_R='inset(0 0 0 100%)',SHUT_UP='inset(0 0 100% 0)',TAG_OPEN='inset(-60px 0 0 0)',TAG_SHUT='inset(-60px 100% 0 0)';
     // Tempo de cada página na tela, em segundos: #obs-tabela&tempo=10
     const secs=Number((location.hash.match(/[&?]tempo=(\d+(?:\.\d+)?)/)||[])[1]),HOLD=(secs>=2&&secs<=120?secs:8)*1000;
-    const root=document.createElement('div');root.className='obs-stage';root.id='obsStage';document.body.appendChild(root);
+    const root=document.createElement('div');root.className=`obs-stage${BIG?' is-big':''}`;root.id='obsStage';document.body.appendChild(root);
     const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);root.style.left=`${(innerWidth-1920*k)/2}px`;root.style.transform=`scale(${k})`;};
     window.addEventListener('resize',fit);fit();
     let run=0,startedAt=-1e9,waiting=false,anims=[];
@@ -6542,9 +6560,13 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     const clear=()=>{anims.forEach(a=>a.cancel());anims=[];root.innerHTML='';};
     const groups=()=>state.groups.filter(g=>g.teams.length);
     const label=g=>{const cat=categoryName(g.categoryId)||'';return escapeHtml(!cat||g.name.toLowerCase().includes(cat.toLowerCase())?g.name:`${cat} ${g.name}`);};
-    const rowHeight=g=>Math.min(50,Math.floor(ROOM/g.teams.length));
+    const rowHeight=g=>Math.min(ROW,Math.floor(ROOM/g.teams.length));
     const lines=g=>calcStandings(g).map(r=>`<div class="obs-line${r.place===1?' is-first':''}"><span class="obs-pos">${placeText(r)}</span>${crest(r.team.name)}<span class="obs-team">${escapeHtml(r.team.name)}</span><span>${r.played}</span><span>${r.wins}</span><span>${r.draws}</span><span>${r.losses}</span><span>${fmtGoalDiff(r.goalDiff).replace('-','−')}</span><span class="obs-pts">${r.points}</span></div>`).join('');
     const table=g=>`<section class="obs-table"><header class="obs-head"><div class="obs-cols"><span></span><span></span><span></span><span>J</span><span>V</span><span>E</span><span>D</span><span>SG</span><span>Pts</span></div><div class="obs-title"><b>${label(g)}</b></div></header><div class="obs-body" style="--rh:${rowHeight(g)}px;height:${rowHeight(g)*g.teams.length}px">${lines(g)}</div></section>`;
+    // Nome comprido: diminui a letra de todas as chaves juntas até o maior nome caber (até 70%; depois disso, reticências)
+    const fitNames=()=>{const el=root.querySelector('.obs-team');if(!el)return;const css=getComputedStyle(el),pen=document.createElement('canvas').getContext('2d');pen.font=`${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;const widest=Math.max(...groups().flatMap(g=>g.teams.map(t=>pen.measureText(t.name).width)));root.style.setProperty('--fit',String(Math.max(.7,Math.min(1,el.clientWidth/(widest+2)))));};
+    // As fontes só carregam quando são usadas: peço antes, para a primeira entrada já sair com a letra certa
+    const fonts=()=>Promise.all(['600 40px "Barlow Condensed"','700 40px "Barlow Condensed"','600 40px "Geist Variable"'].map(f=>document.fonts?.load(f))).catch(()=>{});
     const linesIn=(box,delay)=>[...box.querySelectorAll('.obs-line')].map((el,i)=>go(el,[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],520,delay+i*60));
     const linesOut=box=>{const all=[...box.querySelectorAll('.obs-line')];return all.map((el,i)=>go(el,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-10px)'}],200,(all.length-1-i)*28,IN));};
     const enter=(box,delay)=>[go(box.querySelector('.obs-cols'),[{clipPath:SHUT_L},{clipPath:OPEN}],560,delay),go(box.querySelector('.obs-title'),[{clipPath:SHUT_L},{clipPath:OPEN}],560,delay+120),go(box.querySelector('.obs-body'),[{clipPath:SHUT_UP},{clipPath:OPEN}],680,delay+220),...linesIn(box,delay+340)];
@@ -6560,14 +6582,16 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
     async function play(){
       const now=performance.now();if(waiting||now-startedAt<1500)return;startedAt=now;const id=++run;clear();
       // Busca o save mais novo antes de aparecer; se a internet demorar, entra com os últimos dados
-      waiting=true;try{await Promise.race([Promise.all([refreshData(),document.fonts?.ready]),wait(groups().length?1800:12000)]);}catch(_){}
-      if(id!==run)return;waiting=false;startedAt=performance.now();
+      waiting=true;try{await Promise.race([refreshData(),wait(groups().length?1800:12000)]);}catch(_){}
+      await Promise.race([fonts(),wait(1500)]);if(id!==run)return;waiting=false;startedAt=performance.now();
       const pages=chunk(groups(),SLOTS);if(!pages.length)return;
       const info=state.competitionInfo||{};
-      root.innerHTML=`<div class="obs-block"><div class="obs-tag">${info.logoDataUrl?`<img src="${escapeHtml(info.logoDataUrl)}" alt="">`:''}<b>${escapeHtml(info.name||'ArenaHub')}</b><span>Classificação</span></div><div class="obs-tables">${pages[0].map(table).join('')}</div></div>`;
+      root.innerHTML=`<div class="obs-block" style="visibility:hidden"><div class="obs-tag">${info.logoDataUrl?`<img src="${escapeHtml(info.logoDataUrl)}" alt="">`:''}<b>${escapeHtml(info.name||'ArenaHub')}</b><span>Classificação</span></div><div class="obs-tables">${pages[0].map(table).join('')}</div></div>`;
       await root.querySelector('.obs-tag img')?.decode?.().catch(()=>{});if(id!==run)return;
-      const tag=root.querySelector('.obs-tag'),boxes=()=>[...root.querySelectorAll('.obs-table')];
-      await Promise.all([go(tag,[{clipPath:TAG_SHUT},{clipPath:TAG_OPEN}],620),...boxes().flatMap((box,i)=>enter(box,120+i*140))]);
+      const tag=root.querySelector('.obs-tag'),boxes=()=>[...root.querySelectorAll('.obs-table')];root.style.removeProperty('--fit');fitNames();
+      const entering=[go(tag,[{clipPath:TAG_SHUT},{clipPath:TAG_OPEN}],620),...boxes().flatMap((box,i)=>enter(box,120+i*140))];
+      // Montado escondido: só aparece quando a animação já manda em tudo, senão a tabela pisca inteira por um instante
+      root.querySelector('.obs-block').style.visibility='';await Promise.all(entering);
       for(let p=1;p<pages.length;p++){
         await wait(HOLD);if(id!==run)return;const now=boxes();
         await Promise.all(now.map((box,i)=>pages[p][i]?swap(box,pages[p][i],i*120,id):Promise.all(leave(box,0)).then(()=>{if(id===run)box.style.visibility='hidden';})));if(id!==run)return;
