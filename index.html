@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<script>window.ARENAHUB_PUBLIC=true;window.ARENAHUB_COUNTER="https://lelhanabi.goatcounter.com/counter/TOTAL.json"</script>
+<script>window.ARENAHUB_PUBLIC=true;window.ARENAHUB_COUNTER="https://lelhanabi.goatcounter.com/counter/TOTAL.json";if(/^#obs-/.test(location.hash))window.goatcounter={no_onload:true}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#133a2c">
@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <title>Praiano 2027 · ArenaHub</title>
-<script>document.documentElement.classList.add("booting");setTimeout(function(){document.documentElement.classList.remove("booting")},15000);</script>
+<script>if(/^#obs-/.test(location.hash))document.documentElement.classList.add("obs-mode");document.documentElement.classList.add("booting");setTimeout(function(){document.documentElement.classList.remove("booting")},15000);</script>
 <script>(function(){try{var K="arenahub_theme_v1",P=["quadra","saibro","raia","estadio","grafite","vinho","gelo","ameixa","canarinho","oceano","menta","jade","oliva","cafe","ferrugem","cereja","classico","aco","noite","lavanda"],raw=localStorage.getItem(K),t=raw?JSON.parse(raw):null;if(!t||typeof t!=="object"){t={palette:P[Math.floor(Math.random()*P.length)],mode:"system"};try{localStorage.setItem(K,JSON.stringify(t));}catch(e){}}var m=t.mode||"system";if(m==="system")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t.palette||"quadra");document.documentElement.setAttribute("data-mode",m==="dark"?"dark":"light");}catch(e){}})();</script>
 <style>
 /* Fontes embutidas (SIL Open Font License 1.1): Geist, (c) The Geist Project Authors; Barlow Condensed, (c) The Barlow Project Authors */
@@ -2530,6 +2530,35 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
 .site-visits[hidden]{display:none}
 @media (max-width:600px){.site-credit{flex-wrap:wrap;row-gap:4px}.site-visits{flex-basis:100%;margin:0;padding:0;border:0;text-align:center}}
 
+/* ===== Tabela para o OBS (#obs-tabela) =====
+   Cores fixas e sem canto arredondado: precisa ficar igual em qualquer versão do OBS e ler bem em cima da areia clara */
+html.obs-mode,html.obs-mode body{background:transparent!important;margin:0;padding:0;overflow:hidden;min-height:0;scrollbar-width:none}
+html.obs-mode body::before,html.obs-mode body::after{display:none!important}
+html.obs-mode body>*:not(.obs-stage){display:none!important}
+.obs-stage{position:fixed;bottom:0;width:1920px;height:1080px;transform-origin:0 100%;color:#fff;font-family:"Geist Variable",sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+.obs-block{position:absolute;left:72px;right:72px;bottom:54px}
+.obs-tag{display:inline-flex;align-items:center;gap:14px;height:56px;position:relative;padding:0 40px 0 20px;background:#0c261c;font-family:"Barlow Condensed",sans-serif;font-size:32px;line-height:1;vertical-align:bottom}
+.obs-tag img{align-self:flex-end;height:104px;width:auto;margin:0 6px 4px 0}
+.obs-tag b{font-weight:700}
+.obs-tag span{font-weight:600;color:#bcd0c6}
+.obs-tables{display:flex;align-items:flex-start;gap:32px}
+.obs-table{flex:0 0 872px;width:872px}
+.obs-head{position:relative;height:58px}
+.obs-cols,.obs-line{display:grid;grid-template-rows:100%;line-height:1;grid-template-columns:58px 46px minmax(0,1fr) repeat(4,60px) 74px 92px;align-items:center;text-align:center}
+.obs-cols{height:100%;background:#1c5a42;font-size:24px;font-weight:600;color:#dbe8e1}
+.obs-title{position:absolute;left:0;top:0;bottom:0;max-width:440px}
+.obs-title b{display:block;height:58px;box-sizing:border-box;padding:0 58px 0 20px;overflow:hidden;text-overflow:ellipsis;background:#f4c20d;color:#10291f;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:42px;line-height:57px;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 38px) 100%,0 100%)}
+.obs-body{background:rgba(10,36,26,.94);overflow:hidden}
+.obs-line{height:var(--rh);box-sizing:border-box;border-top:1px solid rgba(255,255,255,.1);font-size:calc(var(--rh)*.54);font-weight:500}
+.obs-line:first-child{border-top-color:transparent}
+.obs-line>*{line-height:1}
+.obs-pos{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:calc(var(--rh)*.68);color:#bcd0c6}
+.obs-line .crest{--s:calc(var(--rh)*.6);margin:0;justify-self:start}
+.obs-team{text-align:left;font-weight:600;font-size:calc(var(--rh)*.58);line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obs-pts{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:calc(var(--rh)*.8);color:#f4c20d}
+.obs-line.is-first .obs-pos{color:#f4c20d}
+.obs-pos,.obs-pts{position:relative;top:-.06em}
+
 
 /* ===== Relatórios A4 e súmula (preservados do original) ===== */
   /* Relatórios A4 dedicados: não imprimem a interface interativa. */
@@ -3051,7 +3080,7 @@ body:not([data-view="agenda"]) #clearAgendaBtn{display:none}
             <li data-about-row="tv"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><div><b>Modo telão</b><p>Para quem está no local dos jogos: abre a rodada, as tabelas e os goleadores em tela cheia, na TV ou no projetor.</p></div></li>
           </ul>
           <!-- Versão: some 1 ao segundo número a cada rodada de mudanças publicada -->
-          <p class="about-version"><b>Versão 1.74</b></p>
+          <p class="about-version"><b>Versão 1.75</b></p>
         </section>
       </section>
 
@@ -3270,6 +3299,9 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
   'use strict';
   const STORAGE_KEY = 'universal_associacao_classificacao_v1';
   const TV_WINDOW = location.hash === '#telao';
+  // Widget de transmissão: só a tabela, com fundo transparente, para usar como fonte Navegador no OBS
+  const OBS_MODE = /^#obs-tabela\b/.test(location.hash);
+  let refreshData = () => Promise.resolve();
   // Versão pública (GitHub Pages): só leitura, lê o save.json publicado ao lado do index.html
   const PUBLIC_MODE = Boolean(window.ARENAHUB_PUBLIC);
   let playersDirty = false;
@@ -3380,7 +3412,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
     try{localStorage.setItem(UNDO_STORAGE_KEY,JSON.stringify(kept));undoPersistedSignature=signature;}catch(_){try{localStorage.removeItem(UNDO_STORAGE_KEY);}catch(__){}}
   }
   let externalSync=false,saveFailed=false;
-  function autoSaveLocal() { if(TV_WINDOW||PUBLIC_MODE||externalSync)return; try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); setSaveStatus('Salvo automaticamente neste navegador'); saveFailed=false; } catch (_) { setSaveStatus('Sem espaço para salvar sozinho. Use “Salvar” para baixar o arquivo.'); if(!saveFailed){saveFailed=true;setTimeout(()=>showToast('Atenção: o navegador ficou sem espaço e parou de salvar sozinho. Baixe o save pelo botão Salvar.'),50);} } document.body.classList.toggle('save-failed',saveFailed); persistUndoStack(); }
+  function autoSaveLocal() { if(TV_WINDOW||OBS_MODE||PUBLIC_MODE||externalSync)return; try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); setSaveStatus('Salvo automaticamente neste navegador'); saveFailed=false; } catch (_) { setSaveStatus('Sem espaço para salvar sozinho. Use “Salvar” para baixar o arquivo.'); if(!saveFailed){saveFailed=true;setTimeout(()=>showToast('Atenção: o navegador ficou sem espaço e parou de salvar sozinho. Baixe o save pelo botão Salvar.'),50);} } document.body.classList.toggle('save-failed',saveFailed); persistUndoStack(); }
   function getGroup(id) { return state.groups.find(g=>g.id===id); }
   function getTeam(group,id) { return group?.teams.find(t=>t.id===id); }
   function findTeamContext(teamId) { for(const group of state.groups){const team=group.teams.find(t=>t.id===teamId);if(team)return {group,team};}return null; }
@@ -4728,7 +4760,7 @@ Artilheiro: troféu"></textarea><small>Um por linha, no formato <b>quem: prêmio
   $('admToggle').addEventListener('change',()=>{setAdminMode($('admToggle').checked);showToast($('admToggle').checked?'Modo ADM ligado: ferramentas administrativas disponíveis.':'Modo ADM desligado: cadastros e exclusões ocultos; placares, gols e cartões continuam disponíveis.');});
   try{setAdminMode(localStorage.getItem(ADM_STORAGE_KEY)==='on');}catch(_){setAdminMode(false);}
   // A tela inicial é o Dia de jogo; na gestão ainda sem rodadas, começa em Chaves
-  if(!PUBLIC_MODE&&!TV_WINDOW)queueMicrotask(()=>{if(!(state.agendaRounds||[]).length&&activeView()==='matchday')setView('manage');});
+  if(!PUBLIC_MODE&&!TV_WINDOW&&!OBS_MODE)queueMicrotask(()=>{if(!(state.agendaRounds||[]).length&&activeView()==='matchday')setView('manage');});
   // Tocar numa aba sempre leva ao começo dela; os atalhos internos (ver elenco, voltar ao jogo) cuidam da própria posição
   document.querySelector('.view-tabs')?.addEventListener('click',ev=>{if(!ev.target.closest('.view-tab'))return;releaseScroll();window.scrollTo({top:0,behavior:'instant'});},true);
   $('manageTab').addEventListener('click',()=>setView('manage'));$('agendaTab').addEventListener('click',()=>setView('agenda'));$('matchdayTab').addEventListener('click',()=>setView('matchday'));$('overviewTab').addEventListener('click',()=>setView('overview'));$('playersTab').addEventListener('click',()=>{if(activeView()!=='players'&&openPlayerTeams.size){openPlayerTeams.clear();playersDirty=true;}setView('players');});$('statsTab').addEventListener('click',()=>setView('stats'));$('playoffsTab').addEventListener('click',()=>setView('playoffs'));$('regulationTab').addEventListener('click',()=>setView('regulation'));$('aboutTab').addEventListener('click',()=>setView('about'));
@@ -5196,7 +5228,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   }
   window.addEventListener('storage',ev=>{
     if(PUBLIC_MODE||!ev.newValue)return;
-    if(TV_WINDOW){if(ev.key!==STORAGE_KEY)return;try{state=normalizeLoaded(JSON.parse(ev.newValue));ensureExtendedState();refreshCustomCrests();invalidateDiscipline();syncBrackets();renderTv(false);}catch(_){}return;}
+    if(TV_WINDOW||OBS_MODE){if(ev.key!==STORAGE_KEY)return;try{state=normalizeLoaded(JSON.parse(ev.newValue));ensureExtendedState();refreshCustomCrests();invalidateDiscipline();syncBrackets();renderTv(false);}catch(_){}return;}
     // O ArenaHub está aberto em outra aba e ela salvou: esta aba acompanha, em vez de gravar por cima com dados antigos
     if(ev.key===UNDO_STORAGE_KEY){try{undoStack=JSON.parse(ev.newValue).filter(item=>item&&typeof item.snapshot==='string').slice(-25);undoPersistedSignature=`${undoStack.length}:${undoStack[undoStack.length-1]?.id||''}`;renderHistoryUI();}catch(_){}return;}
     if(ev.key!==STORAGE_KEY)return;
@@ -5776,7 +5808,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   function imageToDataUrl(img,maxSide){const w=img.naturalWidth||maxSide,h=img.naturalHeight||maxSide,k=Math.min(1,maxSide/Math.max(w,h));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(w*k));canvas.height=Math.max(1,Math.round(h*k));const ctx=canvas.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,canvas.width,canvas.height);const webp=canvas.toDataURL('image/webp',.92);return webp.startsWith('data:image/webp')?webp:canvas.toDataURL('image/png');}
   // Converte em segundo plano (toBlob) e só com a página parada: convertendo na abertura, a tela travava
   function shrinkSavedLogo(){
-    if(PUBLIC_MODE||TV_WINDOW||(state.competitionInfo?.logoDataUrl||'').length<400000)return;
+    if(PUBLIC_MODE||TV_WINDOW||OBS_MODE||(state.competitionInfo?.logoDataUrl||'').length<400000)return;
     const idle=window.requestIdleCallback?fn=>requestIdleCallback(fn,{timeout:4000}):fn=>setTimeout(fn,300);
     setTimeout(()=>idle(async()=>{
       const current=state.competitionInfo?.logoDataUrl||'';if(current.length<400000)return;
@@ -5994,7 +6026,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   function liveIsOn(){return Boolean(state.live?.active&&liveHasLink(state.live));}
   // Fica fora do #matchdayContainer e só é refeito quando a configuração muda: atualizar placar não reinicia o vídeo
   function renderLive(){
-    const root=$('liveStage');if(!root)return;const live=normalizeLive(state.live),on=live.active&&liveHasLink(live);
+    const root=$('liveStage');if(!root||OBS_MODE)return;const live=normalizeLive(state.live),on=live.active&&liveHasLink(live);
     $('liveOpenBtn')?.classList.toggle('is-on',on);
     const key=JSON.stringify([on,live.youtube,live.facebook,live.other,live.channel]);if(root.dataset.key===key)return;
     const wasOff=root.dataset.key!==undefined&&!root.classList.contains('is-on');root.dataset.key=key;root.classList.toggle('is-on',on);root.hidden=!liveHasLink(live);
@@ -6305,6 +6337,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   // A cada publicação: nova linha no topo e o mesmo número em .about-version
   const CHANGELOG=[
     ['23 de dezembro de 2026',[
+      ['1.75','Tabela de classificação para usar no OBS, com fundo transparente e animação (rascunho).'],
       ['1.74','Número de visitas no rodapé do site público.'],
       ['1.73','O site público passou a contar as visitas, sem usar cookies.'],
       ['1.72','O site só baixa os resultados de novo quando algo mudou. Gasta bem menos internet de quem deixa aberto.'],
@@ -6420,10 +6453,10 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
       if(!firstLoad&&!fromCache){const news=celebrate(before);showToast(!liveWas&&liveIsOn()?'A transmissão ao vivo começou!':news||'Resultados atualizados.');}liveWas=liveIsOn();firstLoad=false;return true;
     };
     // Primeiro pergunta ao servidor se o save mudou (só o cabeçalho, poucos bytes) e baixa o arquivo apenas quando há novidade
-    let version='',lastStamp=null,busy=false;
+    let version='',lastStamp=null,pending=null;
     const versionOf=res=>(res.headers.get('etag')||'').replace(/^W\//,'')||res.headers.get('last-modified')||'';
-    const load=async()=>{
-      if(busy)return;busy=true;
+    const load=()=>pending||(pending=fetchSave().finally(()=>{pending=null;}));
+    const fetchSave=async()=>{
       try{
         if(version&&lastText){
           let same=false;try{const head=await fetch(`save.json?t=${Date.now()}`,{method:'HEAD',cache:'no-store'});same=head.ok&&versionOf(head)===version;}catch(_){}
@@ -6434,16 +6467,16 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
         try{localStorage.setItem(CACHE_KEY,JSON.stringify({text,stamp:+stamp,version}));}catch(_){}
       }
       catch(error){if(!firstLoad)setSaveStatus('Sem conexão. Mostrando os últimos resultados.');else showLoadError(location.protocol==='file:'?'Aberto direto do computador, o navegador não deixa ler o save.json. Publique no GitHub Pages ou use o botão abaixo para testar.':'Não foi possível carregar o save.json. Confira se o arquivo está na mesma pasta do index.html no repositório.');}
-      finally{busy=false;}
     };
     document.addEventListener('change',ev=>{const input=ev.target.closest?.('.public-local-open input');if(!input?.files?.[0])return;input.files[0].text().then(text=>apply(text,new Date(input.files[0].lastModified))).catch(()=>showToast('Arquivo inválido.'));},true);
+    refreshData=load;
     setSaveStatus('Carregando resultados…');
     queueMicrotask(()=>{try{const saved=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(saved?.text){apply(saved.text,new Date(saved.stamp));fromCache=true;version=saved.version||'';lastStamp=new Date(saved.stamp);}}catch(_){try{localStorage.removeItem(CACHE_KEY);}catch(_){}}load();});
     setInterval(()=>{if(document.visibilityState==='visible')load();},60000);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load();});
   }
   // Total de visitas no rodapé do site público. Se o serviço não responder, simplesmente não aparece
-  if(PUBLIC_MODE&&window.ARENAHUB_COUNTER){
+  if(PUBLIC_MODE&&!OBS_MODE&&window.ARENAHUB_COUNTER){
     fetch(window.ARENAHUB_COUNTER).then(res=>res.ok?res.json():null).then(data=>{
       const total=Number(String(data?.count??'').replace(/\D/g,'')),el=$('siteVisits');if(!el||!total)return;
       el.textContent=`${total.toLocaleString('pt-BR')} ${total===1?'visita':'visitas'}`;el.hidden=false;
@@ -6495,6 +6528,63 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   applyTheme();
   if($('goalPanelAddToggle'))$('goalPanelAddToggle').checked=panelAddEnabled();
 
+  // ===== Tabela para o OBS (#obs-tabela): fundo transparente, entra animada, troca de página e sai sozinha =====
+  function startObsTable(){
+    const SLOTS=2,ROOM=400,OUT='cubic-bezier(.16,1,.3,1)',IN='cubic-bezier(.6,0,.8,.2)',OPEN='inset(0 0 0 0)',SHUT_L='inset(0 100% 0 0)',SHUT_R='inset(0 0 0 100%)',SHUT_UP='inset(0 0 100% 0)',TAG_OPEN='inset(-60px 0 0 0)',TAG_SHUT='inset(-60px 100% 0 0)';
+    // Tempo de cada página na tela, em segundos: #obs-tabela&tempo=10
+    const secs=Number((location.hash.match(/[&?]tempo=(\d+(?:\.\d+)?)/)||[])[1]),HOLD=(secs>=2&&secs<=120?secs:8)*1000;
+    const root=document.createElement('div');root.className='obs-stage';root.id='obsStage';document.body.appendChild(root);
+    const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);root.style.left=`${(innerWidth-1920*k)/2}px`;root.style.transform=`scale(${k})`;};
+    window.addEventListener('resize',fit);fit();
+    let run=0,startedAt=-1e9,waiting=false,anims=[];
+    const wait=ms=>new Promise(done=>setTimeout(done,ms));
+    const go=(el,frames,duration,delay=0,easing=OUT)=>{if(!el)return Promise.resolve();const a=el.animate(frames,{duration,delay,easing,fill:'both'});anims.push(a);return a.finished.catch(()=>{});};
+    const clear=()=>{anims.forEach(a=>a.cancel());anims=[];root.innerHTML='';};
+    const groups=()=>state.groups.filter(g=>g.teams.length);
+    const label=g=>{const cat=categoryName(g.categoryId)||'';return escapeHtml(!cat||g.name.toLowerCase().includes(cat.toLowerCase())?g.name:`${cat} ${g.name}`);};
+    const rowHeight=g=>Math.min(50,Math.floor(ROOM/g.teams.length));
+    const lines=g=>calcStandings(g).map(r=>`<div class="obs-line${r.place===1?' is-first':''}"><span class="obs-pos">${placeText(r)}</span>${crest(r.team.name)}<span class="obs-team">${escapeHtml(r.team.name)}</span><span>${r.played}</span><span>${r.wins}</span><span>${r.draws}</span><span>${r.losses}</span><span>${fmtGoalDiff(r.goalDiff).replace('-','−')}</span><span class="obs-pts">${r.points}</span></div>`).join('');
+    const table=g=>`<section class="obs-table"><header class="obs-head"><div class="obs-cols"><span></span><span></span><span></span><span>J</span><span>V</span><span>E</span><span>D</span><span>SG</span><span>Pts</span></div><div class="obs-title"><b>${label(g)}</b></div></header><div class="obs-body" style="--rh:${rowHeight(g)}px;height:${rowHeight(g)*g.teams.length}px">${lines(g)}</div></section>`;
+    const linesIn=(box,delay)=>[...box.querySelectorAll('.obs-line')].map((el,i)=>go(el,[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],520,delay+i*60));
+    const linesOut=box=>{const all=[...box.querySelectorAll('.obs-line')];return all.map((el,i)=>go(el,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-10px)'}],200,(all.length-1-i)*28,IN));};
+    const enter=(box,delay)=>[go(box.querySelector('.obs-cols'),[{clipPath:SHUT_L},{clipPath:OPEN}],560,delay),go(box.querySelector('.obs-title'),[{clipPath:SHUT_L},{clipPath:OPEN}],560,delay+120),go(box.querySelector('.obs-body'),[{clipPath:SHUT_UP},{clipPath:OPEN}],680,delay+220),...linesIn(box,delay+340)];
+    const leave=(box,delay)=>[...linesOut(box),go(box.querySelector('.obs-body'),[{clipPath:OPEN},{clipPath:SHUT_UP}],360,delay+140,IN),go(box.querySelector('.obs-title'),[{clipPath:OPEN},{clipPath:SHUT_L}],300,delay+400,IN),go(box.querySelector('.obs-cols'),[{clipPath:OPEN},{clipPath:SHUT_L}],300,delay+460,IN)];
+    // Troca de página: a moldura fica, só o nome da chave e as linhas mudam
+    const swap=async(box,g,delay,id)=>{
+      await wait(delay);if(id!==run)return;const title=box.querySelector('.obs-title'),body=box.querySelector('.obs-body'),before=body.offsetHeight;
+      await Promise.all([...linesOut(box),go(title,[{clipPath:OPEN},{clipPath:SHUT_R}],280,60,IN)]);if(id!==run)return;
+      const rh=rowHeight(g),after=rh*g.teams.length;title.innerHTML=`<b>${label(g)}</b>`;body.style.setProperty('--rh',`${rh}px`);body.style.height=`${after}px`;body.innerHTML=lines(g);
+      const jobs=[go(title,[{clipPath:SHUT_L},{clipPath:OPEN}],520),...linesIn(box,120)];if(before!==after)jobs.push(go(body,[{height:`${before}px`},{height:`${after}px`}],420));
+      await Promise.all(jobs);
+    };
+    async function play(){
+      const now=performance.now();if(waiting||now-startedAt<1500)return;startedAt=now;const id=++run;clear();
+      // Busca o save mais novo antes de aparecer; se a internet demorar, entra com os últimos dados
+      waiting=true;try{await Promise.race([Promise.all([refreshData(),document.fonts?.ready]),wait(groups().length?1800:12000)]);}catch(_){}
+      if(id!==run)return;waiting=false;startedAt=performance.now();
+      const pages=chunk(groups(),SLOTS);if(!pages.length)return;
+      const info=state.competitionInfo||{};
+      root.innerHTML=`<div class="obs-block"><div class="obs-tag">${info.logoDataUrl?`<img src="${escapeHtml(info.logoDataUrl)}" alt="">`:''}<b>${escapeHtml(info.name||'ArenaHub')}</b><span>Classificação</span></div><div class="obs-tables">${pages[0].map(table).join('')}</div></div>`;
+      await root.querySelector('.obs-tag img')?.decode?.().catch(()=>{});if(id!==run)return;
+      const tag=root.querySelector('.obs-tag'),boxes=()=>[...root.querySelectorAll('.obs-table')];
+      await Promise.all([go(tag,[{clipPath:TAG_SHUT},{clipPath:TAG_OPEN}],620),...boxes().flatMap((box,i)=>enter(box,120+i*140))]);
+      for(let p=1;p<pages.length;p++){
+        await wait(HOLD);if(id!==run)return;const now=boxes();
+        await Promise.all(now.map((box,i)=>pages[p][i]?swap(box,pages[p][i],i*120,id):Promise.all(leave(box,0)).then(()=>{if(id===run)box.style.visibility='hidden';})));if(id!==run)return;
+      }
+      await wait(HOLD);if(id!==run)return;
+      const shown=boxes().filter(box=>box.style.visibility!=='hidden');
+      await Promise.all([...shown.flatMap((box,i)=>leave(box,i*90)),go(tag,[{clipPath:TAG_OPEN},{clipPath:TAG_SHUT}],340,600,IN)]);
+      if(id===run)clear();
+    }
+    const stop=()=>{run++;waiting=false;startedAt=-1e9;clear();};
+    // O OBS avisa quando a camada liga, desliga ou vai para o ar (modo estúdio); nos navegadores comuns vale trocar de aba
+    window.addEventListener('obsSourceVisibleChanged',ev=>{if(ev.detail?.visible)play();else stop();});
+    window.addEventListener('obsSourceActiveChanged',ev=>{if(ev.detail?.active)play();});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')play();else stop();});
+    if(document.visibilityState==='visible')play();
+  }
+
   ensureExtendedState();normalizeAllRefsAfterLoad();renderAll();renderHistoryUI();
   requestAnimationFrame(()=>moveTabIndicator());
   window.addEventListener('resize',()=>moveTabIndicator());
@@ -6502,6 +6592,7 @@ document.addEventListener('input',ev=>{if(ev.target.matches('.sumula-meta-input'
   if(damagedSave)setTimeout(()=>showToast('O salvamento deste navegador estava danificado. Guardei uma cópia; use “Carregar” para abrir seu último save.'),400);
   shrinkSavedLogo();
   if(TV_WINDOW){document.body.classList.add('tv-window');openTv();}
+  if(OBS_MODE)queueMicrotask(startObsTable);
   if(!PUBLIC_MODE)queueMicrotask(()=>document.documentElement.classList.remove('booting'));
 })();
 
